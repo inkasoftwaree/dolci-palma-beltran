@@ -1,0 +1,41 @@
+@model IEnumerable<MovimientoModel>
+@{Layout = null;}
+@if (Model.Count() > 0)
+ {
+<div class='kt-datatable__table' style='display: block;'>
+<table id='TblMovimiento' class='table table-bordered'>
+<thead class='thead-light'>
+<tr>
+</tr>
+</thead>
+<tbody>
+@foreach (MovimientoModel Item in Model) {
+<tr>
+<td>
+@Item.CoEmpresa</td>
+<td>
+@Item.CoExpediente</td>
+<td>
+@Html2.ButtonDrop(new List<Button>() {
+new Button( ) {CoTipoBoton = Enu.Comun.CoTipoBoton.Edita, CoSize=Enu.Comun.Size.Icon, CommandCss="edita-movimiento", CustomAtributes=new {  CoEstadoPagina = Enu.Comun.CoEstadoPagina.Edicion} },
+new Button( ) {CoTipoBoton = Enu.Comun.CoTipoBoton.Check, CoSize=Enu.Comun.Size.Icon,CommandCss="activa-movimiento", CustomAtributes=new {  CoEstReg = Item.CoEstReg } },
+new Button( ) {CoTipoBoton = Enu.Comun.CoTipoBoton.Elimina, CoSize=Enu.Comun.Size.Icon, CommandCss="elimina-movimiento", CustomAtributes=new {  } }
+})
+</td>
+<td>
+@Item.CoAreaAnterior</td>
+<td>
+@Item.CoResponsableAnterior</td>
+<td>
+@Item.CoAreaActual</td>
+<td>
+@Item.CoResponsableActual</td>
+<td>
+@Item.FeMovimiento</td>
+</tr>
+}
+</tbody>
+</table>
+</div>
+}
+@Glo.Paginador()

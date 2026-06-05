@@ -1,0 +1,678 @@
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[0]
+      User profile is available. Using 'C:\Users\Administrator\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Now listening on: http://127.0.0.1:16256
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\Desarrollo\dolcipalmabeltran\admin\Mozo
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 DEBUG http://localhost:65302/  0
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 123.7312ms 200 
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.AccountController.Login (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "Login", controller = "Account", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Mozo.Model.Seguridad.PermisoModel) on controller Mozo.Controllers.AccountController (Mozo).
+info: Microsoft.AspNetCore.Session.DistributedSession[2]
+      Accessing expired session, Key:8a56592b-33b8-9c6d-6b60-1de2d1cf4a8e
+info: System.Net.Http.HttpClient.ApiA.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/EmpresaApi/GetAllActivo?FlModuloGastoPersonalesPerfilRegistrador=8&FlModuloCondominioPerfilRegistrador=3&FlModuloSoportePerfilRegistrador=5&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.ApiA.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/EmpresaApi/GetAllActivo?FlModuloGastoPersonalesPerfilRegistrador=8&FlModuloCondominioPerfilRegistrador=3&FlModuloSoportePerfilRegistrador=5&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.ApiA.ClientHandler[101]
+      Received HTTP response after 5423.7669ms - OK
+info: System.Net.Http.HttpClient.ApiA.LogicalHandler[101]
+      End processing HTTP request after 5820.8269ms - OK
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view Login.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view Login executed in 1483.9202ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.AccountController.Login (Mozo) in 9012.5783ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.AccountController.Login (Mozo)'
+info: Microsoft.AspNetCore.Session.DistributedSession[3]
+      Session started; Key:8a56592b-33b8-9c6d-6b60-1de2d1cf4a8e, Id:2ed4257e-a5aa-3e54-5e25-7974352aa565
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 11846.2891ms 200 text/html; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/Account/Login application/x-www-form-urlencoded 44
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.AccountController.Login (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "Login", controller = "Account", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Mozo.Model.Seguridad.PermisoModel) on controller Mozo.Controllers.AccountController (Mozo).
+info: System.Net.Http.HttpClient.ApiA.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/AccountApi/GetToken?NoUsuario=jabregu&NoClave=123456&FlRegistraIngreso=1&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.ApiA.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/AccountApi/GetToken?NoUsuario=jabregu&NoClave=123456&FlRegistraIngreso=1&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.ApiA.ClientHandler[101]
+      Received HTTP response after 915.9754ms - OK
+info: System.Net.Http.HttpClient.ApiA.LogicalHandler[101]
+      End processing HTTP request after 1089.322ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/AccountApi/GetById?CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/AccountApi/GetById?CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 420.6544ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 491.6847ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Cuenta/MenuApi/GetAllModulo?CoPersona=22&NoIcono=flaticon-layer&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Cuenta/MenuApi/GetAllModulo?CoPersona=22&NoIcono=flaticon-layer&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 5319.5772ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 5587.4145ms - OK
+info: Microsoft.AspNetCore.Mvc.RedirectToActionResult[1]
+      Executing RedirectResult, redirecting to /Home/Index.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.AccountController.Login (Mozo) in 12143.8797ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.AccountController.Login (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 12248.7834ms 302 
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/Home/Index  
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.HomeController.Index (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "Index", controller = "Home", area = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller Mozo.Controllers.HomeController (Mozo).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view Index.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view Index executed in 1576.972ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.HomeController.Index (Mozo) in 1795.075ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.HomeController.Index (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 1854.127ms 200 text/html; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/Maestro/Persona/Index  
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Areas.Maestro.Controllers.PersonaController.Index (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {area = "Maestro", action = "Index", controller = "Persona"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index(Mozo.Model.Maestro.PersonaModel) on controller Mozo.Areas.Maestro.Controllers.PersonaController (Mozo).
+info: System.Net.Http.HttpClient.ApiA.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/EmpresaApi/GetAllActivo?FlModuloGastoPersonalesPerfilRegistrador=8&FlModuloCondominioPerfilRegistrador=3&FlModuloSoportePerfilRegistrador=5&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.ApiA.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/EmpresaApi/GetAllActivo?FlModuloGastoPersonalesPerfilRegistrador=8&FlModuloCondominioPerfilRegistrador=3&FlModuloSoportePerfilRegistrador=5&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.ApiA.ClientHandler[101]
+      Received HTTP response after 42.1097ms - OK
+info: System.Net.Http.HttpClient.ApiA.LogicalHandler[101]
+      End processing HTTP request after 52.7897ms - OK
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view Index.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view Index executed in 686.174ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Areas.Maestro.Controllers.PersonaController.Index (Mozo) in 1101.0871ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Areas.Maestro.Controllers.PersonaController.Index (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 1394.3864ms 200 text/html; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets-custom/js/scripts.js  
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[6]
+      The file /assets-custom/js/scripts.js was not modified
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 41.2889ms 304 application/javascript
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/Maestro/Persona/GetAll?CoEmpresa=&CoModulo=&CoTipoPersona=&_=1601534005842  
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Areas.Maestro.Controllers.PersonaController.GetAll (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {area = "Maestro", action = "GetAll", controller = "Persona"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll(Mozo.Model.Maestro.PersonaModel) on controller Mozo.Areas.Maestro.Controllers.PersonaController (Mozo).
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/PersonaApi/GetAll?CoEstadoPagina=0&PageSize=12&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/PersonaApi/GetAll?CoEstadoPagina=0&PageSize=12&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 406.6244ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 500.1911ms - OK
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.PartialViewResultExecutor[1]
+      Executing PartialViewResult, running view GetAll.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.PartialViewResultExecutor[4]
+      Executed PartialViewResult - view (null) executed in 300.8749ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Areas.Maestro.Controllers.PersonaController.GetAll (Mozo) in 1353.1234ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Areas.Maestro.Controllers.PersonaController.GetAll (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 1584.4403ms 200 text/html; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=UTF-8 2
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 237.8175ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 1305.5652ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/Maestro/Persona/GetAll?CoEmpresa=1&CoModulo=&CoTipoPersona=&_=1601534005844  
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Areas.Maestro.Controllers.PersonaController.GetAll (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {area = "Maestro", action = "GetAll", controller = "Persona"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll(Mozo.Model.Maestro.PersonaModel) on controller Mozo.Areas.Maestro.Controllers.PersonaController (Mozo).
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/PersonaApi/GetAll?CoEmpresa=1&CoEstadoPagina=0&PageSize=12&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/PersonaApi/GetAll?CoEmpresa=1&CoEstadoPagina=0&PageSize=12&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 1179.7934ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 1980.5911ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=5&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=5&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 189.7707ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 466.1809ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=10&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=10&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 96.3787ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 373.225ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=20&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=20&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 196.2719ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 352.672ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=21&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=21&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 147.7986ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 239.9532ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=22&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=22&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 118.8796ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 174.4793ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=23&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=23&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 343.1562ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 625.8123ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=25&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=25&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 1182.5554ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 1823.4153ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=45&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=45&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 117.4836ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 168.6672ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=46&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=46&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 248.3733ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 422.1329ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=47&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=47&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 235.2321ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 362.4318ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=48&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=48&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 318.5387ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 376.4723ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=49&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=49&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 384.6335ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 516.4306ms - OK
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.PartialViewResultExecutor[1]
+      Executing PartialViewResult, running view GetAll.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.PartialViewResultExecutor[4]
+      Executed PartialViewResult - view (null) executed in 221.7743ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Areas.Maestro.Controllers.PersonaController.GetAll (Mozo) in 14865.4846ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Areas.Maestro.Controllers.PersonaController.GetAll (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 15286.4871ms 200 text/html; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/Maestro/Persona/GetById?CoEmpresa=1&CoModulo=&CoTipoPersona=&CoPersona=5&CoEstadoPagina=2&_=1601534005857  
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Areas.Maestro.Controllers.PersonaController.GetById (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {area = "Maestro", action = "GetById", controller = "Persona"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetById(Mozo.Model.Maestro.PersonaModel) on controller Mozo.Areas.Maestro.Controllers.PersonaController (Mozo).
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/PersonaApi/GetById?CoPersona=5&CoEmpresa=1&CoEstadoPagina=2&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.ApiA.LogicalHandler[100]
+      Start processing HTTP request POST http://localhost/Mozo.Api/AccountApi/RenewToken
+info: System.Net.Http.HttpClient.ApiA.ClientHandler[100]
+      Sending HTTP request POST http://localhost/Mozo.Api/AccountApi/RenewToken
+info: System.Net.Http.HttpClient.ApiA.ClientHandler[101]
+      Received HTTP response after 191.6571ms - OK
+info: System.Net.Http.HttpClient.ApiA.LogicalHandler[101]
+      End processing HTTP request after 239.8064ms - OK
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/PersonaApi/GetById?CoPersona=5&CoEmpresa=1&CoEstadoPagina=2&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 138.2012ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 1461.4436ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoGeneralApi/GetAllActivo?CoGrupo=5&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoGeneralApi/GetAllActivo?CoGrupo=5&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 100.0527ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 507.5276ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/UbigeoApi/GetAllDepartamento?CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/UbigeoApi/GetAllDepartamento?CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 177.184ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 341.4902ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/UbigeoApi/GetAllProvincia?CoDepartamento=14&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/UbigeoApi/GetAllProvincia?CoDepartamento=14&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 443.083ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 473.7224ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/UbigeoApi/GetAllDistrito?CoDepartamento=14&CoProvincia=01&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/UbigeoApi/GetAllDistrito?CoDepartamento=14&CoProvincia=01&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 143.4304ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 251.8593ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoApi/GetAllActivo?CoModulo=-2&CoGrupo=2&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoApi/GetAllActivo?CoModulo=-2&CoGrupo=2&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 300.3287ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 319.3814ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoApi/GetAllActivo?CoModulo=-2&CoGrupo=7&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoApi/GetAllActivo?CoModulo=-2&CoGrupo=7&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 61.7253ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 97.048ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoApi/GetAllActivo?CoGrupo=4&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoApi/GetAllActivo?CoGrupo=4&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 923.3555ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 1010.8931ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoApi/GetAllActivo?CoGrupo=6&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoApi/GetAllActivo?CoGrupo=6&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 434.9428ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 619.9356ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoGeneralApi/GetAllActivo?CoGrupo=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoGeneralApi/GetAllActivo?CoGrupo=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 222.5561ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 374.8995ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoGeneralApi/GetById?CoTipo=5&CoModulo=-2&CoGrupo=6&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoGeneralApi/GetById?CoTipo=5&CoModulo=-2&CoGrupo=6&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 282.0356ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 428.316ms - OK
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.PartialViewResultExecutor[1]
+      Executing PartialViewResult, running view GetById.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.PartialViewResultExecutor[4]
+      Executed PartialViewResult - view (null) executed in 526.3391ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Areas.Maestro.Controllers.PersonaController.GetById (Mozo) in 8982.8269ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Areas.Maestro.Controllers.PersonaController.GetById (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 9165.9818ms 200 text/html; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=UTF-8 2
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 7.9414ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 42.9532ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/Maestro/TelCor/GetAll?CoTipoDocumento=2&NuDocumento=SINNUMERO5&FeAlta=2018-07-28&NoPersona=Ezequiel&CoSexo=2&CoEstadoCivil=5&CoDepartamento=14&CoProvincia=01&CoDistrito=12&CoRubro=1&CoArea=18&CoCargo=9&CoProfesion=1&CoEmpresa=1&CoPersona=5&CoEstadoPagina=2&CoClasificacion=1&_=1601534005859  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/Maestro/TelCor/GetAll?CoTipoDocumento=2&NuDocumento=SINNUMERO5&FeAlta=2018-07-28&NoPersona=Ezequiel&CoSexo=2&CoEstadoCivil=5&CoDepartamento=14&CoProvincia=01&CoDistrito=12&CoRubro=1&CoArea=18&CoCargo=9&CoProfesion=1&CoEmpresa=1&CoPersona=5&CoEstadoPagina=2&CoClasificacion=2&_=1601534005860  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/Maestro/TipoPersona/Index?CoEmpresa=1&CoPersona=5&CoEstadoPagina=2&_=1601534005861  
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Areas.Maestro.Controllers.TelCorController.GetAll (Mozo)'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Areas.Maestro.Controllers.TelCorController.GetAll (Mozo)'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Areas.Maestro.Controllers.TipoPersonaController.Index (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {area = "Maestro", action = "GetAll", controller = "TelCor"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll(Mozo.Model.Maestro.TelCorModel) on controller Mozo.Areas.Maestro.Controllers.TelCorController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {area = "Maestro", action = "GetAll", controller = "TelCor"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll(Mozo.Model.Maestro.TelCorModel) on controller Mozo.Areas.Maestro.Controllers.TelCorController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {area = "Maestro", action = "Index", controller = "TipoPersona"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index(Mozo.Model.Maestro.TipoPersonaModel) on controller Mozo.Areas.Maestro.Controllers.TipoPersonaController (Mozo).
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TelCorApi/GetAll?CoClasificacion=2&CoPersona=5&CoEmpresa=1&CoEstadoPagina=2&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TelCorApi/GetAll?CoClasificacion=2&CoPersona=5&CoEmpresa=1&CoEstadoPagina=2&PageSize=10&PageIndex=0
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view Index.
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TelCorApi/GetAll?CoClasificacion=1&CoPersona=5&CoEmpresa=1&CoEstadoPagina=2&PageSize=10&PageIndex=0
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view Index executed in 320.342ms.
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TelCorApi/GetAll?CoClasificacion=1&CoPersona=5&CoEmpresa=1&CoEstadoPagina=2&PageSize=10&PageIndex=0
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Areas.Maestro.Controllers.TipoPersonaController.Index (Mozo) in 566.295ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Areas.Maestro.Controllers.TipoPersonaController.Index (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 2454.0639ms 200 text/html; charset=utf-8
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 1173.581ms - OK
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets-custom/js/area/maestro/tipopersona/tipopersona.js?_=1601534005862  
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 868.9245ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 1534.4151ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 1451.7733ms - OK
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets-custom/js/area/maestro/tipopersona/tipopersona.js'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets-custom\js\area\maestro\tipopersona\tipopersona.js'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 410.1508ms 200 application/javascript
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/Maestro/TipoPersona/GetAll?CoEmpresa=1&CoPersona=5&_=1601534005863  
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.PartialViewResultExecutor[1]
+      Executing PartialViewResult, running view GetAll.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.PartialViewResultExecutor[1]
+      Executing PartialViewResult, running view GetAll.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Areas.Maestro.Controllers.TipoPersonaController.GetAll (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {area = "Maestro", action = "GetAll", controller = "TipoPersona"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll(Mozo.Model.Maestro.TipoPersonaModel) on controller Mozo.Areas.Maestro.Controllers.TipoPersonaController (Mozo).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.PartialViewResultExecutor[4]
+      Executed PartialViewResult - view (null) executed in 58.3681ms.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.PartialViewResultExecutor[4]
+      Executed PartialViewResult - view (null) executed in 117.6198ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Areas.Maestro.Controllers.TelCorController.GetAll (Mozo) in 1917.9877ms
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Areas.Maestro.Controllers.TelCorController.GetAll (Mozo) in 2199.0374ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Areas.Maestro.Controllers.TelCorController.GetAll (Mozo)'
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresa?CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Areas.Maestro.Controllers.TelCorController.GetAll (Mozo)'
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresa?CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 7047.7588ms 200 text/html; charset=utf-8
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 156.2403ms - OK
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 7118.1788ms 200 text/html; charset=utf-8
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 501.961ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=5&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoPersonaApi/GetAllByEmpresaActive?CoPersona=5&CoEmpresa=1&CoEstadoPagina=0&PageSize=10&PageIndex=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 88.2895ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 187.5696ms - OK
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,48 @@
+﻿@model Tuple<IEnumerable<MovimientoEstadoModel>, int?>
+@{Layout = null;
+    IEnumerable<MovimientoEstadoModel> MovimientoEstadoCol = Model.Item1;
+    int? CoMovimientoEstado = Model.Item2;
+    }
+
+@if (MovimientoEstadoCol.Count() > 0)
+{
+    <table @Glo.PagerId("TblMovimientoEstado") class='table table-bordered table-white'>
+        <thead class='thead-light'>
+            <tr>
+                <th>Estado anterior</th>
+                <th>Fecha</th>
+                <th>Estado actual</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (MovimientoEstadoModel Item in MovimientoEstadoCol)
+            {
+                <tr>
+                    <td>
+                        @Item.NoEstadoAnterior
+                    </td>
+                    <td>
+                        @Item.FeMovimientoEstado.FechaHora()
+                    </td>
+                    <td>
+                        @Item.NoEstadoActual
+                    </td>
+                    <td>
+                        @if (Item.CoEstadoAnterior > 0 && CoMovimientoEstado == Item.CoMovimientoEstado)
+                        {
+                            @(new List<Button>() {
+                                                 new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, TxCommand = "edit", CustomAtributes=new {CoEmpresa = Item.CoEmpresa, CoExpediente = Item.CoExpediente, CoMovimientoEstado = Item.CoMovimientoEstado, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion} },
+                                                new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, TxCommand="delete", CustomAtributes=new { CoEmpresa = Item.CoEmpresa, CoExpediente = Item.CoExpediente, CoMovimientoEstado = Item.CoMovimientoEstado } },
+
+                             }.MenuRow("movimientoestado"))
+                        }
+
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+}
+

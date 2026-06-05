@@ -1,0 +1,11 @@
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.BlSoporte\bin\Debug\netcoreapp3.1\Mozo.BlSoporte.deps.json
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.BlSoporte\bin\Debug\netcoreapp3.1\Mozo.BlSoporte.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.BlSoporte\bin\Debug\netcoreapp3.1\Mozo.BlSoporte.pdb
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.BlSoporte\bin\Debug\netcoreapp3.1\Mozo.Comun.Helper.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.BlSoporte\bin\Debug\netcoreapp3.1\Mozo.Comun.Helper.pdb
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.BlSoporte\obj\Debug\netcoreapp3.1\Mozo.BlSoporte.AssemblyInfoInputs.cache
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.BlSoporte\obj\Debug\netcoreapp3.1\Mozo.BlSoporte.AssemblyInfo.cs
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.BlSoporte\obj\Debug\netcoreapp3.1\Mozo.BlSoporte.csproj.CoreCompileInputs.cache
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.BlSoporte\obj\Debug\netcoreapp3.1\Mozo.BlSoporte.csproj.CopyComplete
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.BlSoporte\obj\Debug\netcoreapp3.1\Mozo.BlSoporte.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.BlSoporte\obj\Debug\netcoreapp3.1\Mozo.BlSoporte.pdb

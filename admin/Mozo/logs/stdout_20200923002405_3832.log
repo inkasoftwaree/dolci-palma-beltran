@@ -1,0 +1,1489 @@
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[0]
+      User profile is available. Using 'C:\Users\Administrator\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+info: Microsoft.Hosting.Lifetime[0]
+      Now listening on: http://127.0.0.1:12468
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\Desarrollo\dolcipalmabeltran\admin\Mozo
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 DEBUG http://localhost:65302/  0
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 88.516ms 200 
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.AccountController.Login (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "Login", controller = "Account", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Mozo.Model.Seguridad.PermisoModel) on controller Mozo.Controllers.AccountController (Mozo).
+info: System.Net.Http.HttpClient.ApiA.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/EmpresaApi/GetAllActivo?FlModuloGastoPersonalesPerfilRegistrador=8&FlModuloCondominioPerfilRegistrador=3&FlModuloSoportePerfilRegistrador=5&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.ApiA.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/EmpresaApi/GetAllActivo?FlModuloGastoPersonalesPerfilRegistrador=8&FlModuloCondominioPerfilRegistrador=3&FlModuloSoportePerfilRegistrador=5&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.ApiA.ClientHandler[101]
+      Received HTTP response after 1669.8114ms - OK
+info: System.Net.Http.HttpClient.ApiA.LogicalHandler[101]
+      End processing HTTP request after 1713.9303ms - OK
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view Login.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view Login executed in 214.4908ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.AccountController.Login (Mozo) in 2511.7434ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.AccountController.Login (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets-custom/js/default/account/login.js  
+info: Microsoft.AspNetCore.Session.DistributedSession[3]
+      Session started; Key:a2f87551-ec8f-7e8a-b449-7c9dce96a5e2, Id:921c7dc6-9ba4-de41-3f6b-a7984104a0c4
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets-custom/js/scripts.js  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 3816.7746ms 200 text/html; charset=utf-8
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[6]
+      The file /assets-custom/js/default/account/login.js was not modified
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 177.4889ms 304 application/javascript
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets-custom/js/scripts.js'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets-custom\js\scripts.js'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 74.4172ms 200 application/javascript
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/Account/Login application/x-www-form-urlencoded 44
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.AccountController.Login (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "Login", controller = "Account", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Mozo.Model.Seguridad.PermisoModel) on controller Mozo.Controllers.AccountController (Mozo).
+info: System.Net.Http.HttpClient.ApiA.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/AccountApi/GetToken?NoUsuario=jabregu&NoClave=123456&CoEmpresa=1&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.ApiA.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/AccountApi/GetToken?NoUsuario=jabregu&NoClave=123456&CoEmpresa=1&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.ApiA.ClientHandler[101]
+      Received HTTP response after 2284.3795ms - OK
+info: System.Net.Http.HttpClient.ApiA.LogicalHandler[101]
+      End processing HTTP request after 2315.4599ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/AccountApi/GetById?NoAccessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJVc3VhcmlvIjoie1wiQ29QZXJtaXNvXCI6MixcIkNvRW1wcmVzYVwiOjEsXCJDb1VzdWFyaW9cIjoyMixcIk5vVXN1YXJpb1wiOlwiamFicmVndVwiLFwiTm9QZXJzb25hXCI6XCJKb25hdFxcdTAwRTFuXCIsXCJOb0FwZWxsaWRvUFwiOlwiQWJyZWdcXHUwMEZBXCIsXCJOb0FwZWxsaWRvTVwiOlwiQ2hhbGNvXCIsXCJGZUluZ3Jlc29cIjpcIjIwMjAwOTIyMTkyNTIwXCJ9IiwibmJmIjoxNjAwODIwNzIwLCJleHAiOjE2MDA4MjA3ODAsImlhdCI6MTYwMDgyMDcyMH0.B3XxIShpQDdQfcZtBZTpZcUzpNHbVhFkw_WYZhC9CJw&NoRefreshToken=d4309f28bc2f4375b0d18673c4a9ce2e&FeExpiration=20200923002621
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/AccountApi/GetById?NoAccessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJVc3VhcmlvIjoie1wiQ29QZXJtaXNvXCI6MixcIkNvRW1wcmVzYVwiOjEsXCJDb1VzdWFyaW9cIjoyMixcIk5vVXN1YXJpb1wiOlwiamFicmVndVwiLFwiTm9QZXJzb25hXCI6XCJKb25hdFxcdTAwRTFuXCIsXCJOb0FwZWxsaWRvUFwiOlwiQWJyZWdcXHUwMEZBXCIsXCJOb0FwZWxsaWRvTVwiOlwiQ2hhbGNvXCIsXCJGZUluZ3Jlc29cIjpcIjIwMjAwOTIyMTkyNTIwXCJ9IiwibmJmIjoxNjAwODIwNzIwLCJleHAiOjE2MDA4MjA3ODAsImlhdCI6MTYwMDgyMDcyMH0.B3XxIShpQDdQfcZtBZTpZcUzpNHbVhFkw_WYZhC9CJw&NoRefreshToken=d4309f28bc2f4375b0d18673c4a9ce2e&FeExpiration=20200923002621
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 164.2166ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 183.3373ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Cuenta/MenuApi/GetAllModulo?CoPersona=22&NoIcono=flaticon-layer&CoEmpresa=1&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Cuenta/MenuApi/GetAllModulo?CoPersona=22&NoIcono=flaticon-layer&CoEmpresa=1&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 11555.4729ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 11574.5549ms - OK
+info: Microsoft.AspNetCore.Mvc.RedirectToActionResult[1]
+      Executing RedirectResult, redirecting to /Home/Index.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.AccountController.Login (Mozo) in 15056.7049ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.AccountController.Login (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 15143.8336ms 302 
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/Home/Index  
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.HomeController.Index (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "Index", controller = "Home", area = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller Mozo.Controllers.HomeController (Mozo).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view Index.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view Index executed in 173.5506ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.HomeController.Index (Mozo) in 189.5327ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.HomeController.Index (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 370.3458ms 200 text/html; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets-custom/js/CtlUpload.js  
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets-custom/js/CtlUpload.js'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets-custom\js\CtlUpload.js'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 75.5324ms 200 application/javascript
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/  
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.AccountController.Login (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "Login", controller = "Account", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Mozo.Model.Seguridad.PermisoModel) on controller Mozo.Controllers.AccountController (Mozo).
+info: System.Net.Http.HttpClient.ApiA.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/EmpresaApi/GetAllActivo?FlModuloGastoPersonalesPerfilRegistrador=8&FlModuloCondominioPerfilRegistrador=3&FlModuloSoportePerfilRegistrador=5&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.ApiA.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/EmpresaApi/GetAllActivo?FlModuloGastoPersonalesPerfilRegistrador=8&FlModuloCondominioPerfilRegistrador=3&FlModuloSoportePerfilRegistrador=5&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.ApiA.ClientHandler[101]
+      Received HTTP response after 166.4558ms - OK
+info: System.Net.Http.HttpClient.ApiA.LogicalHandler[101]
+      End processing HTTP request after 186.9966ms - OK
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view Login.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view Login executed in 6.7241ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.AccountController.Login (Mozo) in 269.992ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.AccountController.Login (Mozo)'
+info: Microsoft.AspNetCore.Session.DistributedSession[3]
+      Session started; Key:e52d1cb7-86dc-e87e-ecb9-e5c53dbfccbc, Id:e9d443bd-d5ea-2dbf-ff20-3b37c75cdbcb
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 306.1704ms 200 text/html; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/plugins/global/plugins.bundle.css?v=7.0.4  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/plugins/custom/prismjs/prismjs.bundle.css?v=7.0.4  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/css/themes/layout/header/base/light.css?v=7.0.4  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/css/style.bundle.css?v=7.0.4  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/css/pages/login/login-4.css?v=7.0.4  
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/css/themes/layout/header/base/light.css'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\css\themes\layout\header\base\light.css'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 33.0532ms 200 text/css
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/css/pages/login/login-4.css'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\css\pages\login\login-4.css'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/css/themes/layout/header/menu/light.css?v=7.0.4  
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/plugins/custom/prismjs/prismjs.bundle.css'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\plugins\custom\prismjs\prismjs.bundle.css'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 48.6439ms 200 text/css
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 82.5968ms 200 text/css
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/css/themes/layout/aside/dark.css?v=7.0.4  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/css/themes/layout/brand/dark.css?v=7.0.4  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/plugins/global/plugins.bundle.js?v=7.0.4  
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/css/themes/layout/header/menu/light.css'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\css\themes\layout\header\menu\light.css'
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/css/themes/layout/brand/dark.css'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\css\themes\layout\brand\dark.css'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 95.921ms 200 text/css
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/css/themes/layout/aside/dark.css'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\css\themes\layout\aside\dark.css'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 86.5346ms 200 text/css
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/plugins/custom/prismjs/prismjs.bundle.js?v=7.0.4  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 110.4178ms 200 text/css
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/js/scripts.bundle.js?v=7.0.4  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets-custom/js/jquery-validation/jquery.validate.min.js  
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/plugins/custom/prismjs/prismjs.bundle.js'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\plugins\custom\prismjs\prismjs.bundle.js'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 47.4862ms 200 application/javascript
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets-custom/js/jquery-validation/additional-methods.min.js  
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets-custom/js/jquery-validation/jquery.validate.min.js'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets-custom\js\jquery-validation\jquery.validate.min.js'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 83.5658ms 200 application/javascript
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets-custom/js/jquery-validation/messages_es.min.js  
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets-custom/js/jquery-validation/additional-methods.min.js'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets-custom\js\jquery-validation\additional-methods.min.js'
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets-custom/js/jquery-validation/messages_es.min.js'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets-custom\js\jquery-validation\messages_es.min.js'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 94.9949ms 200 application/javascript
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 59.417ms 200 application/javascript
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/plugins/global/plugins.bundle.css'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\plugins\global\plugins.bundle.css'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets-custom/js/scripts.js  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 386.9628ms 200 text/css
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets-custom/js/default/account/login.js  
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets-custom/js/default/account/login.js'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets-custom\js\default\account\login.js'
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/js/scripts.bundle.js'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\js\scripts.bundle.js'
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets-custom/js/scripts.js'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets-custom\js\scripts.js'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 61.6265ms 200 application/javascript
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 267.7703ms 200 application/javascript
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 125.0116ms 200 application/javascript
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/css/style.bundle.css'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\css\style.bundle.css'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 643.2734ms 200 text/css
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/plugins/global/plugins.bundle.js'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\plugins\global\plugins.bundle.js'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 811.6387ms 200 application/javascript
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/media/svg/illustrations/login-visual-4.svg  
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/media/svg/illustrations/login-visual-4.svg'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\media\svg\illustrations\login-visual-4.svg'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 27.8531ms 200 image/svg+xml
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/media/logos/favicon.ico  
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/media/logos/favicon.ico'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\media\logos\favicon.ico'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 11.8551ms 200 image/x-icon
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/Account/Login application/x-www-form-urlencoded 44
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.AccountController.Login (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "Login", controller = "Account", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Mozo.Model.Seguridad.PermisoModel) on controller Mozo.Controllers.AccountController (Mozo).
+info: System.Net.Http.HttpClient.ApiA.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/AccountApi/GetToken?NoUsuario=jabregu&NoClave=123456&CoEmpresa=1&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.ApiA.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/AccountApi/GetToken?NoUsuario=jabregu&NoClave=123456&CoEmpresa=1&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.ApiA.ClientHandler[101]
+      Received HTTP response after 1287.4132ms - OK
+info: System.Net.Http.HttpClient.ApiA.LogicalHandler[101]
+      End processing HTTP request after 1297.5255ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/AccountApi/GetById?NoAccessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJVc3VhcmlvIjoie1wiQ29QZXJtaXNvXCI6MixcIkNvRW1wcmVzYVwiOjEsXCJDb1VzdWFyaW9cIjoyMixcIk5vVXN1YXJpb1wiOlwiamFicmVndVwiLFwiTm9QZXJzb25hXCI6XCJKb25hdFxcdTAwRTFuXCIsXCJOb0FwZWxsaWRvUFwiOlwiQWJyZWdcXHUwMEZBXCIsXCJOb0FwZWxsaWRvTVwiOlwiQ2hhbGNvXCIsXCJGZUluZ3Jlc29cIjpcIjIwMjAwOTIyMTkyNjA2XCJ9IiwibmJmIjoxNjAwODIwNzY2LCJleHAiOjE2MDA4MjA4MjYsImlhdCI6MTYwMDgyMDc2Nn0.bQgKg2lz6-H6g6MU7pbMve7_CZmRwMUrqs66VWBnAbM&NoRefreshToken=8fdb0019bbaf4942865dd8cb2f446b4e&FeExpiration=20200923002706
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/AccountApi/GetById?NoAccessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJVc3VhcmlvIjoie1wiQ29QZXJtaXNvXCI6MixcIkNvRW1wcmVzYVwiOjEsXCJDb1VzdWFyaW9cIjoyMixcIk5vVXN1YXJpb1wiOlwiamFicmVndVwiLFwiTm9QZXJzb25hXCI6XCJKb25hdFxcdTAwRTFuXCIsXCJOb0FwZWxsaWRvUFwiOlwiQWJyZWdcXHUwMEZBXCIsXCJOb0FwZWxsaWRvTVwiOlwiQ2hhbGNvXCIsXCJGZUluZ3Jlc29cIjpcIjIwMjAwOTIyMTkyNjA2XCJ9IiwibmJmIjoxNjAwODIwNzY2LCJleHAiOjE2MDA4MjA4MjYsImlhdCI6MTYwMDgyMDc2Nn0.bQgKg2lz6-H6g6MU7pbMve7_CZmRwMUrqs66VWBnAbM&NoRefreshToken=8fdb0019bbaf4942865dd8cb2f446b4e&FeExpiration=20200923002706
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 69.7854ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 112.9302ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Cuenta/MenuApi/GetAllModulo?CoPersona=22&NoIcono=flaticon-layer&CoEmpresa=1&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Cuenta/MenuApi/GetAllModulo?CoPersona=22&NoIcono=flaticon-layer&CoEmpresa=1&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 3414.0723ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 3427.5613ms - OK
+info: Microsoft.AspNetCore.Mvc.RedirectToActionResult[1]
+      Executing RedirectResult, redirecting to /Home/Index.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.AccountController.Login (Mozo) in 5527.9066ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.AccountController.Login (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 5585.8174ms 302 
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/Home/Index  
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.HomeController.Index (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "Index", controller = "Home", area = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index() on controller Mozo.Controllers.HomeController (Mozo).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view Index.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view Index executed in 68.5157ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.HomeController.Index (Mozo) in 78.0695ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.HomeController.Index (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 142.8009ms 200 text/html; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/plugins/custom/prismjs/prismjs.bundle.css  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/css/style.bundle.css  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/plugins/global/plugins.bundle.css  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/css/themes/layout/brand/dark.css  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/css/themes/layout/header/base/light.css  
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/css/themes/layout/header/base/light.css'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\css\themes\layout\header\base\light.css'
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/plugins/custom/prismjs/prismjs.bundle.css'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\plugins\custom\prismjs\prismjs.bundle.css'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/css/themes/layout/header/menu/light.css  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 45.5408ms 200 text/css
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/css/themes/layout/aside/dark.css  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 104.2622ms 200 text/css
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/css/themes/layout/brand/dark.css'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\css\themes\layout\brand\dark.css'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets-custom/css/style.css  
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets-custom/css/style.css'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets-custom\css\style.css'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 411.0386ms 200 text/css
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/css/themes/layout/aside/dark.css'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\css\themes\layout\aside\dark.css'
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/css/themes/layout/header/menu/light.css'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\css\themes\layout\header\menu\light.css'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 87.5686ms 200 text/css
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/plugins/global/plugins.bundle.css'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\plugins\global\plugins.bundle.css'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 443.0679ms 200 text/css
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 287.523ms 200 text/css
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/js/scripts.bundle.js  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/plugins/custom/prismjs/prismjs.bundle.js  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/plugins/global/plugins.bundle.js  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets-custom/js/CtlUpload.js  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 619.6215ms 200 text/css
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/plugins/custom/prismjs/prismjs.bundle.js'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\plugins\custom\prismjs\prismjs.bundle.js'
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/js/scripts.bundle.js'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\js\scripts.bundle.js'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/media/logos/logo-light.png  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 194.2846ms 200 application/javascript
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 417.4952ms 200 application/javascript
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/media/svg/flags/226-united-states.svg  
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/media/svg/flags/226-united-states.svg'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\media\svg\flags\226-united-states.svg'
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/media/logos/logo-light.png'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\media\logos\logo-light.png'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/media/svg/flags/128-spain.svg  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 182.9139ms 200 image/svg+xml
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 600.5882ms 200 image/png
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets-custom/js/CtlUpload.js'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets-custom\js\CtlUpload.js'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/media/svg/flags/063-japan.svg  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 770.7003ms 200 application/javascript
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/media/svg/flags/063-japan.svg'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\media\svg\flags\063-japan.svg'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/media/svg/flags/162-germany.svg  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 137.3394ms 200 image/svg+xml
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/media/svg/flags/162-germany.svg'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\media\svg\flags\162-germany.svg'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/media/svg/flags/195-france.svg  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 372.0772ms 200 image/svg+xml
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/media/svg/flags/195-france.svg'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\media\svg\flags\195-france.svg'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 538.0351ms 200 image/svg+xml
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/media/svg/flags/128-spain.svg'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\media\svg\flags\128-spain.svg'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 1190.1475ms 200 image/svg+xml
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/css/style.bundle.css'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\css\style.bundle.css'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 3472.4712ms 200 text/css
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/plugins/global/plugins.bundle.js'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\plugins\global\plugins.bundle.js'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 3456.1908ms 200 application/javascript
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/plugins/global/fonts/keenthemes-icons/Ki.woff  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/plugins/global/fonts/flaticon2/Flaticon2.woff  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/plugins/global/fonts/flaticon/Flaticon.woff  
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/plugins/global/fonts/flaticon2/Flaticon2.woff'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\plugins\global\fonts\flaticon2\Flaticon2.woff'
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/plugins/global/fonts/keenthemes-icons/Ki.woff'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\plugins\global\fonts\keenthemes-icons\Ki.woff'
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/plugins/global/fonts/flaticon/Flaticon.woff'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\plugins\global\fonts\flaticon\Flaticon.woff'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 123.2129ms 200 application/font-woff
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 147.8823ms 200 application/font-woff
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 108.8179ms 200 application/font-woff
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/Maestro/Empresa/Index  
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Areas.Maestro.Controllers.EmpresaController.Index (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {area = "Maestro", action = "Index", controller = "Empresa"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index(Mozo.Model.Maestro.EmpresaModel) on controller Mozo.Areas.Maestro.Controllers.EmpresaController (Mozo).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view Index.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view Index executed in 1606.4922ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Areas.Maestro.Controllers.EmpresaController.Index (Mozo) in 1782.4052ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Areas.Maestro.Controllers.EmpresaController.Index (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 2212.3893ms 200 text/html; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets-custom/js/CtlUpload.js  
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[6]
+      The file /assets-custom/js/CtlUpload.js was not modified
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 53.0696ms 304 application/javascript
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/Maestro/Empresa/GetAll?_=1600820790294  
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Areas.Maestro.Controllers.EmpresaController.GetAll (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {area = "Maestro", action = "GetAll", controller = "Empresa"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll(Mozo.Model.Maestro.EmpresaModel) on controller Mozo.Areas.Maestro.Controllers.EmpresaController (Mozo).
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/EmpresaApi/GetAll?FlModuloGastoPersonalesPerfilRegistrador=8&FlModuloCondominioPerfilRegistrador=3&FlModuloSoportePerfilRegistrador=5&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/EmpresaApi/GetAll?FlModuloGastoPersonalesPerfilRegistrador=8&FlModuloCondominioPerfilRegistrador=3&FlModuloSoportePerfilRegistrador=5&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 365.9331ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 484.9459ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=-1&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=-1&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 204.9562ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 261.8959ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=1&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=1&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 36.1196ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 52.2816ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=2&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=2&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 73.2967ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 90.7706ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=3&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=3&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 31.8936ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 51.1525ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=4&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=4&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 38.0739ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 53.3752ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=5&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=5&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 26.499ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 40.3638ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=6&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=6&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 36.8044ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 59.9644ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=7&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=7&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 38.8656ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 54.3291ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=8&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=8&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 54.7415ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 129.2007ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=9&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=9&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 179.6988ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 231.009ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=10&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=10&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 25.1139ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 39.3886ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=11&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=11&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 187.6219ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 218.3897ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=12&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=12&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 39.5595ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 54.3028ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=13&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=13&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 24.0843ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 48.1653ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=14&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=14&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 222.7257ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 262.6825ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=15&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=15&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 38.4931ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 61.5117ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=16&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=16&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 38.6368ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 58.4012ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=17&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=17&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 35.0635ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 70.2352ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=18&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=18&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 36.7441ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 55.9644ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=19&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=19&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 24.1726ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 37.6261ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=21&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAllActivo?CoEmpresa=21&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 47.1831ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 69.9015ms - OK
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.PartialViewResultExecutor[1]
+      Executing PartialViewResult, running view GetAll.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.PartialViewResultExecutor[4]
+      Executed PartialViewResult - view (null) executed in 322.2243ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Areas.Maestro.Controllers.EmpresaController.GetAll (Mozo) in 6691.7018ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Areas.Maestro.Controllers.EmpresaController.GetAll (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 6850.1552ms 200 text/html; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 35.9227ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 98.1853ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 17.461ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 80.8929ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 4.9185ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 77.2409ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 8.3672ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 107.9403ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 16.0956ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 205.2982ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 22.0901ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 155.9271ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 15.4632ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 121.5302ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 20.609ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 105.9024ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 33.2926ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 174.894ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 9.206ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 132.2477ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/plugins/global/fonts/line-awesome/la-solid-900.woff2  
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/plugins/global/fonts/line-awesome/la-solid-900.woff2'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\plugins\global\fonts\line-awesome\la-solid-900.woff2'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 22.0875ms 200 font/woff2
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/Maestro/Empresa/GetById?CoEmpresa=1&CoEstadoPagina=2&_=1600820790305  
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Areas.Maestro.Controllers.EmpresaController.GetById (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {area = "Maestro", action = "GetById", controller = "Empresa"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetById(Mozo.Model.Maestro.EmpresaModel) on controller Mozo.Areas.Maestro.Controllers.EmpresaController (Mozo).
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/EmpresaApi/GetById?FlModuloGastoPersonalesPerfilRegistrador=8&FlModuloCondominioPerfilRegistrador=3&FlModuloSoportePerfilRegistrador=5&CoEmpresa=1&CoEstadoPagina=2
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/EmpresaApi/GetById?FlModuloGastoPersonalesPerfilRegistrador=8&FlModuloCondominioPerfilRegistrador=3&FlModuloSoportePerfilRegistrador=5&CoEmpresa=1&CoEstadoPagina=2
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 44.1597ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 55.5668ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/UbigeoApi/GetAllDepartamento?CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/UbigeoApi/GetAllDepartamento?CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 32.2869ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 39.864ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/UbigeoApi/GetAllProvincia?CoDepartamento=14&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/UbigeoApi/GetAllProvincia?CoDepartamento=14&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 27.3112ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 41.3372ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/UbigeoApi/GetAllDistrito?CoDepartamento=14&CoProvincia=01&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/UbigeoApi/GetAllDistrito?CoDepartamento=14&CoProvincia=01&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 22.8515ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 49.1646ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoGeneralApi/GetById?CoTipo=4&CoModulo=-2&CoGrupo=6&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoGeneralApi/GetById?CoTipo=4&CoModulo=-2&CoGrupo=6&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 46.3367ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 63.056ms - OK
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.PartialViewResultExecutor[1]
+      Executing PartialViewResult, running view GetById.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.PartialViewResultExecutor[4]
+      Executed PartialViewResult - view (null) executed in 68.1394ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Areas.Maestro.Controllers.EmpresaController.GetById (Mozo) in 709.2436ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Areas.Maestro.Controllers.EmpresaController.GetById (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 785.8976ms 200 text/html; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets-custom/js/area/maestro/empresa/empresa-seguridad.js?_=1600820790306  
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets-custom/js/area/maestro/empresa/empresa-seguridad.js'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets-custom\js\area\maestro\empresa\empresa-seguridad.js'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 5.5151ms 200 application/javascript
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 3.8117ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 21.6577ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 4.9689ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 29.8831ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/Seguridad/EmpresaModulo/Index?CoEmpresa=1&CoEstadoPagina=2&_=1600820790308  
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Areas.Seguridad.Controllers.EmpresaModuloController.Index (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {area = "Seguridad", action = "Index", controller = "EmpresaModulo"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index(Mozo.Model.Seguridad.EmpresaModuloModel) on controller Mozo.Areas.Seguridad.Controllers.EmpresaModuloController (Mozo).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view Index.
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/media/users/blank.png  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/plugins/global/fonts/socicon/socicon.woff  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/plugins/global/fonts/@fortawesome/fa-solid-900.woff2  
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/media/users/blank.png'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\media\users\blank.png'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 189.5075ms 200 image/png
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/plugins/global/fonts/socicon/socicon.woff'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\plugins\global\fonts\socicon\socicon.woff'
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets/plugins/global/fonts/@fortawesome/fa-solid-900.woff2'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets\plugins\global\fonts\@fortawesome\fa-solid-900.woff2'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 370.2082ms 200 application/font-woff
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 377.4822ms 200 font/woff2
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view Index executed in 826.8741ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Areas.Seguridad.Controllers.EmpresaModuloController.Index (Mozo) in 901.3717ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Areas.Seguridad.Controllers.EmpresaModuloController.Index (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 971.4448ms 200 text/html; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/Seguridad/EmpresaModulo/GetAll?CoEmpresa=1&_=1600820790309  
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Areas.Seguridad.Controllers.EmpresaModuloController.GetAll (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {area = "Seguridad", action = "GetAll", controller = "EmpresaModulo"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll(Mozo.Model.Seguridad.EmpresaModuloModel) on controller Mozo.Areas.Seguridad.Controllers.EmpresaModuloController (Mozo).
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAll?CoEmpresa=1&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAll?CoEmpresa=1&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 102.4406ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 125.8306ms - OK
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.PartialViewResultExecutor[1]
+      Executing PartialViewResult, running view GetAll.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.PartialViewResultExecutor[4]
+      Executed PartialViewResult - view (null) executed in 31.5045ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Areas.Seguridad.Controllers.EmpresaModuloController.GetAll (Mozo) in 354.6359ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Areas.Seguridad.Controllers.EmpresaModuloController.GetAll (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 463.4398ms 200 text/html; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 59.5461ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 380.4185ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 16.4846ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 102.3961ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 15.4945ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 83.3355ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: System.Net.Http.HttpClient.ApiA.LogicalHandler[100]
+      Start processing HTTP request POST http://localhost/Mozo.Api/AccountApi/RenewToken
+info: System.Net.Http.HttpClient.ApiA.ClientHandler[100]
+      Sending HTTP request POST http://localhost/Mozo.Api/AccountApi/RenewToken
+info: System.Net.Http.HttpClient.ApiA.ClientHandler[101]
+      Received HTTP response after 17083.4867ms - OK
+info: System.Net.Http.HttpClient.ApiA.LogicalHandler[101]
+      End processing HTTP request after 17097.2143ms - OK
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 25220.9502ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 47855.4739ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 11.8734ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 788.0426ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 7.8658ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 576.1044ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 10.3374ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 446.2103ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 17.7363ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 518.5304ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 22.9905ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 2544.095ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 4.7508ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 42.9373ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 35.442ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 1541.921ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 13.0473ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 1124.7814ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 15.3966ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 58.0507ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 11.4537ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 48.0784ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/plugins/global/toastr.js.map  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 701.8149ms 404 
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/Maestro/Empresa/GetById?CoEmpresa=1&CoEstadoPagina=2&_=1600820790311  
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Areas.Maestro.Controllers.EmpresaController.GetById (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {area = "Maestro", action = "GetById", controller = "Empresa"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetById(Mozo.Model.Maestro.EmpresaModel) on controller Mozo.Areas.Maestro.Controllers.EmpresaController (Mozo).
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/EmpresaApi/GetById?FlModuloGastoPersonalesPerfilRegistrador=8&FlModuloCondominioPerfilRegistrador=3&FlModuloSoportePerfilRegistrador=5&CoEmpresa=1&CoEstadoPagina=2
+info: System.Net.Http.HttpClient.ApiA.LogicalHandler[100]
+      Start processing HTTP request POST http://localhost/Mozo.Api/AccountApi/RenewToken
+info: System.Net.Http.HttpClient.ApiA.ClientHandler[100]
+      Sending HTTP request POST http://localhost/Mozo.Api/AccountApi/RenewToken
+info: System.Net.Http.HttpClient.ApiA.ClientHandler[101]
+      Received HTTP response after 68.8426ms - OK
+info: System.Net.Http.HttpClient.ApiA.LogicalHandler[101]
+      End processing HTTP request after 79.1346ms - OK
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/EmpresaApi/GetById?FlModuloGastoPersonalesPerfilRegistrador=8&FlModuloCondominioPerfilRegistrador=3&FlModuloSoportePerfilRegistrador=5&CoEmpresa=1&CoEstadoPagina=2
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 28.8263ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 1661.4058ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/UbigeoApi/GetAllDepartamento?CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/UbigeoApi/GetAllDepartamento?CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 43.9313ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 65.0989ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/UbigeoApi/GetAllProvincia?CoDepartamento=14&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/UbigeoApi/GetAllProvincia?CoDepartamento=14&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 16.9063ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 29.0547ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/UbigeoApi/GetAllDistrito?CoDepartamento=14&CoProvincia=01&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/UbigeoApi/GetAllDistrito?CoDepartamento=14&CoProvincia=01&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 27.3324ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 41.7345ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Maestro/TipoGeneralApi/GetById?CoTipo=4&CoModulo=-2&CoGrupo=6&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Maestro/TipoGeneralApi/GetById?CoTipo=4&CoModulo=-2&CoGrupo=6&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 92.906ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 106.761ms - OK
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.PartialViewResultExecutor[1]
+      Executing PartialViewResult, running view GetById.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.PartialViewResultExecutor[4]
+      Executed PartialViewResult - view (null) executed in 16.6407ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Areas.Maestro.Controllers.EmpresaController.GetById (Mozo) in 2305.0534ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Areas.Maestro.Controllers.EmpresaController.GetById (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 2337.5485ms 200 text/html; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets-custom/js/area/maestro/empresa/empresa-seguridad.js?_=1600820790312  
+info: Microsoft.AspNetCore.StaticFiles.StaticFileMiddleware[2]
+      Sending file. Request path: '/assets-custom/js/area/maestro/empresa/empresa-seguridad.js'. Physical path: 'D:\Desarrollo\dolcipalmabeltran\admin\Mozo\wwwroot\assets-custom\js\area\maestro\empresa\empresa-seguridad.js'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 12.6752ms 200 application/javascript
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 5.8511ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 29.3648ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 22.5389ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 116.3503ms 200 application/json; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/Seguridad/EmpresaModulo/Index?CoEmpresa=1&CoEstadoPagina=2&_=1600820790314  
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Areas.Seguridad.Controllers.EmpresaModuloController.Index (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {area = "Seguridad", action = "Index", controller = "EmpresaModulo"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Index(Mozo.Model.Seguridad.EmpresaModuloModel) on controller Mozo.Areas.Seguridad.Controllers.EmpresaModuloController (Mozo).
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view Index.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view Index executed in 21.0037ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Areas.Seguridad.Controllers.EmpresaModuloController.Index (Mozo) in 123.5038ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Areas.Seguridad.Controllers.EmpresaModuloController.Index (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 299.9522ms 200 text/html; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/Seguridad/EmpresaModulo/GetAll?CoEmpresa=1&_=1600820790315  
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Areas.Seguridad.Controllers.EmpresaModuloController.GetAll (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {area = "Seguridad", action = "GetAll", controller = "EmpresaModulo"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll(Mozo.Model.Seguridad.EmpresaModuloModel) on controller Mozo.Areas.Seguridad.Controllers.EmpresaModuloController (Mozo).
+info: System.Net.Http.HttpClient.Api.LogicalHandler[100]
+      Start processing HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAll?CoEmpresa=1&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[100]
+      Sending HTTP request GET http://localhost/Mozo.Api/Seguridad/EmpresaModuloApi/GetAll?CoEmpresa=1&CoEstadoPagina=0
+info: System.Net.Http.HttpClient.Api.ClientHandler[101]
+      Received HTTP response after 122.0304ms - OK
+info: System.Net.Http.HttpClient.Api.LogicalHandler[101]
+      End processing HTTP request after 144.9421ms - OK
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.PartialViewResultExecutor[1]
+      Executing PartialViewResult, running view GetAll.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.PartialViewResultExecutor[4]
+      Executed PartialViewResult - view (null) executed in 17.8351ms.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Areas.Seguridad.Controllers.EmpresaModuloController.GetAll (Mozo) in 322.536ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Areas.Seguridad.Controllers.EmpresaModuloController.GetAll (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 675.0566ms 200 text/html; charset=utf-8
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost:65302/assets/plugins/global/toastr.js.map  
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 89.7692ms 404 
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost:65302/AccountApi/GetToken application/json; charset=utf-8 0
+info: Microsoft.AspNetCore.Cors.Infrastructure.CorsService[4]
+      CORS policy execution successful.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[3]
+      Route matched with {action = "GetToken", controller = "AccountApi", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetToken() on controller Mozo.Controllers.api.AccountApiController (Mozo).
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor[1]
+      Executing ObjectResult, writing value of type 'Mozo.Model.Seguridad.GlobalTokenModel'.
+info: Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker[2]
+      Executed action Mozo.Controllers.api.AccountApiController.GetToken (Mozo) in 7.6763ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Mozo.Controllers.api.AccountApiController.GetToken (Mozo)'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished in 56.5339ms 200 application/json; charset=utf-8
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

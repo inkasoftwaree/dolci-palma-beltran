@@ -1,0 +1,103 @@
+﻿@model TipoModel
+@{
+    ViewBag.Title = "Maestros - sub categorias";
+    Layout = null;
+}
+
+<div id="DivTipoHijo" class='container' data-codigo='@Html2.Codigo(new {CoEmpresa = Model.CoEmpresa, CoModulo = Model.CoModulo, CoGrupo = Model.CoGrupo, CoGrupoPadre = Model.CoGrupoPadre, CoTipoPadre = Model.CoTipoPadre, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo })' >
+
+</div>
+
+
+
+<script type="text/javascript">
+
+       // Mozo.Maestro.tipohijo = {};
+
+    (function (tipohijo, $, undefined) {
+        tipohijo.nameSpace = 'tipohijo.';    
+
+        tipohijo.getAll = function () {
+            let filter = $("#DivTipoHijo").ToJson($(this).ToJson());
+            $(filter).getX({
+                url: 'Maestro/Tipo/GetAllHijo', flLocal: true
+            }).done(function (d) {
+                $("#DivTipoHijo").html(d);
+            }).always(function () {
+                $('#DivTipoHijo > #TblTipoHijo').tablaFuncional({ funcion: tipohijo.nameSpace + 'getAll' });
+                $({
+                    idContainer: 'DivTipoHijo', nameSpace: 'tipohijo',
+                    list:
+                        [
+                            { command: 'state', function: 'updateState' },
+                            { command: 'delete', function: 'delete' }
+                        ]
+                }).confirm();
+                $('#DivTipoHijo a[data-toggle="edit-tipohijo"]').unbind("click").on('click', tipohijo.getById);
+            });
+        };
+
+        //$(function () {
+        //    GetsTipoHijo();
+        //    //$("#btnNuevoTipoHijo").click(GetTipoHijo);
+        //});
+
+
+        tipohijo.getById = function () {
+            let filter = $.extend({}, $("#DivTipoHijo").ToJson(), $(this).ToJson());
+            $(filter).getX({
+                url: 'Maestro/Tipo/GetById', flLocal: true
+            }).done(function (d) {
+                var WinTipoGet = new WinX({
+                    Id: 'TipoGet',
+                    Titulo: 'Mantenimiento',
+                    BotonGraba: {
+                        Funcion: tipohijo.nameSpace + 'insertAndUpdate'
+                    }
+                }).Muestra(d);
+            }).always(function () {
+                $('#FrmTipoGet').validate(DefaultOptionValidate);
+            });
+        };
+
+
+        //         $(function () {
+        //    $('#FrmTipoHijo').validate(DefaultOptionValidate);
+        //});
+
+
+        tipohijo.insertAndUpdate = function () {
+            if ($("#FrmTipoGet").valid()) {
+                let data = $("#FrmTipoGet").ToJson();
+                $(data).postX({
+                    url: 'Maestro/TipoApi/' + MZUtil.accion(data)
+                }).done(function (item) {
+                        tipohijo.getById.call({ codigo: item });
+                        tipohijo.getAll.call({ codigo: PaginaActiva('TblTipoHijo') });
+                        //tipohijo.gelAll.call({ codigo: PaginaActiva('TblTipo') });
+                });
+            }
+        };
+
+        tipohijo.delete = function () {
+            $($(this).get(0)).postX({
+                url: 'Maestro/TipoApi/Delete'
+            }).always(tipohijo.getAll);
+        };
+
+
+        tipohijo.updateState = function () {
+            $($(this).get(0)).postX({
+                url: 'Maestro/TipoApi/UpdateState'
+            }).always(tipohijo.getAll);
+        };
+
+
+
+
+    }(window.tipohijo = window.tipohijo || {}, jQuery));
+
+    tipohijo.getAll();
+
+</script>
+

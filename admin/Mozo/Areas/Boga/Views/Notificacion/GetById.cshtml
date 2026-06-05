@@ -1,0 +1,94 @@
+@model Tuple<NotificacionModel, CtlUpload>
+@{
+    Layout = null;
+    // CtlUpload File = (CtlUpload)ViewBag.File;
+
+    NotificacionModel Notifiacion = Model.Item1;
+    CtlUpload File = Model.Item2;
+}
+
+
+<div class="alert alert-custom alert-secondary alert-shadow fade show pb-2 pt-2" role="alert">
+    <div class="alert-icon">
+        <i class="fas fa-file-export"></i>
+    </div>
+    <div class="alert-text">
+        @if (Notifiacion.CoEstadoPagina == EnuCommon.CoEstadoPagina.Edicion)
+        {
+            <div class="row">
+                <div class="col-12">
+                    <a href="#" class="d-flex align-items-center text-dark text-hover-primary font-size-h5 font-weight-bold mr-3">
+                        @string.Concat("Notificación N° ", Notifiacion.NuNotificacion.CerosIzquierda(4), "-", Notifiacion.NuAnno)
+                    </a>
+                </div>
+            </div>
+        }
+        <div class="row">
+            <div class="col-12">
+                <a href="#" class="text-dark-50 text-hover-primary font-weight-bold mr-lg-8 mr-5 mb-lg-0 mb-2">
+                    @string.Concat("Documento: ", Notifiacion.NoTipoDocumento, " ", Notifiacion.NuDocumento.CerosIzquierda(4), "-", Notifiacion.NuAnnoDocumento)
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<form class='form' id='FrmNotificacionGet' data-codigo='@Html2.Codigo(new {CoEmpresa = Notifiacion.CoEmpresa, CoExpediente = Notifiacion.CoExpediente, CoDocumento = Notifiacion.CoDocumento, CoNotificacion = Notifiacion.CoNotificacion, CoEstadoPagina = Notifiacion.CoEstadoPagina })'>
+    <div class='card-body'>
+
+        <div class="form-group row">
+            @if (Notifiacion.CoEstadoPagina == EnuCommon.CoEstadoPagina.Nuevo)
+            {
+                <label class='col-md-2 col-form-label' for='NuNotificacion'>Notificación N°</label>
+                <div class="col-lg-4">
+                    <div class="input-group">
+                        <input type='number' readonly="readonly" class='form-control form-control-solid' id="NuNotificacion" name="NuNotificacion" required='required' />
+                        <input type='number' readonly="readonly" class='form-control form-control-solid' id="NuAnno" name="NuAnno" required='required' />
+                    </div>
+                </div>
+            }
+            <label class='col-md-2 col-form-label' for='FeNotificacion'>Fecha</label>
+            <div class="col-lg-4">
+                <input type="date" required class="form-control form-control-solid" id="FeNotificacion" name="FeNotificacion" placeholder="Fecha notificación" value="@Notifiacion.FeNotificacion.InputFecha()[0]" />
+            </div>
+        </div>
+
+        <div class='form-group row'>
+            <label class='col-md-2 col-form-label' for='TxAsunto'>Asunto</label>
+            <div class="col-md-10">
+                <textarea id="TxDescripcion" name="TxDescripcion" rows="4" style='overflow:hidden; overflow-wrap:break-word; resize:none; height:35px;' maxlength='700' class='form-control form-control-solid'></textarea>
+            </div>
+        </div>
+
+
+
+        <div class="form-group row">
+            <div class="col-lg-6">
+                <label>Notificado:</label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        @EnuTipoGeneral.TipoPersona.Boga.Notificado.ButtonIndex("#FrmNotificacionGet select[id=CoNotificado]")
+                    </div>
+                    <select id="CoNotificado" name="CoNotificado" data-type="int" class="form-control" asp-items="@ViewBag.NotificadoCol" required='required'>
+                        <option value="" selected="selected">Notificado...</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <label>Vinculo:</label>
+                <input type='text' class='form-control' id="NoVinculo" name="NoVinculo" maxlength='150' />
+            </div>
+        </div>
+
+
+        <div class="form-group row">
+            <div class='col-md3'>
+                @await Html.PartialAsync("~/Views/CtlUpload/Index.cshtml", File)
+            </div>
+            <div class="col-xl-9 col-lg-9 col-md-9">
+                <a href="@Url2.Get("GetByIdArchivo","NoticacionApi","Boga", new NotificacionModel() { CoEmpresa = Notifiacion.CoEmpresa, CoNotificacion=Notifiacion.CoNotificacion })" target="_blank" id="NoArchivo" name="NoArchivo" class="text-dark-75 font-weight-bold font-size-lg"><i class="@Notifiacion.NoExtension.Minuscula()"></i> @string.Concat(Notifiacion.NoArchivo, ".", Notifiacion.NoExtension)</a>
+            </div>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,32 @@
+@model IEnumerable<TipoPersonaModel>
+@{
+    Layout = null;
+}
+@if (Model.Count() > 0)
+{
+<div class="card-body m-0 p-0 ">
+
+    <ul class="list-unstyled">
+
+        @foreach (TipoPersonaModel ItemGroup in Model.GroupBy(x => new { x.CoModulo, x.NoModuloDescripcion }).Select(y => new TipoPersonaModel() { CoModulo = y.Key.CoModulo, NoModuloDescripcion = y.Key.NoModuloDescripcion }))
+        {
+        <li>
+            <span style="padding-left:2em" class="text-muted font-weight-bold">
+                @ItemGroup.NoModuloDescripcion
+            </span>
+            <ul class="list-unstyled">
+                @foreach (TipoPersonaModel TipoPersona in Model.Where(x => x.CoModulo == ItemGroup.CoModulo))
+                {
+                    <li>
+                        @await Html.PartialAsync("~/Areas/Maestro/Views/TipoPersona/_TipoPersona.cshtml", TipoPersona)                       
+                    </li>
+                }
+            </ul>
+
+        </li>
+                }
+          
+        </ul>
+</div>
+}
+

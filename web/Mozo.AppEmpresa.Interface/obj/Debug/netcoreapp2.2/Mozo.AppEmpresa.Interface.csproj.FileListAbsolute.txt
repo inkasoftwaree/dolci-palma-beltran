@@ -1,0 +1,3 @@
+D:\Desarrollo\CentroConciliacion\Conciliacion\Mozo.AppEmpresa.Interface\obj\Debug\netcoreapp2.2\Mozo.AppEmpresa.Interface.csproj.CoreCompileInputs.cache
+D:\Desarrollo\CentroConciliacion\Conciliacion\Mozo.AppEmpresa.Interface\obj\Debug\netcoreapp2.2\Mozo.AppEmpresa.Interface.AssemblyInfoInputs.cache
+D:\Desarrollo\CentroConciliacion\Conciliacion\Mozo.AppEmpresa.Interface\obj\Debug\netcoreapp2.2\Mozo.AppEmpresa.Interface.AssemblyInfo.cs

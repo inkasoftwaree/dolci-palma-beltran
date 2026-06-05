@@ -1,0 +1,330 @@
+﻿@model Tuple<SoporteModel, CtlUpload>
+@{
+    Layout = null;
+    SoporteModel Soporte = Model.Item1;
+    CtlUpload File = Model.Item2;
+    //SelectList TipoDocumentoCol = ViewBag.TipoDocumentoCol;
+
+
+    SelectList EstadoList = new SelectList(new List<TipoModel>()
+{
+            new TipoModel(){NoTipo ="Abierto", CoTipo=0},
+            new TipoModel(){NoTipo ="Cerrado", CoTipo=1},
+        }, "CoTipo", "NoTipo", Soporte.CoEstReg);
+
+
+    SelectList TipoTiempoList = new SelectList(new List<TipoModel>()
+{
+            new TipoModel(){NoTipo ="Minuto", CoTipo=1},
+            new TipoModel(){NoTipo ="Hora", CoTipo=2},
+            new TipoModel(){NoTipo ="Dia", CoTipo=3},
+        }, "CoTipo", "NoTipo", Soporte.CoTipoTiempo);
+
+
+    SelectList TipoSoporteList = new SelectList(new List<TipoModel>()
+{
+            new TipoModel(){NoTipo ="Incidencia", CoTipo=1},
+            new TipoModel(){NoTipo ="Requerimiento", CoTipo=2}
+        }, "CoTipo", "NoTipo", Soporte.CoTipoSoporte);
+
+    @*<select id="CoTipoSoporte" name="CoTipoSoporte" data-type="int" title="Tipo Soporte" required class="form-control form-control-solid">
+            <option value="1" selected="selected">Incidencia</option>
+            <option value="2" selected="selected">Requerimiento</option>
+        </select>*@
+
+}
+
+<form class="form" data-codigo='@Html2.Codigo(new { CoEmpresa = Soporte.CoEmpresa, CoSoporte = Soporte.CoSoporte, CoGrupo = Soporte.CoGrupo, CoEstadoPagina = Soporte.CoEstadoPagina })' id="FrmSoporteGet">
+    <div class="card-body">
+        <h3 class="font-size-lg text-dark font-weight-bold mb-6">Fecha y hora:</h3>
+        <div class='mb-5'>
+            <div class="row">
+                <div class="col-md-6 col-12 col-sm-12">
+                    <div class="row">
+                        <div class="col-md-7">
+                            <div class="form-group">
+                                <input type="date" class="form-control form-control-solid" id="FeIngreso" name="FeIngreso" value="@Soporte.FeIngreso" />
+                                <span class="form-text text-dark-75">Ingreso</span>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="form-group">
+                                <input type="time" id="HoIngreso" name="HoIngreso" value="@Soporte.HoIngreso" required class="form-control form-control-solid" />
+                                <span class="form-text text-dark-75">Hora</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12 col-sm-12">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="form-group" title="Duración">
+                                <input type="number" id="NuDuracion" name="NuDuracion" value="@Soporte.NuDuracion" class="form-control form-control-solid" />
+                                <span class="form-text text-dark-75">
+                                    <select number" id="CoTipoTiempo" name="CoTipoTiempo" asp-items="@TipoTiempoList" data-type="int" class="input-xs bg-transparent border-0"></select>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-12 col-sm-12">
+                    <div class="row">
+                        <div class="col-md-7">
+                            <div class="form-group">
+                                <input type="date" id="FeCierre" name="FeCierre" value="@Soporte.FeCierre" class="form-control form-control-solid" />
+                                <span class="form-text text-dark-75">
+                                    <select id="CoEstReg" name="CoEstReg" asp-items="@EstadoList" data-type="int" required class="input-xs bg-transparent border-0"></select>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="form-group">
+                                <input type="time" id="HoCierre" name="HoCierre" value="@Soporte.HoCierre" class="form-control form-control-solid" />
+                                <span class="form-text text-dark-75">Hora</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12 col-sm-12">
+                    <div class="row">
+                        <div class="col-md-7">
+                            <div class="form-group">
+                                <input type="date" id="FeLimite" name="FeLimite" value="@Soporte.FeLimite" class="form-control form-control-solid" />
+                                <span class="form-text text-dark-75">Limite</span>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="form-group">
+                                <input type="time" id="HoLimite" name="HoLimite" value="@Soporte.HoLimite" class="form-control form-control-solid" />
+                                <span class="form-text text-dark-75">Hora</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h3 class="font-size-lg text-dark font-weight-bold mb-6">Usuario:</h3>
+        <div class='mb-5'>
+            <div class="row">
+                <div class="col-md-6 col-12 col-sm-12">
+                    <div class="input-group">
+                        @EnuTipoGeneral.TipoPersona.Soporte.Cliente.ButtonIndex("FrmSoporteGet", "CoCliente")
+                        <select data-type="int" id="CoCliente" name="CoCliente" required class="form-control form-control-solid">
+                            @if (Soporte.CoEstadoPagina == EnuCommon.CoEstadoPagina.Edicion && Soporte.CoCliente > 0)
+                            {
+                                <option selected="selected" value="@Soporte.CoCliente">@Soporte.NoUsuarioAtendido</option>
+                            }
+                            else
+                            {
+                                <option selected="selected" value="">Cliente</option>
+                            }
+                        </select>
+                    </div>
+                    <span class="form-text text-dark-75">Cliente</span>
+                </div>
+                <div class="col-md-6 col-12 col-sm-12">
+                    <div class="form-group">
+                        <select data-type="int" id="CoEspecialista" name="CoEspecialista" asp-items="@ViewBag.EspecialistaCol" required class="form-control form-control-solid"></select>
+                        <span class="form-text text-dark-75">Especialista</span>
+                    </div>
+                </div>
+
+
+
+                @*<div class="col-md-6 col-12 col-sm-12">
+                        <div class="form-group">
+                            <select data-type="int" id="CoEspecialista" name="CoEspecialista" asp-items="@ViewBag.EspecialistaCol" required class="form-control form-control-solid"></select>
+                            <span for="CoEspecialista">Especialista</span>
+                        </div>
+                    </div>*@
+            </div>
+        </div>
+        <h3 class="font-size-lg text-dark font-weight-bold mb-6">Detalle (@Soporte.CoSoporte.CerosIzquierda(5)):</h3>
+        <div class='mb-5'>
+            <div class="row">
+                <div class="col-md-6 col-12 col-sm-12">
+                    <div class="form-group">
+                        <select id="CoTipoSoporte" name="CoTipoSoporte" data-type="int" asp-items="@TipoSoporteList" title="Tipo Soporte" required class="form-control form-control-solid"></select>
+                        <span class="form-text text-dark-75">Tipo</span>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12 col-sm-12">
+                    <div class="form-group">
+                        <select id="CoSubClasificacion" name="CoSubClasificacion" data-type="int" required asp-items="@ViewBag.ClasificacionCol" class="form-control form-control-solid"></select>
+                        <span class="form-text text-dark-75">Clasificación</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 col-12 col-sm-12">
+                    <div class="form-group">
+                        <textarea id="TxProblema" name="TxProblema" maxlength="700" placeholder="Problema" class="form-control form-control-solid">@Soporte.TxProblema</textarea>
+                        <span class="form-text text-dark-75">Problema</span>
+                    </div>
+                </div>
+                <div class="col-md-6 col-12 col-sm-12">
+                    <div class="form-group">
+                        <textarea id="TxSoporte" name="TxSoporte" maxlength="700" placeholder="Solución" class="form-control form-control-solid">@Soporte.TxSoporte</textarea>
+                        <span class="form-text text-dark-75">Solución</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row last">
+                @*<div class="col-md-6 col-12 col-sm-12">
+                    <div class="form-group">
+                        <input type="text" id="NoRutaArchivo" name="NoRutaArchivo" value="@Soporte.NoRutaArchivo" placeholder="Ruta archivo" class="form-control form-control-solid" />
+                        <span class="form-text text-dark-75">Ruta archivo</span>
+                    </div>
+                </div>*@
+                <div class='col-md-6 col-12 col-sm-12'>
+                    <div class="form-group row last">
+
+                        <div class="col-md-1 col-3 col-sm-3">
+                            @await Html.PartialAsync("~/Views/CtlUpload/Index.cshtml", File)
+                            <input type="hidden" id="NoArchivo" name="NoArchivo" />
+                        </div>
+                        <div class="col-md-2 col-4 col-sm-4">
+                            @*<button type="button" class="btn btn-success btn-icon"><i class="la la-paperclip"></i></button>*@
+
+                            <button type="button" data-codigo='@Html2.Codigo(new {CoEmpresa = Soporte.CoEmpresa, CoSoporte =  Soporte.CoSoporte})' id="BtnSoporteArchivo" title="Adjunto" class="btn btn-outline-secondary btn-icon">
+                                <i class="@Soporte.NoExtension.Minuscula()"></i>
+                            </button>
+                        </div>
+
+                        @*<div class="col-md-6 col-12 col-sm-12">
+            href="@Url2.Get("GetArchivo","Seguimiento","Soporte", new {CoSeguimiento = Seguimiento.CoSeguimiento } )"
+            <div class="form-group">
+                <input type="text" id="NoDocumento" name="NoDocumento" value="@Soporte.NoDocumento" placeholder="Expediente ADX" class="form-control form-control-solid" />
+                <span class="form-text text-dark-75">Expediente ADX</span>
+            </div>
+        </div>*@
+                    </div>
+                </div>
+            </div>
+
+            @if (Soporte.CoEstadoPagina == EnuCommon.CoEstadoPagina.Edicion)
+            {
+
+                <h3 class="font-size-lg text-dark font-weight-bold mb-6">Seguimiento: @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Nuevo, CoSize = EnuCommon.Size.Icon, TxTooltip = "Seguimiento", HtmlAttributes = new { id = "BtnSeguimientoNuevo" }, TxCommand = "new-seguimiento", CustomAtributes = new { CoEmpresa = Soporte.CoEmpresa, CoSoporte = Soporte.CoSoporte, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } })</h3>
+                <div class='mb-5'>
+                    <div class="col-md-12 col-12 col-sm-12">
+                        <div id="DivSeguimiento" class="container"> </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+    </div>
+
+</form>
+
+<script type="text/javascript">
+
+    $("#FrmSoporteGet #BtnSoporteArchivo").unbind("click").on('click', { url: 'Soporte/SoporteApi/GetByIdArchivo' }, MZUtil.downloadFile );
+    //$('#FrmSoporteGet #LnkArchivo').downloadFile({ url: 'Soporte/SoporteApi/GetByIdArchivo' });
+
+    (function (seguimiento, $, undefined) {
+        seguimiento.nameSpace = 'seguimiento.';
+
+        seguimiento.init = function () {
+            $("#BtnSeguimientoNuevo").unbind("click").on('click', seguimiento.getById);
+            seguimiento.getAll();
+        };
+
+
+        seguimiento.insertAndUpdate = function () {
+            if ($("#FrmSeguimientoGet").valid()) {
+                let data = $("#FrmSeguimientoGet").ToJson();
+                data.Archivo = $("#FrmSeguimientoGet input[id=NoArchivo]").data('archivo');
+                $(data).postX({
+                    url: 'Soporte/SeguimientoApi/' + MZUtil.accion(data)
+                }).done(function (item) {
+                    msgExito();
+                    seguimiento.getById.call({ 'codigo': item });
+                    seguimiento.getAll();
+                });
+            }
+        };
+
+
+
+
+        // function PutGrabaPersonaUsuarioSoporte(ItemPersona) {
+        //     $('#FrmSoporteGet select[id=CoUsuario]').append('<option value="' +  ItemPersona.CoPersona +   '" selected="selected">' + Trim(ItemPersona.NoPersona) + " " + Trim(ItemPersona.NoApellidoP) + " " + Trim(ItemPersona.NoApellidoM) + '</option>');
+
+        //}
+
+        seguimiento.getById = function () {
+            let filter = $(this).ToJson();
+            $(filter).getX({
+                url: 'Soporte/Seguimiento/GetById', flLocal: true
+            }).done(function (d) {
+                let WinSeguimiento = new WinX({
+                    Id: 'Seguimiento',
+                    Titulo: 'Seguimiento',
+                    BotonGraba: {
+                        Funcion: seguimiento.nameSpace + 'insertAndUpdate'
+                    }
+                }).Muestra(d);
+            }).always(function () {
+                $('#FrmSeguimientoGet').validate(DefaultOptionValidate);
+            });
+        };
+
+
+        seguimiento.getAll = function () {
+            let filter = $("#FrmSoporteGet").ToJson($(this).ToJson());
+            $(filter).getX({
+                url: 'Soporte/Seguimiento/GetAll', flLocal: true
+            }).done(function (d) {
+                $('#DivSeguimiento').html(d);
+            }).always(function () {
+                $('#DivSeguimiento > #TblSeguimiento').tablaFuncional({ funcion: seguimiento.nameSpace + 'getAll' });
+                $({
+                    idContainer: 'DivSeguimiento', nameSpace: 'seguimiento',
+                    list:
+                        [
+                            //{ command: 'state', function: 'updateState' },
+                            { command: 'delete', function: 'delete' }
+                        ]
+                }).confirm();
+                $('#DivSeguimiento a[data-toggle="edit-seguimiento"]').unbind('click').on('click', seguimiento.getById);
+                $('.infoseguimiento').on('mouseenter', function () {
+                    $(this).popover('show');
+                });
+                //$('#DivSoporte .load-img-empresa').loadImage();
+            });
+        }
+
+        seguimiento.delete = function () {
+            $($(this).get(0)).postX({
+                url: 'Soporte/SeguimientoApi/Delete'
+            }).always(seguimiento.getAll);
+        };
+
+
+        seguimiento.loadFile = function () {
+            let file = $(this).get(0);
+            let NoArchivo = $("#FrmSeguimientoGet input[id=NoArchivo]");
+            $(NoArchivo).val(file.NoArchivoConExtension());
+            $(NoArchivo).data('archivo', file);
+
+            $("#FrmSeguimientoGet #BtnSeguimientoArchivo").html('Se cargo.');
+        };
+
+        //function CargaArchivoSeguimiento(Codigo) {
+
+
+        //    let LnkArchivo = $("#FrmSeguimiento a[id=LnkArchivo]");
+        //    $(LnkArchivo).text('»'); $(LnkArchivo).removeClass(); $(LnkArchivo).addClass(data.NoExtension);
+        //    $(LnkArchivo).attr('title', data.NoArchivoConExtension());
+        //}
+
+
+    }(window.seguimiento = window.seguimiento || {}, jQuery));
+
+    seguimiento.init();
+</script>

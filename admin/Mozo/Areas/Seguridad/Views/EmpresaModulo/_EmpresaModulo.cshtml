@@ -1,0 +1,13 @@
+﻿@model ModuloModel
+@{ Layout = null; }
+<div class="form-group row mb-0 mt-0 ">
+    <div class="col-md-3 col-lg-3 col-xl-3">
+        <span class="switch switch-sm">
+            <label>
+                <input class="edita-empresamodulo" type="checkbox" @(Model.CoEstReg == 1 ? "checked=checked" : "") data-codigo='@Html2.Codigo(new  {CoModulo = Model.CoModulo, CoEmpresa = Model.CoEmpresa })' />
+                <span></span>
+            </label>
+        </span>
+    </div>
+    <label class="col-md-9 col-lg-9 col-xl-9 col-form-label">@Model.NoModuloDescripcion</label>
+</div>

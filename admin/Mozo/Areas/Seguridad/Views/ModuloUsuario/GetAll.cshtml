@@ -1,0 +1,79 @@
+﻿@model IEnumerable<ModuloUsuarioModel>
+@{
+    Layout = null;
+}
+
+@if (Model.Count() > 0)
+{
+    <div @Glo.PagerId("tblModuloUsuario") class="row d-none d-md-flex d-lg-flex d-xl-flex div-table-cell-head">
+        <div class="col-md-4">Módulo</div>
+        <div class="col-md-4">Perfil</div>
+        <div class="col-md-2">Cadúca</div>
+        <div class="col-md-1"></div>
+        <div class="col-md-1"></div>
+    </div>
+    foreach (ModuloUsuarioModel Item in Model)
+    {
+
+        <div class="row div-table-cell-body" scope="row">
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Módulo</div>
+            <div class="col-9 col-sm-9 col-md-4">@Item.NoModulo</div>
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">Perfil</div>
+            <div class="col-9 col-sm-9 col-md-4 text-left">@Item.NoPerfil</div>
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">Cadúca</div>
+            <div class="col-9 col-sm-9 col-md-2">@Item.FeExpiracion.FechaHora()</div>
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">Config</div>
+            <div class="col-9 col-sm-9 col-md-1 text-left">
+                
+                @if (Item.CoModulo == EnuSeguridad.Modulo.Soporte.CoModulo)
+                    {
+                        <button type="button" data-codigo='{"CoEmpresa" : @Item.CoEmpresa,"CoModuloUsuario": @Item.CoModuloUsuario,"CoModulo": @Item.CoModulo, "CoPersona": @Item.CoPersona,  "CoEstadoPagina": "@(Item.CoModuloUsuario == 0 ? EnuCommon.CoEstadoPagina.Nuevo : EnuCommon.CoEstadoPagina.Edicion)"}' title='Configurar' class="btn btn-icon btn-pure danger" id="BtnConfigModuloSoporte" >
+                            <i class="fa fa-cogs"></i>
+                        </button>
+                    }
+                    else 
+                    {
+                             <i class="fa fa-cogs info"></i>
+                    }
+
+            </div>
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-sm-3 col-3 div-table-cell-head-left">Opciones</div>
+            <div class="col-sm-9 col-9 col-md-1 text-center">
+                @(new List<Button>() {
+                   new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, TxCommand="edit", CustomAtributes=new { CoEmpresa = Item.CoEmpresa, CoModuloUsuario = Item.CoModuloUsuario, CoModulo = Item.CoModulo, CoPerfil = Item.CoPerfil, CoPersona = Item.CoPersona, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion } },
+                   new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, TxCommand="delete", CustomAtributes=new { CoEmpresa = Item.CoEmpresa, CoModuloUsuario = Item.CoModuloUsuario, CoModulo = Item.CoModulo, CoPerfil = Item.CoPerfil, CoPersona = Item.CoPersona  } }
+               }.MenuRow("modulousuario"))    
+
+            </div>
+        </div>
+    }
+}
+
+
+
+@*<script type="text/javascript">
+
+        $(function () {
+           $("#BtnConfigModuloSoporte").click(GetConfigModuloSoporte);
+        });
+
+       GetConfigModuloSoporte = function () {
+        let Filtro = $(this).ToJson();
+        $.ajax({
+            url: '@Url2.Get("GetConfigModuloSoporte", "ModuloUsuario", "Seguridad" )',
+            type: 'Get',
+            cache: false,
+            data: Filtro,
+            success: function (data) {
+                var WinSeguridadSoporte = new WinX({
+                    Titulo: 'Configuración Módulo Soporte',
+                    Id:'SeguridadSoporte',
+                    BotonGraba: {
+                        Funcion: 'GrabaConfigModuloSoporte'
+                    }
+                }).Muestra(data);
+            }
+        });
+    }
+
+</script>*@

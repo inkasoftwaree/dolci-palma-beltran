@@ -1,0 +1,153 @@
+﻿@model ExpedienteModel
+@{
+    // ViewBag.Title = "Expedi";
+    Layout = null;
+}
+
+@if (Model.CoEstadoPagina == EnuCommon.CoEstadoPagina.Edicion)
+{
+    <div id="DivExpedienteCabecera" class="alert alert-custom alert-secondary alert-shadow fade show pb-1 pt-1 " role="alert">
+
+    </div>
+}
+
+<ul id="TabExpediente" data-codigo='@Html2.Codigo(new {CoEmpresa = Model.CoEmpresa, CoExpediente = Model.CoExpediente, CoEstadoPagina = Model.CoEstadoPagina})' class="nav nav-tabs nav-tabs-line mb-5">
+    <li class="nav-item">
+        <a data-codigo='@Html2.Codigo(new {CoEstadoPagina = Model.CoEstadoPagina})' class="nav-link active" data-toggle="tab" href='@Url2.Get("GetById","Expediente", "Boga" )' id='@string.Concat("TabExpediente", EnuBoga.TabExpediente.Expediente)' data-target='@string.Concat("#ContenidoExpediente",EnuBoga.TabExpediente.Expediente)' role="tab">
+            <span class="nav-icon"><i class="fas fa-swatchbook"></i></span>
+            <span class="nav-text">Expediente</span>
+        </a>
+    </li>
+
+    @if (Model.CoEstadoPagina == EnuCommon.CoEstadoPagina.Edicion)
+    {
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
+                <span class="nav-icon">
+                    <i class="fas fa-user-friends"></i>
+                </span>
+                <span class="nav-text">Partes</span>
+            </a>
+            <div class="dropdown-menu" style="">
+                <a data-codigo='{}' class="dropdown-item" data-toggle="tab" href='@Url2.Get("Index","Parte", "Boga" )' id='@string.Concat("TabExpediente", EnuBoga.TabExpediente.Parte)' data-target='@string.Concat("#ContenidoExpediente", EnuBoga.TabExpediente.Parte)' role="tab" aria-expanded="true"><i class="fas fa-list-ol text-dark-75 mr-2"></i>Lista</a>
+                <a id="BtnNuevoParte" class="dropdown-item" data-codigo='@Html2.Codigo(new { CoEmpresa = Model.CoEmpresa, CoExpediente = Model.CoExpediente, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo })' href="#"><i class="ki ki-plus text-dark-75 mr-2"></i>Nuevo</a>
+            </div>
+        </li>
+
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
+                <span class="nav-icon">
+                    <i class="fas fa-file-signature"></i>
+                </span>
+                <span class="nav-text">Documentos</span>
+            </a>
+            <div class="dropdown-menu" style="">
+                <a data-codigo='{}' class="dropdown-item" data-toggle="tab" href='@Url2.Get("Index","Documento", "Boga" )' id='@string.Concat("TabExpediente", EnuBoga.TabExpediente.Documento)' data-target='@string.Concat("#ContenidoExpediente", EnuBoga.TabExpediente.Documento)' role="tab" aria-expanded="true"><i class="fas fa-list-ol text-dark-75 mr-2"></i>Lista</a>
+                <a id="BtnNuevoDocumento" class="dropdown-item" data-codigo='@Html2.Codigo(new { CoEmpresa = Model.CoEmpresa, CoExpediente = Model.CoExpediente, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo })' href="#"><i class="ki ki-plus text-dark-75 mr-2"></i>Nuevo</a>
+            </div>
+        </li>
+        <li class="nav-item">
+            <a data-codigo='@Html2.Codigo(new {CoEstadoPagina = Model.CoEstadoPagina})' class="nav-link" data-toggle="tab" href='@Url2.Get("Index","Notificacion", "Boga" )' id='@string.Concat("TabExpediente", EnuBoga.TabExpediente.Notificacion)' data-target='@string.Concat("#ContenidoExpediente",EnuBoga.TabExpediente.Notificacion)' role="tab">
+                <span class="nav-icon"><i class="fas fa-file-export"></i></span>
+                <span class="nav-text">Notificación</span>
+            </a>
+        </li>
+
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
+                <span class="nav-icon">
+                    <i class="flaticon2-bell"></i>
+                </span>
+                <span class="nav-text">Estado</span>
+            </a>
+            <div class="dropdown-menu" style="">
+                <a data-codigo='{}' class="dropdown-item" data-toggle="tab" href='@Url2.Get("Index","MovimientoEstado", "Boga" )' id='@string.Concat("TabExpediente", EnuBoga.TabExpediente.Estado)' data-target='@string.Concat("#ContenidoExpediente", EnuBoga.TabExpediente.Estado)' role="tab" aria-expanded="true"><i class="fas fa-list-ol text-dark-75 mr-2"></i>Lista</a>
+                <a id="BtnNuevoMovimientoEstado" class="dropdown-item" data-codigo='@Html2.Codigo(new { CoEmpresa = Model.CoEmpresa, CoExpediente = Model.CoExpediente, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo })' href="#"><i class="ki ki-plus text-dark-75 mr-2"></i>Nuevo</a>
+            </div>
+        </li>
+
+
+
+    }
+</ul>
+
+<div id="TabExpedienteContenido" class="tab-content mt-5">
+    <div class="tab-pane fade show" id='@string.Concat("ContenidoExpediente", EnuBoga.TabExpediente.Expediente)' data-source='@string.Concat("#TabExpediente", EnuBoga.TabExpediente.Expediente)' role="tabpanel">
+    </div>
+    @if (Model.CoEstadoPagina == EnuCommon.CoEstadoPagina.Edicion)
+    {
+        <div class="tab-pane fade" id='@string.Concat("ContenidoExpediente", EnuBoga.TabExpediente.Parte)' data-source='@string.Concat("#TabExpediente", EnuBoga.TabExpediente.Parte)' role="tabpanel">
+        </div>
+        <div class="tab-pane fade" id='@string.Concat("ContenidoExpediente", EnuBoga.TabExpediente.Documento)' data-source='@string.Concat("#TabExpediente", EnuBoga.TabExpediente.Documento)' role="tabpanel">
+        </div>
+        <div class="tab-pane fade" id='@string.Concat("ContenidoExpediente", EnuBoga.TabExpediente.Notificacion)' data-source='@string.Concat("#TabExpediente", EnuBoga.TabExpediente.Notificacion)' role="tabpanel">
+        </div>
+        <div class="tab-pane fade" id='@string.Concat("ContenidoExpediente", EnuBoga.TabExpediente.Estado)' data-source='@string.Concat("#TabExpediente", EnuBoga.TabExpediente.Estado)' role="tabpanel">
+        </div>
+
+    }
+</div>
+
+<script type="text/javascript">
+
+    (function (expedientetab, $, undefined) {
+        expedientetab.CoEstadoPagina =  @Model.CoEstadoPagina;
+
+        expedientetab.init = function () {
+            $('ul#TabExpediente a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+                expedientetab.reload(e.currentTarget);
+            });
+            expedientetab.reload();
+        };
+
+        function changeState() {
+            let tab = $("ul#TabExpediente li a.active");
+            let CoTabExpediente = $(tab).attr('id');
+
+            if (CoTabExpediente === '@string.Concat("TabExpediente", EnuBoga.TabExpediente.Expediente)') {
+                if (expedientetab.CoEstadoPagina == Mozo.CoEstadoPagina.Edicion) {
+                    expedientetab.GetByIdHead();
+                }
+            } else if (CoTabExpediente == '@string.Concat("TabExpediente", EnuBoga.TabExpediente.Documento)') {
+
+
+            }
+        }
+
+        expedientetab.reload = function (tab = null) {
+            if (tab == null) {
+                tab = $("ul#TabExpediente li a.active");
+            }
+            let filter = $.extend({}, $('#TabExpediente').data('codigo'), $(tab).ToJson());
+            let url = $(tab).attr("href");
+            let target = $(tab).data("target");
+            $(target).empty();
+            $('#TabExpedienteContenido > .tab-pane').empty();
+            $('#TabExpedienteContenido > .tab-pane').hide();
+            $(filter).getX({
+                url: url, flLocal: true
+            }).done(function (d) {
+                $(target).html(d);
+                $(target).show();
+            }).always(function () {
+                changeState();
+            });
+        };
+
+
+
+        expedientetab.GetByIdHead = function () {
+            let filter = $('#TabExpediente').data('codigo');
+            $(filter).getX({
+                url: 'Boga/Expediente/GetByIdHead', flLocal: true
+            }).done(function (d) {
+                $('#DivExpedienteCabecera').html(d);
+            });
+        };
+
+
+    }(window.expedientetab = window.expedientetab || {}, jQuery));
+
+    expedientetab.init();
+
+</script>

@@ -1,0 +1,156 @@
+﻿@model Tuple<EmpresaModel, CtlUpload>
+@{
+    Layout = null;
+    EmpresaModel Empresa = Model.Item1;
+    CtlUpload File = Model.Item2;
+}
+
+
+        <h3 class="font-size-lg text-dark font-weight-bold mb-6">Información:</h3>
+        <div class="mb-15">
+            <div class="form-group row">
+                <label class="col-xl-3 col-lg-3 col-md-3 col-form-label">Logo</label>
+                <div class="col-xl-9 col-lg-9 col-md-9">
+                    @await Html.PartialAsync("~/Views/CtlUpload/Index.cshtml", File)
+                    <input type="hidden" id="NoArchivo" name="NoArchivo" />
+                </div>
+            </div>
+            <div class="form-group row">
+                <label class="col-md-3 col-form-label" for='NoEmpresa'>Nombre</label>
+                <div class="col-md-9">
+                    <input type='text' class='form-control form-control-solid' name="NoEmpresa" id="NoEmpresa" value="@Empresa.NoEmpresa" maxlength='150' required='required' />
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class='col-md-3 col-form-label' for='NoCorreo'>Correo</label>
+                <div class="col-md-6">
+                    <input type="email" class='form-control form-control-solid' name="NoCorreo" id="NoCorreo" value="@Empresa.NoCorreo" maxlength='100' />
+                </div>
+                <div class="col-md-3">
+                    <input type="text" class='form-control form-control-solid' name="NoCorreoClave" id="NoCorreoClave" value="@Empresa.NoCorreoClave" maxlength='50' />
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class='col-md-3 col-form-label' for='NoTelefono'>Teléfono</label>
+                <div class="col-md-9">
+                    <input type='text' class='form-control form-control-solid' name="NoTelefono" id="NoTelefono" value="@Empresa.NoTelefono" maxlength='50' />
+                    <span class="form-text text-muted">Colocar al inicio de un número de celular la letra "W" para identificarlo como el de Whatsapp</span>
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class='col-md-3 col-form-label' for='NoCelular'>Celular</label>
+                <div class="col-md-9">
+                    <input type='text' class='form-control form-control-solid' name="NoCelular" id="NoCelular" value="@Empresa.NoCelular" maxlength='50' />
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class='col-md-3 col-form-label' for='NoDireccion'>Dirección</label>
+                <div class="col-md-9">
+                    <textarea name="NoDireccion" id="NoDireccion" value="@Empresa.NoDireccion" style='overflow:hidden; overflow-wrap:break-word; resize:none; height:35px;' maxlength='300' class='form-control form-control-solid'></textarea>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label class="col-md-3 col-form-label" for="CoDepartamento">Departamento</label>
+                <div class="col-md-9">
+                    <select name="CoDepartamento" id="CoDepartamento"  class="form-control form-control-solid" asp-items="@ViewBag.DepartamentoCol">
+                        <option selected="selected" value="">@EnuCommon.menSeleccionHtmlSelect</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label class="col-md-3 col-form-label" for="CoProvincia">Provincia</label>
+                <div class="col-md-9">
+                    <select name="CoProvincia" id="CoProvincia" class="form-control form-control-solid" asp-items="@ViewBag.ProvinciaCol">
+                        <option selected="selected" value="">@EnuCommon.menSeleccionHtmlSelect</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label class="col-md-3 col-form-label" for="CoDistrito">Distrito</label>
+                <div class="col-md-9">
+                    <select name="CoDistrito" id="CoDistrito" class="form-control form-control-solid" asp-items="@ViewBag.DistritoCol">
+                        <option selected="selected" value="">@EnuCommon.menSeleccionHtmlSelect</option>
+                    </select>
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class='col-md-3 col-form-label' for='NoUrl'>Url</label>
+                <div class="col-md-9">
+                    <div class="input-icon">
+                        <input type='text' name="NoUrl" id="NoUrl" value="@Empresa.NoUrl" class='form-control form-control-solid' maxlength='250' />
+                        <span>
+                            <i class="fa fa-globe-americas"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class='col-md-3 col-form-label' for='NoUrlFacebook'>Facebook</label>
+                <div class="col-md-9">
+                    <div class="input-icon">
+                        <input type='text' name="NoUrlFacebook" id="NoUrlFacebook" value="@Empresa.NoUrlFacebook" class='form-control form-control-solid ' maxlength='250' />
+                        <span>
+                            <i class="socicon-facebook"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class='col-md-3 col-form-label' for='NoUrlTwitter'>Twitter</label>
+                <div class="col-md-9">
+                    <div class="input-icon">
+                        <input type='text' class='form-control form-control-solid' name="NoUrlTwitter" id="NoUrlTwitter" value="@Empresa.NoUrlTwitter"  maxlength='250' />
+                        <span>
+                            <i class="socicon-twitter"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class='col-md-3 col-form-label' for='NoUrlYoutube'>Youtube</label>
+                <div class="col-md-9">
+                    <div class="input-icon">
+                        <input type='text' class='form-control form-control-solid' name="NoUrlYoutube" id="NoUrlYoutube" value="@Empresa.NoUrlYoutube" maxlength='250' />
+                        <span>
+                            <i class="socicon-youtube"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class='col-md-3 col-form-label' for='NoUrlLinkedLn'>Linkedln</label>
+                <div class="col-md-9">
+                    <div class="input-icon">
+                        <input type='text' class='form-control form-control-solid' name="NoUrlLinkedLn" id="NoUrlLinkedLn" value="@Empresa.NoUrlLinkedLn" maxlength='250' />
+                        <span>
+                            <i class="socicon-linkedin"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h3 class="font-size-lg text-dark font-weight-bold mb-6">Acerca de la empresa:</h3>
+        <div class="mb-15">
+            <div class='form-group row'>
+                <label class='col-md-3 col-form-label' for='TxQuienSoy'>Quienes somos</label>
+                <div class="col-md-9">
+                    <textarea name="TxQuienSoy" id="TxQuienSoy" value="@Empresa.TxQuienSoy" rows="15" style='overflow:hidden; overflow-wrap:break-word; resize:none; height:100px;' maxlength='3000' class='form-control form-control-solid'></textarea>
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class='col-md-3 col-form-label' for='NoVision'>Visión</label>
+                <div class="col-md-9">
+                    <textarea name="NoVision" id="NoVision" value="@Empresa.NoVision"  rows="4" style='overflow:hidden; overflow-wrap:break-word; resize:none; height:35px;' maxlength='800' class='form-control form-control-solid'></textarea>
+                </div>
+            </div>
+            <div class='form-group row last'>
+                <label class='col-md-3 col-form-label' for='NoMision'>Misión</label>
+                <div class="col-md-9">
+                    <textarea name="NoMision" id="NoMision" value="@Empresa.NoMision"  rows="4" style='overflow:hidden; overflow-wrap:break-word; resize:none; height:35px;' maxlength='800' class='form-control form-control-solid'></textarea>
+                </div>
+            </div>
+
+        </div>
+
+
+

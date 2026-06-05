@@ -1,0 +1,8 @@
+D:\Desarrollo\Mozo\Mozo.BlEmpresa\bin\Release\netcoreapp3.1\Mozo.BlEmpresa.deps.json
+D:\Desarrollo\Mozo\Mozo.BlEmpresa\bin\Release\netcoreapp3.1\Mozo.BlEmpresa.dll
+D:\Desarrollo\Mozo\Mozo.BlEmpresa\bin\Release\netcoreapp3.1\Mozo.BlEmpresa.pdb
+D:\Desarrollo\Mozo\Mozo.BlEmpresa\obj\Release\netcoreapp3.1\Mozo.BlEmpresa.AssemblyInfoInputs.cache
+D:\Desarrollo\Mozo\Mozo.BlEmpresa\obj\Release\netcoreapp3.1\Mozo.BlEmpresa.AssemblyInfo.cs
+D:\Desarrollo\Mozo\Mozo.BlEmpresa\obj\Release\netcoreapp3.1\Mozo.BlEmpresa.csproj.CoreCompileInputs.cache
+D:\Desarrollo\Mozo\Mozo.BlEmpresa\obj\Release\netcoreapp3.1\Mozo.BlEmpresa.dll
+D:\Desarrollo\Mozo\Mozo.BlEmpresa\obj\Release\netcoreapp3.1\Mozo.BlEmpresa.pdb

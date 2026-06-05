@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="BeMensaje.cs" />
+    <Compile Remove="CO_Constante.cs" />
+    <Compile Remove="EnuCondominio.cs" />
+    <Compile Remove="EnuGasto.cs" />
+    <Compile Remove="EnuGeneral.cs" />
+    <Compile Remove="EnuMaestro.cs" />
+    <Compile Remove="EnuSeguridad.cs" />
+    <Compile Remove="GloFecha.cs" />
+    <Compile Remove="GloNulo.cs" />
+    <Compile Remove="GloNumero.cs" />
+    <Compile Remove="GloParametro.cs" />
+    <Compile Remove="GloSerializa.cs" />
+    <Compile Remove="GloSesion.cs" />
+    <Compile Remove="GloTexto.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Html.Abstractions" Version="2.2.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Http.Extensions" Version="2.2.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Session" Version="2.2.0" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="3.1.5" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="3.1.5" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="3.1.5" />
+    <PackageReference Include="System.Data.Common" Version="4.3.0" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.8.1" />
+    <PackageReference Include="System.Drawing.Common" Version="4.7.0" />
+  </ItemGroup>
+  <Import Project="..\..\SharedProject\Mozo.Comun.Helper\Mozo.Comun.Helper.projitems" Label="Shared" />
+  <Import Project="..\..\..\SharedProject\Mozo.Comun.Helper\Mozo.Comun.Helper.projitems" Label="Shared" />
+</Project>

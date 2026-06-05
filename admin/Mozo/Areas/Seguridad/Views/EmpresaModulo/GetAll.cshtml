@@ -1,0 +1,13 @@
+﻿@model IEnumerable<ModuloModel>
+@{
+    Layout = null;
+
+}
+
+@if (Model.Count() > 0)
+{
+    @foreach (ModuloModel Item in Model)
+    {
+        @await Html.PartialAsync("~/Areas/Seguridad/Views/EmpresaModulo/_EmpresaModulo.cshtml", Item)
+    }
+}

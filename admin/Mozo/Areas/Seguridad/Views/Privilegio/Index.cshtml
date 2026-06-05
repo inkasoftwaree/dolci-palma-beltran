@@ -1,0 +1,142 @@
+﻿@model PerfilModel
+@{
+    ViewBag.Title = "Paginas";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
+    <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+        <div class="d-flex align-items-center flex-wrap mr-2">
+            <h3 class="text-dark font-weight-bold mt-2 mb-2 mr-5">
+                Asignar Privilegios
+            </h3>
+            <span class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-5 bg-gray-200"></span>
+            <div class="d-flex align-items-center" id="DivPrivilegioIndex" data-codigo='@Html2.Codigo(new {CoModulo = Model.CoModulo, CoPerfil = Model.CoPerfil })'>
+                <ul class="breadcrumb breadcrumb-transparent breadcrumb-dot font-weight-bold p-0 my-2 font-size-sm">
+                    <li class="breadcrumb-item">
+                        <a href="#" class="text-info" title="Modulo">@Model.NoModulo</a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="#" class="text-info" title="Perfil">@Model.NoPerfil</a>
+                    </li>
+                </ul>
+                <!-- <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">Active link</span> -->
+            </div>
+        </div>
+        <div class="d-flex- align-items-center flex-wrap mr-2 d-noner" id="kt_subheader_group_actions">
+            @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Graba, TxValue = "Grabar consumos", HtmlAttributes = new { id = "BtnGrabaPrivilegio" } })
+
+        </div>
+    </div>
+</div>
+<div class="d-flex flex-column-fluid">
+    <div id="DivPrivilegio" class="container DivPrivilegio">
+    </div>
+</div>
+
+<!--end::Page Vendors-->
+@section scripts {
+    <link href="~/assets/plugins/custom/jstree/jstree.bundle.css" rel="stylesheet" type="text/css" />
+    <!--begin::Page Vendors(used by this page)-->
+    <script type="text/javascript" src="~/assets/plugins/custom/jstree/jstree.bundle.js"></script>
+
+    <script type="text/javascript">
+
+        (function (privilegio, $, undefined) {
+
+            privilegio.nameSpace = 'privilegio.';
+
+            privilegio.init = function () {
+                $('#BtnGrabaPrivilegio').unbind('click').on('click', privilegio.insert);
+                privilegio.getAll();
+            };
+
+            privilegio.getAll = function () {
+                let filter = $("#DivPrivilegioIndex").ToJson($(this).ToJson());
+                $(filter).getX({
+                    url: 'Seguridad/Privilegio/GetAll', flLocal: true
+                }).done(function (d) {
+                    $('#DivPrivilegio').html(d);
+                }).always(function () {
+                    debugger
+                    $('#DivPrivilegioTree').jstree({
+                        "plugins": [ "checkbox"],
+                        //"contextmenu": {
+                        //    items: function ($node) {
+                        //        return {
+                        //            "asc": {
+                        //                "label": "<span class='asc'>Ascending <i class='fa fa-check dir-selected'></i></span>",
+                        //                "icon": "fa fa-sort-amount-asc",
+                        //                "action": function (obj) {
+                        //                    //fnChangeSortFieldsDirection('asc')
+                        //                },
+                        //                "_class": "asc"
+                        //            },
+                        //            "desc": {
+                        //                "label": "<span class='desc'>Descending <i class='fa fa-check dir-selected'></i></span>",
+                        //                "icon": "fa fa-sort-amount-desc",
+                        //                "action": function (obj) {
+                        //                    //fnChangeSortFieldsDirection('desc')
+                        //                },
+                        //                "_class": "desc"
+                        //            }
+                        //        }
+                        //    },
+                        //},
+                        //"plugins": ["types", "contextmenu"]
+
+                    });
+
+                    // "plugins" : [ "wholerow", "checkbox" ]
+                });;
+
+
+            };
+
+            privilegio.insert = function () {
+                let data = $("#DivPrivilegioIndex").ToJson();
+                data.PerfilPrivilegioCol = [];
+                let result = $('#DivPrivilegioTree').jstree('get_selected', true);
+                $(result).each(function () {
+                    debugger
+                    let obj = this.data.codigo;
+                    if (obj != null || obj != undefined) {
+                        obj.CoPerfil = data.CoPerfil;
+                        data.PerfilPrivilegioCol.push(obj);
+                    }
+                });
+
+                //$("#DivPrivilegio li[aria-selected=true]").each(function () {
+                //    if ($(this).is(":checked")) {
+                //        let obj = $(this).data('codigo');
+                //        obj.CoPerfil = data.CoPerfil;
+                //        data.PerfilPrivilegioCol.push(obj);
+                //    }
+                //});
+                $(data).postX({
+                    url: 'Seguridad/PrivilegioApi/Insert'
+                }).done(function (item) {
+
+                }).always(function () {
+                    privilegio.getAll();
+                });
+            };
+
+
+            //privilegio.selectOption = function (obj) {
+            //    $("#TblPrivilegio input[name=Privilegio]").each(function () {
+            //        if ($(obj).is(":checked")) {
+            //            $(this).attr('checked', 'checked');
+            //        } else {
+            //            $(this).removeAttr('checked');
+            //        }
+            //    });
+            //};
+
+        }(window.privilegio = window.privilegio || {}, jQuery));
+
+        privilegio.init();
+
+    </script>
+
+}

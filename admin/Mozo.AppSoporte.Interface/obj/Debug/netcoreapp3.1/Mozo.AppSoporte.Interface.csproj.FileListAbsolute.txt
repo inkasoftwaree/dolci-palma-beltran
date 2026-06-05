@@ -1,0 +1,13 @@
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSoporte.Interface\bin\Debug\netcoreapp3.1\Mozo.AppSoporte.Interface.deps.json
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSoporte.Interface\bin\Debug\netcoreapp3.1\Mozo.AppSoporte.Interface.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSoporte.Interface\bin\Debug\netcoreapp3.1\Mozo.AppSoporte.Interface.pdb
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSoporte.Interface\bin\Debug\netcoreapp3.1\Mozo.Comun.Helper.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSoporte.Interface\bin\Debug\netcoreapp3.1\Mozo.Model.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSoporte.Interface\bin\Debug\netcoreapp3.1\Mozo.Model.pdb
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSoporte.Interface\bin\Debug\netcoreapp3.1\Mozo.Comun.Helper.pdb
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSoporte.Interface\obj\Debug\netcoreapp3.1\Mozo.AppSoporte.Interface.AssemblyInfoInputs.cache
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSoporte.Interface\obj\Debug\netcoreapp3.1\Mozo.AppSoporte.Interface.AssemblyInfo.cs
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSoporte.Interface\obj\Debug\netcoreapp3.1\Mozo.AppSoporte.Interface.csproj.CoreCompileInputs.cache
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSoporte.Interface\obj\Debug\netcoreapp3.1\Mozo.AppSoporte.Interface.csproj.CopyComplete
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSoporte.Interface\obj\Debug\netcoreapp3.1\Mozo.AppSoporte.Interface.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSoporte.Interface\obj\Debug\netcoreapp3.1\Mozo.AppSoporte.Interface.pdb

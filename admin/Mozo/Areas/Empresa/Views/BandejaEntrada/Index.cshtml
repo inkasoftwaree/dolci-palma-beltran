@@ -1,0 +1,214 @@
+@model BandejaEntradaModel
+@{
+    ViewBag.Title = "Bandeja de entrada";
+    Layout = "~/Views/Shared/_Layout.cshtml";}
+}
+
+<div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
+    <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+        <div class="d-flex align-items-center flex-wrap mr-2">
+            <h3 class="text-dark font-weight-bold mt-2 mb-2 mr-5">
+                Bandeja de entrada
+            </h3>
+            <span class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-5 bg-gray-200"></span>
+            <div class="d-flex align-items-center" id="kt_subheader_search">
+                <!-- <span class="kt-subheader__breadcrumbs-link kt-subheader__breadcrumbs-link--active">Active link</span> -->
+            </div>
+        </div>
+        <div class="d-flex- align-items-center flex-wrap mr-2 d-noner" id="kt_subheader_group_actions">
+
+        </div>
+    </div>
+</div>
+<!--end::Subheader-->
+<!--begin::Entry-->
+<div class="d-flex flex-column-fluid">
+    <!--begin::Container-->
+    <div class="container" id='DivBandejaEntradaIndex' data-codigo='@Html2.Codigo(new {CoEmpresa = Yo.CoEmpresa })'>
+        <!--begin::Inbox-->
+        <div class="d-flex flex-row">
+            <!--begin::Aside-->
+            <div class="flex-row-auto offcanvas-mobile w-200px w-xxl-275px" id="kt_inbox_aside">
+                <!--begin::Card-->
+                <div class="card card-custom card-stretch">
+                    <!--begin::Body-->
+                    <div class="card-body px-5">
+                        <!--begin::Compose-->
+                        @*<div class="px-4 mt-4 mb-10">
+                                <a href="#" class="btn btn-block btn-primary font-weight-bold text-uppercase py-4 px-6 text-center" data-toggle="modal" data-target="#kt_inbox_compose">New Message</a>
+                            </div>*@
+                        <!--end::Compose-->
+                        <!--begin::Navigations-->
+                        <div id="UlOpcionBusqueda" class="navi navi-hover navi-active navi-link-rounded navi-bold navi-icon-center navi-light-icon">
+
+                        </div>
+                        <!--end::Navigations-->
+                    </div>
+                    <!--end::Body-->
+                </div>
+                <!--end::Card-->
+            </div>
+            <!--end::Aside-->
+            <!--begin::List-->
+            <div class="flex-row-fluid ml-lg-8 d-block" id="kt_inbox_list">
+                <!--begin::Card-->
+                <div class="card card-custom card-stretch">
+                    <!--begin::Header-->
+                    <div class="card-header row row-marginless align-items-center flex-wrap py-5 h-auto">
+                        <!--begin::Toolbar-->
+                        <div class="col-12 col-sm-6 col-xxl-4 order-2 order-xxl-1 d-flex flex-wrap align-items-center">
+                            <div class="d-flex align-items-center mr-1 my-2">
+                                <i data-evento="Delete" title="Eliminar" class="fas fa-trash text-hover-danger mr-3 delete-bandejaentrada"></i>
+                            </div>
+                            <div class="d-flex align-items-center mr-1 my-2">
+                                <i data-evento="UnDelete" title="Recuperar de eliminados" class="fas fa-trash-restore text-hover-success mr-3 delete-bandejaentrada"></i>
+                            </div>
+                        </div>
+                        <!--end::Toolbar-->
+                        <!--begin::Search-->
+                        <div class="col-xxl-3 d-flex order-1 order-xxl-2 align-items-center justify-content-center">
+                            <div class="input-group input-group-lg input-group-solid my-2">
+                                <input type="text" class="form-control pl-4" placeholder="Search..." />
+                                <div class="input-group-append">
+                                    <span class="input-group-text pr-3">
+                                        <span class="svg-icon svg-icon-lg">
+                                            <!--begin::Svg Icon | path:assets/media/svg/icons/General/Search.svg-->
+                                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                    <rect x="0" y="0" width="24" height="24" />
+                                                    <path d="M14.2928932,16.7071068 C13.9023689,16.3165825 13.9023689,15.6834175 14.2928932,15.2928932 C14.6834175,14.9023689 15.3165825,14.9023689 15.7071068,15.2928932 L19.7071068,19.2928932 C20.0976311,19.6834175 20.0976311,20.3165825 19.7071068,20.7071068 C19.3165825,21.0976311 18.6834175,21.0976311 18.2928932,20.7071068 L14.2928932,16.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" />
+                                                    <path d="M11,16 C13.7614237,16 16,13.7614237 16,11 C16,8.23857625 13.7614237,6 11,6 C8.23857625,6 6,8.23857625 6,11 C6,13.7614237 8.23857625,16 11,16 Z M11,18 C7.13400675,18 4,14.8659932 4,11 C4,7.13400675 7.13400675,4 11,4 C14.8659932,4 18,7.13400675 18,11 C18,14.8659932 14.8659932,18 11,18 Z" fill="#000000" fill-rule="nonzero" />
+                                                </g>
+                                            </svg>
+                                            <!--end::Svg Icon-->
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <!--end::Search-->
+                    </div>
+                    <!--end::Header-->
+                    <!--begin::Body-->
+                    <div id="DivBandejaEntrada" class="card-body table-responsive px-0">
+
+                    </div>
+                    <!--end::Body-->
+                </div>
+                <!--end::Card-->
+            </div>
+            <!--end::List-->
+        </div>
+
+        <!--End::Inbox-->
+
+    </div>
+</div>
+<!-- end:: Content -->
+@section scripts {
+    <script type="text/javascript">
+
+
+        (function (bandejaEntrada, $, undefined) {
+            //Private Property
+            let filterForm = $('#DivBandejaEntradaIndex').ToJson();
+
+            bandejaEntrada.init = function () {
+                $(".delete-bandejaentrada").unbind("click").on('click', bandejaEntrada.delete);
+                bandejaEntrada.getAllEtiqueta();
+            };
+
+            bandejaEntrada.getAllEtiqueta = function () {
+                //let filter = $("#FrmBlogIndex").ToJson($(this).ToJson());
+                $({}).getX({
+                    url: 'Empresa/BandejaEntrada/GetAllEtiqueta', flLocal: true
+
+                }).done(function (d) {
+                    $('#UlOpcionBusqueda').html(d);
+                }).always(function () {
+                    //$('[data-toggle="index-tipo"]').index();
+                    $(".ATipoBandejaEtiqueta").unbind("click").on('click', bandejaEntrada.getAll2);
+                    bandejaEntrada.getAll();
+                });
+            };
+
+            bandejaEntrada.getAll2 = function () {
+                $('#UlOpcionBusqueda a').removeClass('active');
+                $(this).addClass('active');
+                bandejaEntrada.getAll();
+            };
+
+
+            bandejaEntrada.getAll = function () {
+                let a = $('#UlOpcionBusqueda a.active').get(0);
+                let filter = $.extend({}, filterForm, $(a).ToJson());
+                $(filter).getX({
+                    url: 'Empresa/BandejaEntrada/GetAll', flLocal: true
+                }).done(function (d) {
+                    $('#DivBandejaEntrada').html(d);
+                }).always(function () {
+                    $('#TblBandejaEntrada').tablaFuncional({ funcion: 'bandejaEntrada.getAll' });
+                    $('.edit-bandejaentrada').unbind("dblclick").on('dblclick', bandejaEntrada.getById);
+                    $('.favorito-bandejaentrada').unbind("click").on('click', bandejaEntrada.favorito);
+                });
+            };
+
+
+            bandejaEntrada.getById = function () {
+                let filter = $.extend({}, filterForm, $(this).ToJson());
+                $(filter).getX({
+                    url: 'Empresa/BandejaEntrada/GetById', flLocal: true
+                }).done(function (d) {
+                    let WinBandejaEntrada = new WinX({
+                        Id: 'BandejaEntrada',
+                        Titulo: 'Mensaje',
+                        Tamano: Mozo.LargoModal.Grande
+                    }).Muestra(d);
+                });
+            };
+
+
+            bandejaEntrada.favorito = function () {
+                let data = $(this).ToJson();
+                $(data).postX({
+                    url:  'Empresa/BandejaEntradaApi/UpdateFavorito'
+                }).done(function (d) {
+                    bandejaEntrada.getAll();
+                    msgExito('Se cambio el estado del mensaje');
+                });
+            };
+
+
+            bandejaEntrada.delete = function () {
+                let evento = $(this).data('evento');
+                let BandejaEntradCol = [];
+                $('.seleccion-bandejaentrada').each(function () {
+                    if ($(this).is(':checked')) {
+                        let data = $(this).data('codigo');
+                        BandejaEntradCol.push(data);
+                    }
+                });
+                $(BandejaEntradCol).postX({
+                    url: 'Empresa/BandejaEntradaApi/' + evento,
+                    flArray: 1
+                }).done(function (d) {                   
+                        bandejaEntrada.getAll();                    
+                }).always(function () {
+                    $('.ATipoBandejaEtiqueta')[0].click();
+                });
+            };
+
+
+        }(window.bandejaEntrada = window.bandejaEntrada || {}, jQuery));
+        //.apply(empresa.bandejaEntrada)
+
+
+        bandejaEntrada.init();
+
+
+
+
+
+
+    </script>
+}

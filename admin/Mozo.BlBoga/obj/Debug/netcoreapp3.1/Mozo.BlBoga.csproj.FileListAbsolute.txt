@@ -1,0 +1,11 @@
+D:\Desarrollo\Mozo\Mozo.BlBoga\bin\Debug\netcoreapp3.1\Mozo.BlBoga.deps.json
+D:\Desarrollo\Mozo\Mozo.BlBoga\bin\Debug\netcoreapp3.1\Mozo.BlBoga.dll
+D:\Desarrollo\Mozo\Mozo.BlBoga\bin\Debug\netcoreapp3.1\Mozo.BlBoga.pdb
+D:\Desarrollo\Mozo\Mozo.BlBoga\obj\Debug\netcoreapp3.1\Mozo.BlBoga.AssemblyInfoInputs.cache
+D:\Desarrollo\Mozo\Mozo.BlBoga\obj\Debug\netcoreapp3.1\Mozo.BlBoga.AssemblyInfo.cs
+D:\Desarrollo\Mozo\Mozo.BlBoga\obj\Debug\netcoreapp3.1\Mozo.BlBoga.csproj.CoreCompileInputs.cache
+D:\Desarrollo\Mozo\Mozo.BlBoga\obj\Debug\netcoreapp3.1\Mozo.BlBoga.dll
+D:\Desarrollo\Mozo\Mozo.BlBoga\obj\Debug\netcoreapp3.1\Mozo.BlBoga.pdb
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.BlBoga\obj\Debug\netcoreapp3.1\Mozo.BlBoga.AssemblyInfoInputs.cache
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.BlBoga\obj\Debug\netcoreapp3.1\Mozo.BlBoga.AssemblyInfo.cs
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.BlBoga\obj\Debug\netcoreapp3.1\Mozo.BlBoga.csproj.CoreCompileInputs.cache

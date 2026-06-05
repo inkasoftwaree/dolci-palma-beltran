@@ -1,0 +1,173 @@
+﻿@model Tuple<IEnumerable<BlogModel>, IEnumerable<ClienteModel>>
+@{
+    IEnumerable<BlogModel> BlogCol = Model.Item1;
+    List<ClienteModel> TmpClienteCol = Model.Item2.ToList();
+
+    List<ClienteModel> ClienteCol = TmpClienteCol.FindAll(x => x.FlOpinion == 1);
+    List<ClienteModel> EmpresaCol = TmpClienteCol.FindAll(x => x.FlOpinion != 1);
+
+    ViewData["Title"] = "Inicio";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<aside id="boga-hero" class="js-fullheight">
+    <div class="flexslider js-fullheight">
+        <ul class="slides">
+            <li style="background-image: url(@Url.Content("~/images/slider/1.jpg"));">
+                <div class="row">
+                    <div class="col-md-12 js-fullheight slider-text overlay">
+                        @Yoo.NoEmpresa
+                    </div>
+                </div>
+
+                <div class="overlay"></div>
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-12 js-fullheight slider-text">
+                            <div class="slider-text-inner">
+                                <div class="desc">
+                                    <h1>Solución amigable y confiable</h1>
+                                    <p>
+                                        Somos especialistas en Conciliación Extrajudicial en Familia
+                                    </p>
+                                    @* <div class="btn btn-contact"><a href="#">Areas de práctica</a></div>*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li style="background-image: url(@Url.Content("~/images/slider/2.jpg"));">
+                <div class="row">
+                    <div class="col-md-12 js-fullheight slider-text overlay">
+                        @Yoo.NoEmpresa
+                    </div>
+                </div>
+                <div class="overlay"></div>
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-12 js-fullheight slider-text">
+                            <div class="slider-text-inner">
+                                <div class="desc">
+                                    <h1>Confíe en nuestra experiencia</h1>
+                                    <p>
+                                        Somos un centro de Conciliación Extrajudicial. La Paz Social es importante.
+                                    </p>
+                                    @*<div class="btn btn-contact"><a href="#">Caso de estudio</a></div>*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+ 
+</aside>
+<!-- Case Studies -->
+
+@await Component.InvokeAsync("GetAllServicioEmpresa")
+
+<!-- Services -->
+
+@await Component.InvokeAsync("GetAllRubro")
+
+<!-- Testiominals -->   
+<div class="boga-testimonial testimonials bg-img bg-fixed" data-background="@Url.Content("~/images/banner.jpg")">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="section-head col-md-4">
+                <h4>
+                    Que dicen nuestros clientes sobre nosotros
+                </h4>
+                <p>Envia tu comentario, si eres cliente.</p>
+            </div>
+            <div class="owl-carousel owl-theme col-md-8">
+                @foreach (ClienteModel Item in ClienteCol)
+                {
+                    <div class="item-box">
+                        <span class="quote">
+                            <img src="@Url.Content("~/images/quot.png")" alt="">
+                        </span>
+                        <p>@Item.TxOpinion</p>
+                        <div class="info">
+                            <div class="author-img">
+                                <img src="@Url2.Get("GetByIdArchivo", "ClienteApi", new ClienteModel() { CoEmpresa = Yoo.CoEmpresa, CoCliente = Item.CoCliente, NoCliente = Item.NoCliente })" alt="Foto">
+                            </div>
+                            <div class="cont">
+                                <h6>@Item.NoCliente</h6> <span>@Item.NoCargo</span>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Blog -->
+<div class="boga-blog">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12 mb-40 animate-box" data-animate-effect="fadeInLeft">
+                <span class="heading-meta">Nuestro Blog</span>
+                <h2 class="boga-heading">Noticias destacadas</h2>
+            </div>
+        </div>
+        <div class="row">
+            @foreach (BlogModel Item in BlogCol)
+            {
+                <div class="col-md-4">
+                    <div class="blog-entry">
+                        <a href="@Url2.Get("GetById","Blog", new BlogModel() { CoEmpresa = Yoo.CoEmpresa, CoBlog = Item.CoBlog })" class="blog-img">
+                            <img src="@Url2.Get("GetByIdArchivo", "BlogApi", new BlogModel() { CoEmpresa = Yoo.CoEmpresa, CoBlog = Item.CoBlog, NoTitulo = Item.NoTitulo })" class="img-fluid" alt="">
+                        </a>
+                        @* <img src="images/blog/1.jpg" class="img-fluid" alt="">*@
+
+                        <div class="desc">
+                            <span><a href="#">@string.Concat(Item.NoServicio, " - ", Item.NoSubServicio)</a></span>
+                            <h4><a href="@Url2.Get("GetById","Blog", new BlogModel() { CoEmpresa = Yoo.CoEmpresa, CoBlog = Item.CoBlog })">@Item.NoTitulo.</a></h4> <span class="text-right">@Item.FeCre.FechaHora()</span>
+                        </div>
+                    </div>
+                </div>
+            }
+
+
+            @*<div class="col-md-4">
+                    <div class="blog-entry">
+                        <a href="post.html" class="blog-img"><img src="images/blog/2.jpg" class="img-fluid" alt=""></a>
+                        <div class="desc">
+                            <span><a href="#">Family Law</a></span>
+                            <h4><a href="post.html">Vivense nec iaculis pendise tempus enim maximus the quam suscipit.</a></h4> <span class="text-right">Dec 27, 2020</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="blog-entry">
+                        <a href="post.html" class="blog-img"><img src="images/blog/3.jpg" class="img-fluid" alt=""></a>
+                        <div class="desc">
+                            <span><a href="#">Finance Law</a></span>
+                            <h4><a href="post.html">Quisque nec iaculis pendise tempus enim maximus the quam suscipit.</a></h4> <span class="text-right">Dec 24, 2020</span>
+                        </div>
+                    </div>
+                </div>*@
+        </div>
+    </div>
+</div>
+<!-- Clients -->
+<div class="boga-clients clients">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12 owl-carousel owl-theme">
+                @foreach (ClienteModel Item in EmpresaCol)
+                {
+                    <div class="client-logo">
+                        <a href="#">
+                            <img src="@Url2.Get("GetByIdArchivo", "ClienteApi", new ClienteModel() { CoEmpresa = Yoo.CoEmpresa, CoCliente = Item.CoCliente, NoCliente = Item.NoCliente })" title="Logo" alt="Logo">
+                        </a>
+                    </div>
+
+                }
+            </div>
+        </div>
+    </div>
+</div>

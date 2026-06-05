@@ -1,0 +1,27 @@
+﻿@model TelCorModel
+@{ Layout = null; }
+<form class="form" data-codigo='@Html2.Codigo( new {CoEmpresa = Model.CoEmpresa, CoClasificacion = Model.CoClasificacion,  CoPersona = Model.CoPersona, CoTelCor = Model.CoTelCor, CoEstadoPagina = Model.CoEstadoPagina})' id="FrmGetTelCor">
+    <div class="card-body">
+     
+            <div class="col-md-12">
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">
+                            <select asp-for="CoTipoTelCor" data-type="int" class="input-group-sm bg-transparent border-0" asp-items="@ViewBag.TipoTelCorCol" required="required">
+                            </select>
+                        </span>
+                    </div>
+                    @if (Model.CoClasificacion == 1)
+                    {
+                        <input type="tel" class="form-control form-control-solid" asp-for="NoTelCor" required="required" />
+
+                    }
+                    else if (Model.CoClasificacion == 2)
+                    {
+                        <input type="email" class="form-control form-control-solid" asp-for="NoTelCor" required="required" />
+                    }
+                </div>
+            </div>
+     
+    </div>
+</form>

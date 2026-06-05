@@ -1,0 +1,132 @@
+﻿@model ParametroModel
+@{
+    int FlModuloMaestroUsuario = 0;
+
+    // string RutaOrigen = Context.Request.Headers["Referer"].Text();
+    string RutaOrigen = Context.Request.Path;
+
+    if (RutaOrigen.Contains("MaestroUsuario"))
+    {
+        FlModuloMaestroUsuario = 1;
+    }
+
+    ViewBag.Title = "Parametros";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+    <div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
+        <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+            <div class="d-flex align-items-center flex-wrap mr-2">
+                <h3 class="text-dark font-weight-bold mt-2 mb-2 mr-5">
+                    Parametros
+                </h3>
+                <span class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-5 bg-gray-200"></span>
+                <!--begin::Search Form-->
+                <div class="d-flex align-items-center" id="kt_subheader_search">
+                    @if (FlModuloMaestroUsuario == 1)
+                    {
+                        <form class="ml-5" id="FrmParametroIndex" data-codigo='@Html2.Codigo(new { CoEmpresa = Yo.CoEmpresa })'>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <ul class="breadcrumb breadcrumb-transparent breadcrumb-dot font-weight-bold p-0 my-2 font-size-sm">
+                                        <li class="breadcrumb-item">
+                                            <a href="#" class="text-info">@Yo.NoEmpresa</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </form>
+                    }
+                    else
+                    {
+                        <form class="ml-5" id="FrmParametroIndex">
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12">
+                                    <select asp-for="CoEmpresa" data-type="int" class="form-control" asp-items="@ViewBag.EmpresaCol">
+                                        <option selected="selected" value="">Empresa</option>
+                                    </select>
+                                </div>
+
+                            </div>
+                        </form>
+
+                    }
+                </div>
+            </div>
+            <div class="d-flex- align-items-center flex-wrap mr-2 d-noner" id="kt_subheader_group_actions">
+
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex flex-column-fluid">
+        <div id="divParametros" class="container">
+        </div>
+    </div>
+
+@section scripts {
+
+    <script type="text/javascript">
+
+        (function (parametro, $, undefined) {
+            parametro.nameSpace = 'parametro.';
+
+            parametro.init = function () {
+                $('#FrmParametroIndex select[id=CoEmpresa]').unbind('change').on('change', parametro.getAll);
+                parametro.getAll();
+            };
+
+
+
+            parametro.getAll = function () {
+                let filter = $("#FrmParametroIndex").ToJson($(this).ToJson());
+                $(filter).getX({
+                    url: 'Maestro/Parametros/GetAll', flLocal: true
+                }).done(function (d) {
+                    $('#divParametros').html(d);
+                }).always(function () {
+                    $('#divParametros > #TblParametro').tablaFuncional({ funcion: parametro.nameSpace + 'getAll' });
+                    $('#divParametros button[data-toggle="edit-parametro"]').unbind("click").on('click', parametro.getById);
+                });
+            }
+
+            parametro.getById = function () {
+                let filter = $("#FrmParametroIndex").ToJson($(this).ToJson());
+                $(filter).getX({
+                    url: 'Maestro/Parametros/GetById', flLocal: true
+                }).done(function (d) {
+                    let WinParametro = new WinX({
+                        Id: 'Parametro',
+                        Titulo: 'Editar parametro',
+                        BotonGraba: {
+                            Funcion: parametro.nameSpace + 'insertAndUpdate'
+                        }
+                    }).Muestra(d);
+                }).always(function () {
+                    $('#FrmParametro').validate(DefaultOptionValidate);
+                });
+            };
+
+
+            parametro.insertAndUpdate = function () {
+                if ($("#FrmParametro").valid()) {
+                    let data = $("#FrmParametro").ToJson();
+                    $(data).postX({
+                        url: 'Maestro/ParametroApi/' + MZUtil.accion(data)
+                    }).done(function (item) {
+                        parametro.getById.call({ 'codigo': item });
+                        parametro.getAll();
+                    });
+                }
+            };
+
+
+
+        }(window.parametro = window.parametro || {}, jQuery));
+
+        parametro.init();
+
+    </script>
+
+}

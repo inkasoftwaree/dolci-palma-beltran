@@ -1,0 +1,80 @@
+﻿@model IEnumerable<PreguntaModel>
+
+@{
+    ViewData["Title"] = "Home Page";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Faqs -->
+<div class="boga-faqs">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12 mb-40 animate-box" data-animate-effect="fadeInLeft">
+                <span class="heading-meta">Útiles para usted</span>
+                <h2 class="boga-heading">Preguntas Frecuentes</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-7 faqs-accordion animate-box" data-animate-effect="fadeInLeft">
+                <div class="accordion">
+                    @foreach (PreguntaModel Item in Model)
+                    {
+                    <div class="item">
+                        <div class="title">
+                            <h6>@Item.NoPregunta</h6>
+                        </div>
+                        <div class="accordion-info" style="display: none;">
+                            <p>
+                                @Item.NoRespuesta
+                            </p>
+                        </div>
+                    </div>
+                    }
+                </div>
+            </div>
+            <!-- Sidebar -->
+            <div class="col-md-5 animate-box" data-animate-effect="fadeInLeft"> <img src="~/images/about.jpg" alt=""> </div>
+        </div>
+    </div>
+</div>
+
+@*<div class="item active">
+    <div class="title">
+        <h6>What types of business entities are there?</h6>
+    </div>
+    <div class="accordion-info active" style="display: block;">
+        <p>Quisque nec iaculis nibh. Suspendisse tempus orci nec enim maximus the quis maximus quam suscipit. Fusce dignissim turpis eu neque vehicula condimentum. Morbi pretium orci sed elementum lacinia sapien leo facilisis quam, quis elementum risus nulla.</p>
+    </div>
+</div>
+<div class="item">
+    <div class="title">
+        <h6>Do I need legal advice just to form my business?</h6>
+    </div>
+    <div class="accordion-info" style="display: none;">
+        <p>Quisque nec iaculis nibh. Suspendisse tempus orci nec enim maximus the quis maximus quam suscipit. Fusce dignissim turpis eu neque vehicula condimentum. Morbi pretium orci sed elementum lacinia sapien leo facilisis quam, quis elementum risus nulla.</p>
+    </div>
+</div>
+<div class="item">
+    <div class="title">
+        <h6>What should my attorney expect from me?</h6>
+    </div>
+    <div class="accordion-info" style="display: none;">
+        <p>Quisque nec iaculis nibh. Suspendisse tempus orci nec enim maximus the quis maximus quam suscipit. Fusce dignissim turpis eu neque vehicula condimentum. Morbi pretium orci sed elementum lacinia sapien leo facilisis quam, quis elementum risus nulla.</p>
+    </div>
+</div>
+<div class="item">
+    <div class="title">
+        <h6>What is the role of witness in court?</h6>
+    </div>
+    <div class="accordion-info" style="display: none;">
+        <p>Quisque nec iaculis nibh. Suspendisse tempus orci nec enim maximus the quis maximus quam suscipit. Fusce dignissim turpis eu neque vehicula condimentum. Morbi pretium orci sed elementum lacinia sapien leo facilisis quam, quis elementum risus nulla.</p>
+    </div>
+</div>
+<div class="item">
+    <div class="title">
+        <h6>Does my business need a separate tax identification number?</h6>
+    </div>
+    <div class="accordion-info" style="display: none;">
+        <p>Quisque nec iaculis nibh. Suspendisse tempus orci nec enim maximus the quis maximus quam suscipit. Fusce dignissim turpis eu neque vehicula condimentum. Morbi pretium orci sed elementum lacinia sapien leo facilisis quam, quis elementum risus nulla.</p>
+    </div>
+</div>*@

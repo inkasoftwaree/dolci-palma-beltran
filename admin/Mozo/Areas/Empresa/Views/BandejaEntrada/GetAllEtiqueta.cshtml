@@ -1,0 +1,78 @@
+﻿@model IEnumerable<TipoModel>
+@{ Layout = null;
+
+}
+<!--begin::Item-->
+<div class="navi-item my-2">
+    <a href="#" data-codigo='@Html2.Codigo(new { CoEmpresa = Yo.CoEmpresa,  FlSitReg = "A" })' class="navi-link active ATipoBandejaEtiqueta">
+        <i class="flaticon2-black-back-closed-envelope-shape text-success mr-3"></i>
+        <span class="navi-text font-weight-bolder font-size-lg">Bandeja de entrada</span>
+        @if (ViewBag.QtUnRead > 0)
+        {
+    <span class="navi-label">
+        <span class="label label-rounded label-light-success font-weight-bolder">@ViewBag.QtUnRead</span>
+    </span>
+        }
+        
+    </a>
+</div>
+<!--end::Item-->
+<!--begin::Item-->
+<div class="navi-item my-2">
+    <a href="#" data-codigo='@Html2.Codigo(new { CoEmpresa = Yo.CoEmpresa,  FlFavorito = 1, FlSitReg = "A" })' class="navi-link ATipoBandejaEtiqueta">
+        <i class="flaticon-star text-warning mr-3"></i>
+        <span class="navi-text font-weight-bolder font-size-lg">Favoritos</span>
+        @*<span class="navi-label">
+            <span class="label label-rounded label-light-success font-weight-bolder">?</span>
+        </span>*@
+    </a>
+</div>
+<!--end::Item-->
+<!--begin::Item-->
+<div class="navi-item my-2">
+    <a href="#" data-codigo='@Html2.Codigo(new { CoEmpresa = Yo.CoEmpresa,  FlSitReg = "I" })' class="navi-link  ATipoBandejaEtiqueta">
+        <i class="flaticon2-rubbish-bin-delete-button text-danger mr-3"></i>
+        <span class="navi-text font-weight-bolder font-size-lg">Eliminados</span>
+        @*<span class="navi-label">
+            <span class="label label-rounded label-light-success font-weight-bolder">?</span>
+        </span>*@
+    </a>
+</div>
+<!--end::Item-->
+@*
+    @if (Model.Count() > 0)
+    {
+        @foreach (TipoModel Item in Model)
+        {
+
+
+            <div class="navi-item my-2">
+                <a href="#" class="navi-link active">
+                    <i class="flaticon-email"></i>
+                    <span class="navi-text font-weight-bolder font-size-lg">Inbox</span>
+                    <span class="navi-label">
+                        <span class="label label-rounded label-light-success font-weight-bolder">3</span>
+                    </span>
+                </a>
+            </div>
+            <!--end::Item-->
+
+
+            <li class="kt-nav__item">
+                <a href="#" class="kt-nav__link ATipoBandejaEtiqueta" data-codigo='@Html2.Codigo(new { CoEmpresa = Yoo.CoEmpresa, CoEtiqueta = Item.CoTipo, FlSitReg = "A" })'>
+                    <i class="kt-nav__link-icon fa fa-genderless "></i>
+                    <span class="kt-nav__link-text">@Item.NoTipo</span>
+                </a>
+            </li>
+        }
+
+    }
+
+    <li class="kt-nav__item">
+        <a href="#" class="kt-nav__link" data-toggle="index-tipo" data-codigo='@Html2.Codigo(new { CoEmpresa = Yoo.CoEmpresa, CoModulo =EnuSeguridad.CoModulo.Empresa, CoGrupo = EnuTipo.Empresa.BandejaEtiqueta.CoGrupo, TxDescripcion = "Etiquetas", EndFunctionWin = "Mozo.Empresa.bandejaEntrada.getAllEtiqueta" })'>
+            <i class="kt-nav__link-icon fa flaticon2-plus"></i>
+            <span class="kt-nav__link-text">Add Label</span>
+        </a>
+    </li>
+
+*@

@@ -1,0 +1,96 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.29926.136
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Boga", "Conciliacion\Boga.csproj", "{7050921A-961D-483D-92AB-85C25CE29CA8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Empresa", "Empresa", "{AF78C79E-5DEC-4C34-9804-E294E767DEEB}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mozo.AppEmpresa", "Mozo.AppEmpresa\Mozo.AppEmpresa.csproj", "{CBDAF9AC-3047-41AA-BA99-97159AA8C086}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mozo.AppEmpresa.Interface", "Mozo.AppEmpresa.Interface\Mozo.AppEmpresa.Interface.csproj", "{EEB9A730-D614-47E1-885D-6110B8217D29}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mozo.BlEmpresa", "Mozo.BlEmpresa\Mozo.BlEmpresa.csproj", "{DDFB76C5-8AC1-4CCC-9D7F-ED275DC9FB1C}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mozo.CrossCuttingEmpresa", "Mozo.CrossCuttingEmpresa\Mozo.CrossCuttingEmpresa.csproj", "{031D00FE-7471-4C56-B37F-2D2CDD8C6DE9}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mozo.DaEmpresa", "Mozo.DaEmpresa\Mozo.DaEmpresa.csproj", "{6D34AE6B-F3CA-46DF-AEC1-8406EC01816D}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mozo.DaEmpresa.Interface", "Mozo.DaEmpresa.Interface\Mozo.DaEmpresa.Interface.csproj", "{9ED5A98D-432E-4BF1-BE01-AEB764C1CF8E}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mozo.Session", "Mozo.Session\Mozo.Session.csproj", "{1ACBCD26-F6C7-4D93-936D-1254715B79BC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Comun", "Comun", "{685B16BD-D4C2-40E9-BC28-73ECD803F2C5}"
+EndProject
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "Mozo.Comun.IData", "..\..\SharedProject\Mozo.Comun.IData\Mozo.Comun.IData.shproj", "{D28D29DF-D8B9-4D2B-AB70-637198832D82}"
+EndProject
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "Mozo.Comun.Data", "..\..\SharedProject\Mozo.Comun.Data\Mozo.Comun.Data.shproj", "{2801FF4A-89B7-4328-80FF-04F32BFA5069}"
+EndProject
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "Mozo.Comun.Helper", "..\..\SharedProject\Mozo.Comun.Helper\Mozo.Comun.Helper.shproj", "{A4724BF9-C22D-4A65-8A5C-2F1220BF8F2F}"
+EndProject
+Global
+	GlobalSection(SharedMSBuildProjectFiles) = preSolution
+		..\..\SharedProject\Mozo.Comun.Helper\Mozo.Comun.Helper.projitems*{1acbcd26-f6c7-4d93-936d-1254715b79bc}*SharedItemsImports = 5
+		..\..\SharedProject\Mozo.Comun.Data\Mozo.Comun.Data.projitems*{2801ff4a-89b7-4328-80ff-04f32bfa5069}*SharedItemsImports = 13
+		..\..\SharedProject\Mozo.Comun.Data\Mozo.Comun.Data.projitems*{6d34ae6b-f3ca-46df-aec1-8406ec01816d}*SharedItemsImports = 5
+		..\..\SharedProject\Mozo.Comun.IData\Mozo.Comun.IData.projitems*{9ed5a98d-432e-4bf1-be01-aeb764c1cf8e}*SharedItemsImports = 5
+		..\..\SharedProject\Mozo.Comun.Helper\Mozo.Comun.Helper.projitems*{a4724bf9-c22d-4a65-8a5c-2f1220bf8f2f}*SharedItemsImports = 13
+		..\..\SharedProject\Mozo.Comun.IData\Mozo.Comun.IData.projitems*{d28d29df-d8b9-4d2b-ab70-637198832d82}*SharedItemsImports = 13
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7050921A-961D-483D-92AB-85C25CE29CA8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7050921A-961D-483D-92AB-85C25CE29CA8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7050921A-961D-483D-92AB-85C25CE29CA8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7050921A-961D-483D-92AB-85C25CE29CA8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CBDAF9AC-3047-41AA-BA99-97159AA8C086}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CBDAF9AC-3047-41AA-BA99-97159AA8C086}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CBDAF9AC-3047-41AA-BA99-97159AA8C086}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CBDAF9AC-3047-41AA-BA99-97159AA8C086}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EEB9A730-D614-47E1-885D-6110B8217D29}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EEB9A730-D614-47E1-885D-6110B8217D29}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EEB9A730-D614-47E1-885D-6110B8217D29}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EEB9A730-D614-47E1-885D-6110B8217D29}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DDFB76C5-8AC1-4CCC-9D7F-ED275DC9FB1C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DDFB76C5-8AC1-4CCC-9D7F-ED275DC9FB1C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DDFB76C5-8AC1-4CCC-9D7F-ED275DC9FB1C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DDFB76C5-8AC1-4CCC-9D7F-ED275DC9FB1C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{031D00FE-7471-4C56-B37F-2D2CDD8C6DE9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{031D00FE-7471-4C56-B37F-2D2CDD8C6DE9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{031D00FE-7471-4C56-B37F-2D2CDD8C6DE9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{031D00FE-7471-4C56-B37F-2D2CDD8C6DE9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6D34AE6B-F3CA-46DF-AEC1-8406EC01816D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6D34AE6B-F3CA-46DF-AEC1-8406EC01816D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6D34AE6B-F3CA-46DF-AEC1-8406EC01816D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6D34AE6B-F3CA-46DF-AEC1-8406EC01816D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9ED5A98D-432E-4BF1-BE01-AEB764C1CF8E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9ED5A98D-432E-4BF1-BE01-AEB764C1CF8E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9ED5A98D-432E-4BF1-BE01-AEB764C1CF8E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9ED5A98D-432E-4BF1-BE01-AEB764C1CF8E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1ACBCD26-F6C7-4D93-936D-1254715B79BC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1ACBCD26-F6C7-4D93-936D-1254715B79BC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1ACBCD26-F6C7-4D93-936D-1254715B79BC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1ACBCD26-F6C7-4D93-936D-1254715B79BC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{CBDAF9AC-3047-41AA-BA99-97159AA8C086} = {AF78C79E-5DEC-4C34-9804-E294E767DEEB}
+		{EEB9A730-D614-47E1-885D-6110B8217D29} = {AF78C79E-5DEC-4C34-9804-E294E767DEEB}
+		{DDFB76C5-8AC1-4CCC-9D7F-ED275DC9FB1C} = {AF78C79E-5DEC-4C34-9804-E294E767DEEB}
+		{031D00FE-7471-4C56-B37F-2D2CDD8C6DE9} = {AF78C79E-5DEC-4C34-9804-E294E767DEEB}
+		{6D34AE6B-F3CA-46DF-AEC1-8406EC01816D} = {AF78C79E-5DEC-4C34-9804-E294E767DEEB}
+		{9ED5A98D-432E-4BF1-BE01-AEB764C1CF8E} = {AF78C79E-5DEC-4C34-9804-E294E767DEEB}
+		{D28D29DF-D8B9-4D2B-AB70-637198832D82} = {685B16BD-D4C2-40E9-BC28-73ECD803F2C5}
+		{2801FF4A-89B7-4328-80FF-04F32BFA5069} = {685B16BD-D4C2-40E9-BC28-73ECD803F2C5}
+		{A4724BF9-C22D-4A65-8A5C-2F1220BF8F2F} = {685B16BD-D4C2-40E9-BC28-73ECD803F2C5}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {91551ECD-CC66-4D56-A49B-92AF7A023D50}
+	EndGlobalSection
+EndGlobal

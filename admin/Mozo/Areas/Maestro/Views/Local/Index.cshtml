@@ -1,0 +1,161 @@
+﻿@model LocalModel
+@{
+    int FlModuloMaestroUsuario = 0;
+
+    // string RutaOrigen = Context.Request.Headers["Referer"].Text();
+    string RutaOrigen = Context.Request.Path;
+
+    if (RutaOrigen.Contains("MaestroUsuario"))
+    {
+        FlModuloMaestroUsuario = 1;
+    }
+
+    ViewBag.Title = "Locales";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+
+<div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
+    <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+        <div class="d-flex align-items-center flex-wrap mr-2">
+            <h3 class="text-dark font-weight-bold mt-2 mb-2 mr-5">
+                Locales
+            </h3>
+            <span class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-5 bg-gray-200"></span>
+            <!--begin::Search Form-->
+            <div class="d-flex align-items-center" id="kt_subheader_search">
+                @if (FlModuloMaestroUsuario == 1)
+                {
+                    <form class="ml-5" id="FrmLocalIndex" data-codigo='@Html2.Codigo(new { CoEmpresa = Yo.CoEmpresa })'>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <ul class="breadcrumb breadcrumb-transparent breadcrumb-dot font-weight-bold p-0 my-2 font-size-sm">
+                                    <li class="breadcrumb-item">
+                                        <a href="#" class="text-info">@Yo.NoEmpresa</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </form>
+                }
+                else
+                {
+                    <form class="ml-5" id="FrmLocalIndex">
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12">
+                                <select asp-for="CoEmpresa" data-type="int" class="form-control" asp-items="@ViewBag.EmpresaCol">
+                                    <option selected="selected" value="">Empresa</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+
+                }
+
+            </div>
+        </div>
+        <div class="d-flex- align-items-center flex-wrap mr-2 d-noner" id="kt_subheader_group_actions">
+            @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.NuevoCabecera, TxValue = "Nuevo", HtmlAttributes = new { id = "BtnNuevoLocal" }, CustomAtributes = new { CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } })
+        </div>
+    </div>
+</div>
+<div class="d-flex flex-column-fluid">
+    <div id="DivLocal" class="container">
+    </div>
+</div>
+
+@section scripts {
+    <script type="text/javascript">
+
+
+        (function (local, $, undefined) {
+            local.nameSpace = 'local.';
+
+            local.init = function () {
+                $('#BtnNuevoLocal').unbind('click').on('click', local.getById);
+                $('#FrmLocalIndex select[id=CoEmpresa]').unbind('change').on('change', local.getAll);
+                local.getAll();
+            };
+
+
+            local.getAll = function () {
+                let filter = $("#FrmLocalIndex").ToJson($(this).ToJson());
+                $(filter).getX({
+                    url: 'Maestro/Local/GetAll', flLocal: true
+                }).done(function (d) {
+                    $('#DivLocal').html(d);
+                }).always(function () {
+                    $('#DivLocal > #TblLocal').tablaFuncional({ funcion: local.nameSpace + 'getAll' });
+                    $({
+                        idContainer: 'DivLocal', nameSpace: 'local',
+                        list:
+                            [
+                                { command: 'state', function: 'updateState' },
+                                { command: 'delete', function: 'delete' }
+                            ]
+                    }).confirm();
+                    $('#DivLocal a[data-toggle="edit-local"]').unbind("click").on('click', local.getById);
+                });
+            }
+
+
+            local.getById = function () {
+                let filter = $("#FrmLocalIndex").ToJson($(this).ToJson());
+                $(filter).getX({
+                    url: 'Maestro/Local/GetById', flLocal: true
+                }).done(function (d) {
+                    let WinLocal = new WinX({
+                        Id: 'Local',
+                        Titulo: 'Local',
+                        BotonGraba: {
+                            Funcion: local.nameSpace + 'insertAndUpdate'
+                        }
+                    }).Muestra(d);
+                }).always(function () {
+                    $('#FrmLocalGet').validate(DefaultOptionValidate);
+                    $('#FrmLocal').Ubigeo();
+                });
+            };
+
+
+            local.delete = function () {
+                $($(this).get(0)).postX({
+                    url: 'Maestro/LocalApi/Delete'
+                }).always(local.getAll);
+            };
+
+
+            local.updateState = function () {
+                $($(this).get(0)).postX({
+                    url: 'Maestro/LocalApi/UpdateState'
+                }).always(local.getAll);
+            };
+
+
+
+
+ 
+
+
+            local.insertAndUpdate = function () {
+                if ($("#FrmLocal").valid()) {
+                    let data = $("#FrmLocal").ToJson();
+                    $(data).postX({
+                        url: 'Maestro/LocalApi/' + MZUtil.accion(data)
+                    }).done(function (item) {
+                        local.getById.call({ 'codigo': item });
+                        local.getAll();
+                    });
+                }
+            };
+
+
+        }(window.local = window.local || {}, jQuery));
+
+
+        local.init();
+
+    </script>
+
+}

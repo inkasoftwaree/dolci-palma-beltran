@@ -1,0 +1,41 @@
+﻿@model IEnumerable<ParteModel>
+@{Layout = null;}
+
+@if (Model.Count() > 0)
+{
+    <table @Glo.PagerId("TblParte") class='table table-bordered table-white'>
+        <thead class='thead-light'>
+            <tr>
+                <th>Orden</th>
+                <th>Tipo</th>
+                <th>Nombres y Apellidos</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (ParteModel Item in Model)
+            {
+                <tr>
+                    <td>
+                        @Item.NuOrden
+                    </td>
+                    <td>
+                        @Item.NoTipoParte
+                    </td>
+                    <td>
+                        @Item.NoParte
+                    </td>
+                    <td>
+                        @(new List<Button>() {
+                        new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, TxCommand = "edit", CustomAtributes=new {CoEmpresa = Item.CoEmpresa, CoExpediente = Item.CoExpediente, CoParte = Item.CoParte, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion} },
+                        new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, TxCommand="delete", CustomAtributes=new { CoEmpresa = Item.CoEmpresa, CoExpediente = Item.CoExpediente, CoParte = Item.CoParte } },
+                      
+                   }.MenuRow("parte"))
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+}
+

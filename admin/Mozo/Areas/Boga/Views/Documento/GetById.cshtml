@@ -1,0 +1,79 @@
+@model Tuple<DocumentoModel, CtlUpload>
+@{
+    Layout = null;
+    // CtlUpload File = (CtlUpload)ViewBag.File;
+
+    DocumentoModel Documento = Model.Item1;
+    CtlUpload File = Model.Item2;
+}
+
+@if (Documento.CoEstadoPagina == EnuCommon.CoEstadoPagina.Edicion)
+{
+
+    <div class="alert alert-custom alert-secondary alert-shadow fade show pb-2 pt-2" role="alert">
+        <div class="alert-icon">
+            <i class="fas fa-file-signature"></i>
+        </div>
+        <div class="alert-text">
+            <div class="row">
+                <div class="col-12">
+                    <a href="#" class="d-flex align-items-center text-dark text-hover-primary font-size-h5 font-weight-bold mr-3">
+                        @string.Concat(Documento.NoTipoDocumento, " ", Documento.NuDocumento.CerosIzquierda(4), "-", Documento.NuAnno)
+                    </a>
+                </div>
+                @*<div class="col-6 text-right">
+                        <a href="#" class="text-dark-50 text-hover-primary font-weight-bold mr-lg-2 mr-2 mb-lg-0 mb-2">
+                            @string.Concat("Responsable ", Documento.NoResponsable)
+                        </a>
+                    </div>*@
+            </div>
+        </div>
+    </div>
+}
+<form class='form' id='FrmDocumentoGet' data-codigo='@Html2.Codigo(new {CoEmpresa = Documento.CoEmpresa, CoExpediente = Documento.CoExpediente, CoDocumento = Documento.CoDocumento, CoEstadoPagina = Documento.CoEstadoPagina })'>
+    <div class='card-body'>
+
+        <div class="form-group row">
+            @if (Documento.CoEstadoPagina == EnuCommon.CoEstadoPagina.Nuevo)
+            {
+                <div class="col-lg-3">
+                    <select id="CoTipoDocumento" name="CoTipoDocumento" data-type="int" class="form-control form-control-solid" asp-items="@ViewBag.TipoDocumentoCol" required>
+                        <option value="" selected="selected">Tipo documento..</option>
+                    </select>
+                </div>
+                <div class="col-lg-4">
+                    <div class="input-group">
+                        <input type='number' readonly="readonly"  id="NuDocumento" name="NuDocumento" class='form-control form-control-solid' required='required' />
+                        <input type='number' readonly="readonly"  id="NuAnno" name="NuAnno" class='form-control form-control-solid' required='required' />
+                        @*<select asp-for="NuAnno" data-type="int" class="form-control form-control-solid" style="width:40px" asp-items="@TipoGeneral.GetAllActivo(new TipoGeneralModel() {CoGrupo = EnuTipoGeneral.Anio})" required='required'>
+                                <option value="" selected="selected">Anio..</option>
+                            </select>*@
+                    </div>
+                </div>
+            }
+
+
+            <label class='col-md-2 col-form-label' for='CoMateria'>Fecha</label>
+            <div class="col-lg-3">
+                <input type="date" required class="form-control form-control-solid" id="FeDocumento" name="FeDocumento" placeholder="Fecha documento" value="@Documento.FeDocumento.InputFecha()[0]" />
+            </div>
+        </div>
+
+        <div class='form-group row'>
+            <label for='TxAsunto'>Asunto</label>
+            <textarea id="TxAsunto" name="TxAsunto" rows="6" style='overflow:hidden; overflow-wrap:break-word; resize:none; height:35px;' maxlength='700' class='form-control form-control-solid'></textarea>
+
+        </div>
+
+
+        <div class="form-group row">
+            <div class='col-md-3'>
+                @await Html.PartialAsync("~/Views/CtlUpload/Index.cshtml", File)
+            </div>
+            <div class="col-xl-9 col-lg-9 col-md-9">
+                <a href="@Url2.Get("GetByIdArchivo","DocumentoAPi","Boga", new DocumentoModel() { CoEmpresa = Documento.CoEmpresa, CoDocumento=Documento.CoDocumento })" target="_blank" id="NoArchivo" name="NoArchivo" class="text-dark-75 font-weight-bold font-size-lg"><i class="@Documento.NoExtension.Minuscula()"></i> @string.Concat(Documento.NoArchivo, ".", Documento.NoExtension)</a>
+                @* <input type="text" id="NoArchivo" name="NoArchivo" class="form-control form-control-solid" value="@(Documento.Archivo!=null? Documento.Archivo.NoArchivoConExtension:null)" />*@
+            </div>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,216 @@
+﻿@model SoporteModel
+@{
+    ViewBag.Title = "Registro de Soportes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    GrupoSeleccionModel Grupo = (GrupoSeleccionModel)ViewBag.Grupo;
+    
+}
+
+
+<div class="subheader py-2 py-lg-4 subheader-solid " id="kt_subheader">
+    <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+        <div class="d-flex align-items-center flex-wrap mr-2">
+            <h3 class="text-dark font-weight-bold mt-2 mb-2 mr-5">
+                @Grupo.TxTitulo
+            </h3>
+            <span class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-5 bg-gray-200  "></span>
+            <div class="d-flex align-items-center" id="kt_subheader_search">
+                <form class="form ml-2" data-codigo='@Html2.Codigo(new { CoEmpresa = Yo.CoEmpresa, CoGrupo = Grupo.CoGrupo, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo  })' id="FrmSoporteIndex">
+                    <div class="card-body p-0 ">
+                        <div class="form-group form-control-sm row">
+                            <div class="col-4">
+                                <input type="date" asp-for="FeIngresoIni" class="form-control form-control-sm form-control-solid"  placeholder="Fecha inicio" />
+                            </div>
+                            <div class="col-4">
+                                <input type="date" asp-for="FeIngresoFin" class="form-control form-control-sm form-control-solid" placeholder="Fecha final" />
+                            </div>
+                            <div class="col-3">
+                                <select id="CoEstReg" name="CoEstReg" data-type="int" class="form-control form-control-sm form-control-solid">
+                                    <option selected="selected" value="">Estado</option>
+                                    <option value="1">Cerrado</option>
+                                    <option value="0">Abierto</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group form-control-sm row">
+                            <div class="col-4">
+                                <select id="CoSubClasificacion" name="CoSubClasificacion" class="form-control form-control-sm form-control-solid" asp-items="@ViewBag.SubCategoriaCol">
+                                    <option value="" selected="selected">Categoria</option>
+                                </select>
+                            </div>
+                            <div class="col-5">
+                                <select id="CoEspecialista" name="CoEspecialista" data-type="int" class="form-control form-control-sm form-control-solid" asp-items="@ViewBag.EspecialistaCol">
+                                    <option selected="selected">Especialista</option>
+                                </select>
+                            </div>
+                            <div class="col-3">
+                                <div class="input-icon input-icon-right">
+                                    <input type="number" id="CoSoporte" name="CoSoporte" class="form-control form-control-sm form-control-solid" placeholder="Codigo soporte">
+                                    <span>
+                                        <i id="BtnSoporteBusca" class="flaticon2-search-1 icon-md text-hover-primary"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="d-flex- align-items-center flex-wrap mr-2 d-noner" id="kt_subheader_group_actions">
+            @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.NuevoCabecera, TxValue = "Nuevo", HtmlAttributes = new { id = "BtnSoporteNuevo" }, CustomAtributes = new { CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } })
+        </div>
+    </div>
+</div>
+<div class="d-flex flex-column-fluid">
+    <div id="DivSoporte" class="container">
+    </div>
+</div>
+
+@section scripts {
+    <script type="text/javascript">
+
+
+    (function (soporte, $, undefined) {
+        soporte.nameSpace = 'soporte.';
+
+        soporte.init = function () {
+            $('#BtnSoporteNuevo').unbind('click').on('click', soporte.getById);
+            $('#BtnSoporteBusca').unbind('click').on('click', soporte.getAll);
+            $('#kt_body').removeClass('subheader-fixed');
+        };
+
+
+        soporte.loadFile = function () {
+            let file = $(this).get(0);
+            let NoArchivo = $("#FrmSoporteGet input[id=NoArchivo]");
+            $(NoArchivo).val(file.NoArchivoConExtension());
+            $(NoArchivo).data('archivo', file);
+
+            $("#FrmSoporteGet #BtnSoporteArchivo").html('Se cargo.');
+        };
+
+        //function seguimiento(Codigo, ListaArchivoEnHtml) {
+        //    let NoArchivo = $("#FrmSoporteGet input[id=NoArchivo]");
+        //    $(NoArchivo).val(data.NoArchivoConExtension());
+        //    $(NoArchivo).data('archivo', data);
+
+        //    let LnkArchivo = $("#FrmSoporteGet a[id=LnkArchivo]");
+        //    $(LnkArchivo).text('»'); $(LnkArchivo).removeClass(); $(LnkArchivo).addClass(data.NoExtension);
+        //    $(LnkArchivo).attr('title', data.NoArchivoConExtension());
+        //}
+
+        soporte.getAll = function () {
+            let filter = $("#FrmSoporteIndex").ToJson($(this).ToJson());
+            $(filter).getX({
+                url: 'Soporte/Soporte/GetAll', flLocal: true
+            }).done(function (d) {
+                $('#DivSoporte').html(d);
+            }).always(function () {
+                $('#DivSoporte > #TblSoporte').tablaFuncional({ funcion: soporte.nameSpace + 'getAll' });
+                //$({
+                //    idContainer: 'DivSoporte', nameSpace: 'soporte',
+                //    list:
+                //        [
+                //            { command: 'state', function: 'updateState' },
+                //            { command: 'delete', function: 'delete' }
+                //        ]
+                //}).confirm();
+                $('#DivSoporte a[data-toggle="edit-soporte"]').unbind('click').on('click', soporte.getById);
+
+                $('#DivSoporte button[data-toggle="BtnSoporteAdjunto"]').unbind("click").on('click', { url: 'Soporte/SoporteApi/GetByIdArchivo' }, MZUtil.downloadFile);
+                $('#DivSoporte button[data-toggle="BtnSeguimientoAdjunto"]').unbind("click").on('click', { url: 'Soporte/SeguimientoApi/GetByIdArchivo' }, MZUtil.downloadFile);
+
+                $('.infosoporte').on('mouseenter', function () {
+                    $(this).popover('show');
+                });
+                //$('#DivSoporte .load-img-empresa').loadImage();
+            });
+        }
+
+
+        soporte.getById = function () {
+            let filter = $("#FrmSoporteIndex").ToJson($(this).ToJson());
+            $(filter).getX({
+                url: 'Soporte/Soporte/GetById', flLocal: true
+            }).done(function (d) {
+                let WinSoporte = new WinX({
+                    Id: 'Soporte',
+                    Titulo: 'Soporte',
+                    Tamano: Mozo.LargoModal.MasGrande,
+                    BotonGraba: {
+                        Funcion: soporte.nameSpace + 'insertAndUpdate'
+                    }
+                }).Muestra(d);
+            }).always(function () {
+                //$('.infosoporte').on('mouseenter', function () {
+                //    $(this).popover('show');
+                //});
+
+                $('#FrmSoporteGet').validate(DefaultOptionValidate);
+                $("#FrmSoporteGet select[id=CoEstReg]").unbind("change").on('change', soporte.Close);
+                $('#FrmSoporteGet button[data-toggle="index-form"]').index();
+
+               
+
+
+
+                //empresa.indexEmpresaModulo();
+            });
+        };
+
+
+        Date.prototype.toInputDateFormat = function () {
+            let yyyy = this.getFullYear().toString();
+            let mm = (this.getMonth() + 1).toString(); // getMonth() is zero-based
+            let dd = this.getDate().toString();
+            // DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss").Replace(' ', 'T')
+            //yyyy-MM-ddThh:mm
+            return yyyy + "-" + (mm[1] ? mm : "0" + mm[0]) + "-" + (dd[1] ? dd : "0" + dd[0]); // padding
+        };
+
+
+        Date.prototype.toInputTimeFormat = function () {
+            let Hh = this.getHours().toString();
+            let Mn = this.getMinutes().toString();
+            let Ss = this.getSeconds().toString();
+            // DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss").Replace(' ', 'T')
+            //yyyy-MM-ddThh:mm
+            return (Hh[1] ? Hh : "0" + Hh[0]) + ":" + (Mn[1] ? Mn : "0" + Mn[0]); // padding
+        };
+
+        soporte.Close = function () {
+            if ($("#FrmSoporteGet select[id=CoEstReg]").val() == 1) {
+                if (Trim($("#FeCierre").val()) == '') {
+                    let date = new Date();
+                    $("#FeCierre").val(date.toInputDateFormat());
+                    $("#HoCierre").val(date.toInputTimeFormat());
+                }
+            } else { }
+        };
+
+
+        soporte.insertAndUpdate = function () {
+            if ($("#FrmSoporteGet").valid()) {
+                let data = $("#FrmSoporteGet").ToJson();
+                data.Archivo = $("#FrmSoporteGet input[id=NoArchivo]").data('archivo');
+                $(data).postX({
+                    url: 'Soporte/SoporteApi/' + MZUtil.accion(data)
+                }).done(function (item) {
+                    msgExito();
+                    soporte.getById.call({ 'codigo': item });
+                    soporte.getAll();
+                });
+            }
+        };
+
+
+
+   
+
+    }(window.soporte = window.soporte || {}, jQuery));
+
+    soporte.init();
+    </script>
+
+    }

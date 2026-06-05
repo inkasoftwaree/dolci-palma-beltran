@@ -1,0 +1,47 @@
+﻿@model LocalModel
+@{Layout = null;}
+<form class='form' data-codigo='@Html2.Codigo(new {CoEmpresa = Model.CoEmpresa ,CoLocal = Model.CoLocal , CoEstadoPagina = Model.CoEstadoPagina})' id="FrmLocal">
+    <div class="card-body">
+        <div class="form-group row">
+            <label class="col-md-3 col-form-label" for="NoLocal">Nombre</label>
+            <div class="col-md-9">
+                <input type="text" class="form-control form-control-solid" asp-for="NoLocal" required="required" />
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-md-3 col-form-label" for="NoDireccion">Dirección</label>
+            <div class="col-md-9">
+                <textarea asp-for="NoDireccion" class="form-control form-control-solid" required="required"></textarea>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label class="col-md-3 col-form-label" for="CoDepartamento">Departamento</label>
+            <div class="col-md-9">
+                <select asp-for="CoDepartamento" class="form-control form-control-solid" asp-items="@ViewBag.DepartamentoCol">
+                    <option selected="selected" value="">@EnuCommon.menSeleccionHtmlSelect</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-md-3 col-form-label" for="CoProvincia">Provincia</label>
+            <div class="col-md-9">
+                <select asp-for="CoProvincia" class="form-control form-control-solid" asp-items="@ViewBag.ProvinciaCol">
+                    <option selected="selected" value="">@EnuCommon.menSeleccionHtmlSelect</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group row last">
+            <label class="col-md-3 col-form-label" for="CoDistrito">Distrito</label>
+            <div class="col-md-9">
+                <select asp-for="CoDistrito" class="form-control form-control-solid" asp-items="@ViewBag.DistritoCol">
+                    <option selected="selected" value="">@EnuCommon.menSeleccionHtmlSelect</option>
+                </select>
+            </div>
+        </div>
+
+
+
+    </div>
+</form>
+

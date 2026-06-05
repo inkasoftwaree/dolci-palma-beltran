@@ -1,0 +1,93 @@
+﻿@model PersonaModel
+@{ Layout = null;}
+
+<!--begin::Card-->
+<div class="card card-custom gutter-b card-stretch">
+    <!--begin::Body-->
+    <div class="card-body pt-4">
+        <!--begin::Toolbar-->
+        <div class="d-flex justify-content-end">
+            @(new List<Button>() {
+               new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, TxCommand="edit", CustomAtributes=new { CoEmpresa = Model.CoEmpresa, CoPersona = Model.CoPersona, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion  } },
+               new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Check, TxCommand="state", CustomAtributes=new {  CoEmpresa = Model.CoEmpresa,CoPersona = Model.CoPersona, CoEstReg = Model.CoEstReg} },
+               new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, TxCommand="delete", CustomAtributes=new {CoEmpresa = Model.CoEmpresa, CoPersona = Model.CoPersona  } }
+           }.MenuRow("persona"))
+        </div>
+        <!--end::Toolbar-->
+        <!--begin::User-->
+        <div class="d-flex align-items-center mb-1">
+            <!--begin::Pic-->
+            <div class="flex-shrink-0 mr-4 mt-lg-0 mt-3">
+                <div class="symbol symbol-circle symbol-lg-75">
+                    <img onclick="VerZoomImage(this);" class="load-img-persona" data-codigo='@Html2.Codigo(new {CoEmpresa=Model.CoEmpresa, CoPersona =  Model.CoPersona})' data-config='@Html2.Codigo(new {url = "Maestro/PersonaApi/GetByIdArchivo" })' alt="Foto" />
+                </div>
+            </div>
+            <!--end::Pic-->
+            <!--begin::Title-->
+            <div class="d-flex flex-column">
+                <a href="#" class="text-dark font-weight-bold text-hover-primary font-size-h4 mb-0">
+                    @Model.NoNombreCompleto  @Html2.StateRow(Model.CoEstReg)
+                </a>
+                @if (Model.NoProfesion.NoNulo())
+                {
+                    <span class="text-muted font-weight-bold">@Model.NoProfesion</span>
+                }
+            </div>
+            <!--end::Title-->
+        </div>
+        <!--end::User-->
+        <!--begin::Desc-->
+        <blockquote class="font-size-base blockquote text-right">
+            @if (Model.NoCargo.NoNulo())
+            {
+                <p class="mb-0">@Model.NoCargo.</p>
+            }
+            <footer class="blockquote-footer">
+                @if (Model.NoArea.NoNulo())
+                {
+                    @Model.NoArea
+
+                }
+            </footer>
+        </blockquote>       
+        <!--end::Desc-->
+        <!--begin::Info-->
+        
+        @if (Model.TipoPersonaCol.Count > 0)
+        {
+            <div class="card-body mb-0">
+                <ul class="list-unstyled">
+                    @foreach (TipoPersonaModel ItemGroup in Model.TipoPersonaCol.GroupBy(x => new { x.CoModulo, x.NoModuloDescripcion }).Select(y => new TipoPersonaModel() { CoModulo = y.Key.CoModulo, NoModuloDescripcion = y.Key.NoModuloDescripcion }))
+                    {                      
+
+                        <li>
+                            <span style="padding-left:2em" class="text-muted font-weight-bold">
+                                @ItemGroup.NoModuloDescripcion
+                            </span>
+                                <ul class="list-unstyled">
+                                    @foreach (TipoPersonaModel TipoPersona in Model.TipoPersonaCol.FindAll(x => x.CoModulo == ItemGroup.CoModulo))
+                                    {
+                                        <li>
+                                            <span class="svg-icon svg-icon-primary svg-icon-2x">
+                                                <!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\General\Settings#3.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                        <rect x="0" y="0" width="24" height="24" />
+                                                        <rect fill="#000000" opacity="0.3" x="2" y="6" width="21" height="12" rx="6" />
+                                                        <circle fill="#000000" cx="17" cy="12" r="4" />
+                                                    </g>
+                                                </svg><!--end::Svg Icon-->
+                                            </span>
+                                            <a href="#" class="font-weight-bold text-dark-75 text-hover-primary font-size-lg mb-1">@TipoPersona.NoTipoPersona</a>
+                                        </li>
+                                    }
+                                </ul>
+                        </li>
+                    }
+
+                </ul>
+            </div>
+        }
+    </div>
+    <!--end::Body-->
+</div>
+<!--end::Card-->

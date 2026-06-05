@@ -1,0 +1,18 @@
+﻿@model TelCorModel
+@{ Layout = null;
+    //int? CoEstadoPagina = Model.CoEstadoPagina;
+    //if (Model.CoTelCor < 0)
+    //{
+    //    CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo;
+    //}
+}
+    <li title="@Model.NoTipoTelCor" class="list-inline-item">
+        @*<i class="@(Model.CoClasificacion==1 ? "fa fa-phone":"fa fa-envelope")"></i>*@ @Model.NoTelCor
+        @(new List<Button>() {
+            new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, TxCommand="edit", CustomAtributes=new {CoEmpresa = Model.CoEmpresa, CoClasificacion = Model.CoClasificacion, CoTelCor = Model.CoTelCor, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion  } },
+            new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, TxCommand="delete", CustomAtributes=new {CoEmpresa = Model.CoEmpresa, CoClasificacion = Model.CoClasificacion, CoTelCor = Model.CoTelCor  } }
+        }.MenuRow("telcor"))
+
+    </li>
+
+

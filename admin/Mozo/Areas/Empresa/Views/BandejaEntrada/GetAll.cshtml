@@ -1,0 +1,74 @@
+@model IEnumerable<BandejaEntradaModel>
+@{Layout = null;
+    int DataIndex = 0;
+}
+
+
+
+@if (Model.Count() > 0)
+{
+    <!--begin::Items-->
+    <div @Glo.PagerId("TblBandejaEntrada") class="list list-hover min-w-500px" data-inbox="list">
+
+        @foreach (BandejaEntradaModel Item in Model)
+        {
+            DataIndex = DataIndex + 1;
+
+            <!--begin::Item-->
+            <div class="d-flex align-items-start list-item card-spacer-x py-3 edit-bandejaentrada" data-codigo='@Html2.Codigo(new { CoEmpresa = Item.CoEmpresa,  CoBandejaEntrada = Item.CoBandejaEntrada, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion })' data-inbox="message">
+                <!--begin::Toolbar-->
+                <div class="d-flex align-items-center">
+                    <!--begin::Actions-->
+                    <div class="d-flex align-items-center mr-3" data-inbox="actions">
+                        <label class="checkbox checkbox-single checkbox-primary flex-shrink-0 mr-3">
+                            <input type="checkbox" class="seleccion-bandejaentrada" data-codigo='@Html2.Codigo(new { CoEmpresa = Item.CoEmpresa,  CoBandejaEntrada = Item.CoBandejaEntrada })' />
+                            <span></span>
+                        </label>
+                        <a href="#" data-codigo='@Html2.Codigo(new { CoEmpresa = Item.CoEmpresa,  CoBandejaEntrada = Item.CoBandejaEntrada, FlFavorito =Item.FlFavorito })' class="btn btn-icon btn-xs btn-hover-text-warning @(Item.FlFavorito == 1 ? "active":"" ) favorito-bandejaentrada" data-toggle="tooltip" data-placement="right" title="@(Item.FlFavorito == 1 ? "Favorito":"" )">
+                            <i class="flaticon-star text-muted"></i>
+                        </a>
+                        @*<a href="#" class="btn btn-icon btn-xs text-hover-warning" data-toggle="tooltip" data-placement="right" title="Mark as important">
+                            <i class="flaticon-add-label-button text-muted"></i>
+                        </a>*@
+                    </div>
+                    <!--end::Actions-->
+                    <!--begin::Author-->
+                    <div class="d-flex align-items-center flex-wrap w-xxl-200px mr-3" data-toggle="view">
+                        <div class="symbol symbol-light-primary symbol-35 mr-3">
+                            <span class="symbol-label font-weight-bolder">@Item.NoPersona.Substring(0, 1).Mayuscula()</span>
+                        </div>
+                        <a href="#" class="font-weight-bold text-dark-75 text-hover-primary">@Item.NoPersona</a>
+                    </div>
+                    <!--end::Author-->
+                </div>
+                <!--end::Toolbar-->
+                <!--begin::Info-->
+                <div class="flex-grow-1 mt-2 mr-2" data-toggle="view">
+                    <div>
+                        <span class="@(Item.CoEstReg == 1 ? "font-weight-bolder":"" ) font-size-lg mr-2">
+                            <em>@Item.NoServicioPadre: </em> @Item.NoServicio -
+                        </span>
+                        <span class="text-muted">@Item.NoMensaje.Text(129)</span>
+                    </div>
+                    @if (Item.NoEtiqueta.NoNulo())
+                    {
+                        <div class="mt-2">
+                            <span class="label label-light-danger font-weight-bold label-inline">@Item.NoEtiqueta</span>
+                        </div>
+                    }
+
+                </div>
+                <!--end::Info-->
+                <!--begin::Datetime-->
+                <div class="mt-2 mr-3 font-weight-normal w-100px text-right text-muted" data-toggle="view"> @Item.FeCre.FechaHora(EnuCommon.FormatoFecha.FechaYHora)</div>
+                <!--end::Datetime-->
+            </div>
+            <!--end::Item-->
+
+        }
+    </div>
+    <!--end::Items-->
+
+}
+
+

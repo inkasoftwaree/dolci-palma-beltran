@@ -1,0 +1,44 @@
+@model EmpresaModuloModel
+@{
+    Layout = null;
+}
+
+<div data-codigo='@Html2.Codigo(new { CoEmpresa = Model.CoEmpresa })' id='DivEmpresaModulo' class='container m-0 p-0'></div>
+
+<script type="text/javascript">
+
+    (function (empresamodulo, $, undefined) {
+        empresamodulo.nameSpace = 'empresamodulo.';
+
+        empresamodulo.init = function () {
+            empresamodulo.getAll();
+        };
+
+        empresamodulo.getAll = function () {
+            debugger
+            let filter = $("#DivEmpresaModulo").ToJson($(this).ToJson());
+            $(filter).getX({
+                url: 'Seguridad/EmpresaModulo/GetAll', flLocal: true
+            }).done(function (d) {
+                $('#DivEmpresaModulo').html(d);
+            }).always(function () {
+                $('.edita-empresamodulo').unbind('click').on('click', empresamodulo.insertAndUpdate);
+            });
+        };
+
+
+        empresamodulo.insertAndUpdate = function () {
+            let data = $(this).data('codigo');
+            if ($(this).is(':checked')) { data.CoEstReg = 1; } else { data.CoEstReg = 0; }
+            $(data).postX({
+                url: 'Seguridad/EmpresaModuloApi/Update'
+            }).done(function (item) {
+                empresamodulo.getAll();
+            });
+        };
+
+    }(window.empresamodulo = window.empresamodulo || {}, jQuery));
+
+    empresamodulo.init();
+
+</script>

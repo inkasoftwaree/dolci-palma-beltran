@@ -1,0 +1,160 @@
+﻿@model BeSoporte
+@{ Layout = null; }
+<form class="kt-form" data-codigo='{"CoSoporte":@Model.CoSoporte, "CoEstadoPagina": @Model.CoEstadoPagina}' id="FrmSoporteConsulta">
+    <div class="kt-portlet__body">
+
+        <h4 class="form-section"><i class="ft-clock"></i> Fecha y hora</h4>
+        <div class="row">
+            <div class="col-md-6 col-12 col-sm-12">
+                <div class="form-group row">
+                    <label class="col-md-3 col-form-label" for="FeIngreso">Ingreso</label>
+                    <div class="col-md-9 col-6 col-sm-6 pr-0 border-right-0 ">
+                        <label class="form-control-static" for="FeIngreso">@Model.FeIngreso.FechaHora()</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-12 col-sm-12">
+                <div class="form-group row">
+                    <label class="col-md-3 col-form-label" for="NuDuracion">Duración</label>
+                    <div class="col-md-9 col-6 col-sm-6 pr-0 border-right-0 ">
+                        <label class="form-control-static" for="FeIngreso">@Model.NoDuracion</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row last">
+
+            <div class="col-md-6 col-12 col-sm-12">
+                <div class="form-group row last">
+                    <label class="col-md-3 col-form-label" for="NuDuracion">@Model.NoEstado</label>
+                    <div class="col-md-9 col-6 col-sm-6">
+                        <label class="form-control-static" for="FeIngreso">@Model.FeCierre.FechaHora()</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-12 col-sm-12">
+                <div class="form-group row last">
+                    <label class="col-md-3 col-form-label" for="FeLimite">Limite</label>
+                    <div class="col-md-9 col-6 col-sm-6">
+                        <label class="form-control-static" for="FeIngreso">@Model.FeLimite.FechaHora()</label>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+        </div>
+        <h4 class="form-section"><i class="ft-user"></i> Usuario</h4>
+        <div class="row">
+            <div class="col-md-6 col-12 col-sm-12">
+                <div class="form-group row last">
+                    <label class="col-md-3 col-form-label" for="CoUsuario">Usuario</label>
+                    <div class="col-md-9 col-6 col-sm-6">
+                        <label class="form-control-static" for="FeIngreso">@Model.NoUsuarioAtendido</label>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-md-6 col-12 col-sm-12">
+                <div class="form-group row last">
+                    <label class="col-md-3 col-form-label" for="CoUsuarioAsignado">Especialista</label>
+                    <div class="col-md-9 col-6 col-sm-6">
+                        <label class="form-control-static" for="FeIngreso">@Model.NoUsuarioAsignado</label>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <h4 class="form-section">
+            <i class="ft-activity"></i> @Model.NoTipoSoporte (@string.Concat(Model.NoClasificacion, "-", Model.NoSubClasificacion, "[", Model.NoDocumento, "]")) (@Model.CoSoporte.CerosIzquierda(5))
+        </h4>
+        <div class="row">
+            <div class="col-md-6 col-12 col-sm-12">
+                <div class="form-group row">
+                    <label class="col-md-3 col-form-label" for="FeIngreso">Problema</label>
+                    <div class="col-md-9 col-6 col-sm-6 pr-0 border-right-0 ">
+                        <label class="form-control-static" for="FeIngreso">@Model.TxProblema</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-12 col-sm-12">
+                <div class="form-group row">
+                    <label class="col-md-3 col-form-label" for="NuDuracion">Soporte</label>
+                    <div class="col-md-9 col-6 col-sm-6 pr-0 border-right-0 ">
+                        <label class="form-control-static" for="FeIngreso">@Model.TxSoporte</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="row last">
+            <div class="col-md-6 col-12 col-sm-12">
+                <div class="form-group row last">
+                    <label class="col-md-3 col-form-label" for="NoRutaArchivo">Ruta archivo</label>
+                    <div class="col-md-9 col-6 col-sm-6 pr-0 border-right-0 ">
+                        <a href="file://@Model.NoRutaArchivo" target="_blank">@Model.NoRutaArchivo</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-12 col-sm-12">
+                <div class="form-group row last">
+                    <label class="col-md-3 col-form-label" for="Archivo">Archivo</label>
+                    <div class="col-md-9 col-6 col-sm-6 pr-0 border-right-0 ">
+                        @if (Model.Archivo != null)
+                        {
+                            <a target="_blank" href="@Url2.Get("GetArchivo","Soporte","Soporte", new {CoSoporte = Model.CoSoporte  } )" id="LnkArchivo" class="@Model.Archivo.NoExtension.Minuscula()" title="@Model.Archivo.NoCompletoArchivo">»</a>
+                        }
+                        else
+                        {
+                            <a href="#" id="LnkArchivo" class="" title=""></a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="form-section">
+            <i class="ft-airplay"></i> Seguimiento
+        </h4>
+        <div class='row last'>
+            <div class="col-sm-12 col-md-12">
+                <div id="divSeguimiento" class="container-fluid"><p class="text-left mb-0 "><small class="text-muted">No registra</small></p></div>
+            </div>
+        </div>
+
+
+    </div>
+</form>
+
+<script type="text/javascript">
+
+    $(function () {
+        GetsSeguimiento();
+    });
+    
+    GetsSeguimiento = function () {
+          let Filtro = $.extend({}, $("#FrmSoporteConsulta").ToJson(), $(this).ToJson());
+        $.ajax({
+            url: '@Url2.Get("Gets", "ConsultaSeguimiento", "Soporte")',
+            type: 'GET',
+            cache: false,
+            async: true,
+            data: Filtro,
+            success: function (data) {
+                $("#divSeguimiento").html(data);
+            },
+            complete: function () {
+                  $('.infoseguimiento').on('mouseenter', function() {
+		                $(this).popover('show');
+	               });
+            }
+        });
+    }
+
+
+</script>

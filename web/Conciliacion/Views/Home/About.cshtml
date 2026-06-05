@@ -1,0 +1,121 @@
+﻿@model EmpresaModel
+@{
+    ViewData["Title"] = "Acerca de";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!-- About Us -->
+<div class="boga-about">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12 mb-30 animate-box" data-animate-effect="fadeInLeft">
+                <span class="heading-meta">Nosotros somos unicos</span>
+                <h2 class="boga-heading">Quienes somos</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-5 animate-box" data-animate-effect="fadeInLeft">
+                <img src="~/images/about.jpg" class="img-fluid mb-30" alt="">
+            </div>
+            <div class="col-md-7 animate-box" data-animate-effect="fadeInLeft">
+                <h4>
+                    @Model.NoEmpresa
+                </h4>
+                @foreach (string Paragraph in Model.TxQuienSoy.StringToParagraph())
+                {
+                    if (Paragraph.NoNulo())
+                    {
+                        <p>@Paragraph</p>
+                    }
+                }
+                @* <a href="@Url.Action("Index", "Home", new {area= System.DBNull.Value })"><img src="@Url2.Get("GetByIdArchivo","HomeApi",new  EmpresaModel { CoEmpresa = Yoo.CoEmpresa })" alt="Logo"></a>*@
+                <p class="text-center">
+                    <img src="@Url2.Get("GetByIdArchivo","HomeApi",new  EmpresaModel { CoEmpresa = Yoo.CoEmpresa })" class="signature" alt="Logo">
+                </p>
+                <h2 class="boga-about-heading text-center">@Model.NoEmpresa<br /><span>Fundadores</span></h2>
+            </div>
+
+            <div class="col-md-6 animate-box" data-animate-effect="fadeInLeft">
+                <h4>
+                    Misión
+                </h4>
+                <p>@Model.NoMision</p>
+            </div>          
+
+            <div class="col-md-6 animate-box" data-animate-effect="fadeInLeft">
+                <h4>
+                    Visión
+                </h4>
+                <p>@Model.NoVision</p>
+
+            </div>
+            @*<div class="col-md-5 animate-box" data-animate-effect="fadeInLeft"></div>
+
+            <div class="col-md-5 animate-box" data-animate-effect="fadeInLeft"></div>*@
+            <div class="col-md-7 animate-box" data-animate-effect="fadeInLeft">
+                <h4>
+                    Conciliación Extrajudicial
+                </h4>
+                <p>
+                    Realizamos toda la gestión en Conciliación Extrajudicial, a nivel local y nacional.  Ofrecemos un sistema digital mediante el cual podrá visualizar, con su clave personalizada, su expediente administrativo, lo cual ayudará mucho a su institución en conocer el avance en la gestión de su trámite.
+                </p>
+
+                <h6>
+                    Este servicio comprende:
+                </h6>
+            
+                <ul>
+                    <li type="square">Prestar el servicio de la Conciliación Extrajudicial.</li>
+                    <li type="square">Modelo tipo de Solicitud de Conciliación Extrajudicial.</li>
+                    <li type="square">Elaboración de Solicitud de Conciliación Extrajudicial.</li>
+                    <li type="square">Recibir la Solicitud de Conciliación Extrajudicial vía física o digital (página web)</li>
+                    <li type="square">Elaboración de Poder para Conciliación Extrajudicial.</li>
+                    <li type="square">Notificación de las Invitaciones a Conciliar.</li>
+                    <li type="square">Brindar una orientación eficiente al público usuario, respecto de la Conciliación Extrajudicial.</li>
+                    <li type="square">Velar por el cumplimiento de los principios y obligaciones establecidos por la Ley de Conciliación Extrajudicial y su Reglamento.</li>
+                    <li type="square">Velar por el correcto desarrollo de las audiencias.</li>
+                    <li type="square">Velar por el cumplimiento de los deberes del Conciliador, Abogado, así como de las funciones del personal administrativo.</li>
+                    <li type="square">Expedir en forma eficiente la copia certificada de las Actas de Conciliación Extrajudicial y de la solicitud de conciliación de ser el caso, una vez concluida la Audiencia Conciliatoria.</li>
+                    <li type="square">Tener acceso a su expediente administrativo mediante nuestra página web.</li>
+                    <li type="square">Enviarles recordatorios de las fechas y hora de las audiencias de Conciliación Extrajudicial a realizarse.</li>
+                    <li type="square">El Centro de Conciliación llevará, bajo responsabilidad, un registro ordenado y actualizado de las Actas de Conciliación, el cual comprende tanto el archivo de las Actas de Conciliación, como el libro de Registros de Actas de Conciliación, y custodiará el archivo de expedientes y Actas de Conciliación. Elimine el punto: Llevar el registro, ya que se duplica con este</li>
+                    <li type="square">Entrega de Boleta Venta Electrónica o Factura Electrónica.</li>
+                    <li type="square">El pago puede ser en efectivo, cheque, vía internet, depósito en cuenta corriente, tarjeta Visa o MasterCard.
+                    </li>
+                </ul>
+
+                <h6>
+                    Cuáles son las ventajas de la Conciliación Extrajudicial?
+                </h6>
+
+                <ul>
+                    <li type="square">Las partes deciden la solución al problema.</li>
+                    <li type="square">Disminuye el tiempo y los costos.</li>
+                    <li type="square">Es confidencial y reservada.</li>
+                    <li type="square">Evita procesos judiciales.</li>
+                    <li type="square">No requiere obligatoriamente la presencia de un abogado.</li>
+                </ul>
+
+                <h6>
+                    Por todo ello, conjuntamente con nuestros clientes buscamos los siguientes objetivos:
+                </h6>
+
+                <ul>
+                    <li type="square">Búsqueda de la paz social.</li>
+                    <li type="square">Contribuir con la solución de conflictos, respetando el mandato de las leyes vigentes.</li>
+                    <li type="square">Propiciar un intercambio entre las partes para la solución de sus controversias, empleando para ello los mecanismos de Conciliación.</li>
+                    <li type="square">Ahorrar el tiempo y costo que implica resolver las controversias.</li>
+                    <li type="square">Eficiencia en el costo beneficio.</li>
+                    <li type="square">Mejora continua.</li>
+                    <li type="square">Generar ventaja competitiva.</li>
+                    <li type="square">Lograr crecimiento en los beneficios económicos.</li>
+                    <li type="square">Garantía de un confiable y eficiente servicio.</li>
+                </ul>
+
+            </div>
+
+        </div>
+        </div>
+</div>
+<!-- Our Team -->
+@await Component.InvokeAsync("GetAllTeam")
+

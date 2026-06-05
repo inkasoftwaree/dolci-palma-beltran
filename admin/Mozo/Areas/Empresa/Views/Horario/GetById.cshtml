@@ -1,0 +1,25 @@
+﻿@model HorarioModel
+@{ Layout = null; }
+<form class="form" data-codigo='@Html2.Codigo(new {CoEmpresa = Model.CoEmpresa, CoHorario = Model.CoHorario, CoEstadoPagina = Model.CoEstadoPagina})' id="FrmHorarioGet">
+    <div class='card-body'>
+        <div class='form-group row'>
+            <label class='col-md-3 col-form-label' for='CoDia'>Dia</label>
+            <div class="col-md-9">
+                <select asp-for="CoDia" data-type="int" class="form-control" asp-items="@ViewBag.DiaCol" required="required">
+                </select>
+            </div>
+        </div>
+        <div class='form-group row'>
+            <label class='col-md-3 col-form-label' for='HoInicio'>Horario del</label>
+            <div class="col-md-4">
+                <input class="form-control" asp-for="HoInicio" type="time" required='required'>
+            </div>
+            <label class='col-md-1 col-form-label' for='HoFinal'>al</label>
+            <div class="col-md-4">
+                <input class="form-control" asp-for="HoFinal" type="time" required='required'>
+            </div>
+        </div>
+        
+    </div>
+</form>
+

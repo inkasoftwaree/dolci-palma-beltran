@@ -1,0 +1,19 @@
+﻿@model TipoPersonaModel
+@{ Layout = null; }
+<div class="form-group row m-0 p-0">
+    <div class="col-md-3 col-lg-3 col-xl-3">
+        <span class="switch switch-sm">
+            <label>
+                <input class="edita-tipopersona" data-codigo='@Html2.Codigo(new  { CoEmpresa = Model.CoEmpresa, CoPersona = Model.CoPersona, CoTipoPersona = Model.CoTipoPersona, CoModulo = Model.CoModulo})' type="checkbox" @(Model.CoEstReg == 1 ? "checked=checked" : "")  @(Model.FlDesabilitado == 1 ? "disabled=disabled" : "")/>  
+                <span></span>
+            </label>
+        </span>
+    </div>
+    <div class="col-md-9 col-lg-9 col-xl-9">
+        <a href="#" class="text-hover-info">@Model.NoTipoPersona</a><br />
+       @* <a href="#" class="text-muted">@Model.NoModuloDescripcion</a>*@
+    </div>
+</div>
+
+
+

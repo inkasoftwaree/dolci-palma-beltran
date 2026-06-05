@@ -1,0 +1,174 @@
+﻿@model EstadisticaModel
+@{
+    Layout = null;
+    int RowIndex = 0;
+}
+<h3> Por tipo de soporte</h3>
+@if (Model.TipoSoporteCol.Count() > 0)
+{
+    <div id="TblConsulta1"  class="row d-none d-md-flex d-lg-flex d-xl-flex div-table-cell-head">
+        <div class="col-md-3">Tipo</div>
+        <div class="col-md-3">Soporte</div>
+        <div class="col-md-3">Desarrollo</div>
+        <div class="col-md-3">Estadistica</div>
+
+    </div>
+    foreach (SoporteModel Item in Model.TipoSoporteCol)
+    {
+        RowIndex = RowIndex + 1;
+        <div class="row div-table-cell-body" scope="row">
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Tipo soporte</div>
+            <div class="col-9 col-sm-9 col-md-3 text-center ">@Item.NoTipoSoporte </div>
+
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Soporte</div>
+            <div class="col-9 col-sm-9 col-md-3 text-center ">@Item.QtGrupoSoporte</div>
+
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Desarrollo</div>
+            <div class="col-9 col-sm-9 col-md-3 text-center ">@Item.QtGrupoDesarrollo</div>
+
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Estadistica</div>
+            <div class="col-9 col-sm-9 col-md-3 text-center ">@Item.QtGrupoEstadistica</div>
+
+        </div>
+    }
+}
+
+
+@if (Model.ClasificacionCol.Count() > 0)
+{
+    <br />
+    <h3> Por clasificacion</h3>
+    <div id="TblConsulta2" class="row d-none d-md-flex d-lg-flex d-xl-flex div-table-cell-head">
+        <div class="col-md-3">Clasificacion</div>
+
+        <div class="col-md-3">Soporte</div>
+        <div class="col-md-3">Desarrollo</div>
+        <div class="col-md-3">Estadistica</div>
+
+    </div>
+    foreach (SoporteModel Item in Model.ClasificacionCol)
+    {
+        RowIndex = RowIndex + 1;
+        <div class="row div-table-cell-body" scope="row">
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Clasificacion</div>
+            <div class="col-9 col-sm-9 col-md-3 text-center ">@Item.NoClasificacion </div>
+
+
+
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Soporte</div>
+            <div class="col-9 col-sm-9 col-md-3 text-center ">@Item.QtGrupoSoporte</div>
+
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Desarrollo</div>
+            <div class="col-9 col-sm-9 col-md-3 text-center ">@Item.QtGrupoDesarrollo</div>
+
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Estadistica</div>
+            <div class="col-9 col-sm-9 col-md-3 text-center ">@Item.QtGrupoEstadistica</div>
+
+        </div>
+    }
+}
+
+
+@if (Model.ProblemaCol.Count() > 0)
+{
+    <br />
+    <h3> Por sub clasificacion</h3>
+    <div id="TblConsulta3" class="row d-none d-md-flex d-lg-flex d-xl-flex div-table-cell-head">
+        <div class="col-md-3">Clasificacion</div>
+        <div class="col-md-3">Sub Clasificacion</div>
+        <div class="col-md-2">Soporte</div>
+        <div class="col-md-2">Desarrollo</div>
+        <div class="col-md-2">Estadistica</div>
+
+    </div>
+    foreach (SoporteModel Item in Model.ProblemaCol)
+    {
+        RowIndex = RowIndex + 1;
+        <div class="row div-table-cell-body" scope="row">
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Clasificacion</div>
+            <div class="col-9 col-sm-9 col-md-3 text-center ">@Item.NoClasificacion </div>
+
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Sub Clasificacion</div>
+            <div class="col-9 col-sm-9 col-md-3 text-center ">@Item.NoSubClasificacion </div>
+
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Soporte</div>
+            <div class="col-9 col-sm-9 col-md-2 text-center ">@Item.QtGrupoSoporte</div>
+
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Desarrollo</div>
+            <div class="col-9 col-sm-9 col-md-2 text-center ">@Item.QtGrupoDesarrollo</div>
+
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Estadistica</div>
+            <div class="col-9 col-sm-9 col-md-2 text-center ">@Item.QtGrupoEstadistica</div>
+
+        </div>
+    }
+}
+
+
+@if (Model.DiaCol.Count() > 0)
+{
+<br />
+<h3> Por fecha</h3>
+<div id="TblConsulta4" class="row d-none d-md-flex d-lg-flex d-xl-flex div-table-cell-head">
+    <div class="col-md-3">Fecha</div>
+    
+    <div class="col-md-3">Soporte</div>
+    <div class="col-md-3">Desarrollo</div>
+    <div class="col-md-3">Estadistica</div>
+
+</div>
+    foreach (SoporteModel Item in Model.DiaCol)
+    {
+        RowIndex = RowIndex + 1;
+<div class="row div-table-cell-body" scope="row">
+    <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Clasificacion</div>
+    <div class="col-9 col-sm-9 col-md-3 text-center ">@Item.FeIngreso </div>
+
+  
+    <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Soporte</div>
+    <div class="col-9 col-sm-9 col-md-3 text-center ">@Item.QtGrupoSoporte</div>
+
+    <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Desarrollo</div>
+    <div class="col-9 col-sm-9 col-md-3 text-center ">@Item.QtGrupoDesarrollo</div>
+
+    <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Estadistica</div>
+    <div class="col-9 col-sm-9 col-md-3 text-center ">@Item.QtGrupoEstadistica</div>
+
+</div>
+    }
+}
+
+
+
+@if (Model.DuracionCol.Count() > 0)
+{
+<br />
+<h3> Por duracion</h3>
+<div id="TblConsulta5" class="row d-none d-md-flex d-lg-flex d-xl-flex div-table-cell-head">
+    <div class="col-md-3">Dia(s)</div>
+    
+    <div class="col-md-3">Soporte</div>
+    <div class="col-md-3">Desarrollo</div>
+    <div class="col-md-3">Estadistica</div>
+
+</div>
+    foreach (SoporteModel Item in Model.DuracionCol)
+    {
+        RowIndex = RowIndex + 1;
+<div class="row div-table-cell-body" scope="row">
+    <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Clasificacion</div>
+    <div class="col-9 col-sm-9 col-md-3 text-center ">@Item.QtDia </div>
+
+  
+    <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Soporte</div>
+    <div class="col-9 col-sm-9 col-md-3 text-center ">@Item.QtGrupoSoporte</div>
+
+    <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Desarrollo</div>
+    <div class="col-9 col-sm-9 col-md-3 text-center ">@Item.QtGrupoDesarrollo</div>
+
+    <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Estadistica</div>
+    <div class="col-9 col-sm-9 col-md-3 text-center ">@Item.QtGrupoEstadistica</div>
+
+</div>
+    }
+}

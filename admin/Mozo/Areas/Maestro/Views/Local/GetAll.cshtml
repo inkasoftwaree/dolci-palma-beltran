@@ -1,0 +1,36 @@
+﻿@model IEnumerable<LocalModel>
+@{ Layout = null;}
+@if (Model.Count() > 0)
+{
+
+   
+        <div @Glo.PagerId("TblLocal") class="row d-none d-md-flex d-lg-flex d-xl-flex div-table-cell-head">
+            <div class="col-md-1">Orden</div>
+            <div class="col-md-8">Nombre</div>
+            <div class="col-md-3">Opciones</div>
+        </div>
+        @foreach (LocalModel Item in Model)
+        {
+
+        <div class="row div-table-cell-body" scope="row">
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">ID</div>
+            <div class="col-9 col-sm-9 col-md-1 text-center ">@Item.CoLocal </div>
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">Nombre</div>
+            <div class="col-9 col-sm-9 col-md-8 text-left">@Html2.StateRow(Item.CoEstReg) @Item.NoLocal </div>
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-sm-3 col-3 div-table-cell-head-left">Opciones</div>
+            <div class="col-sm-9 col-9 col-md-3 text-center">
+
+                @(new List<Button>() {
+               new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, TxCommand="edit", CustomAtributes=new { CoEmpresa = Item.CoEmpresa, CoLocal = Item.CoLocal, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion } },
+               new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Check, TxCommand="state", CustomAtributes=new {  CoEmpresa = Item.CoEmpresa, CoLocal = Item.CoLocal, CoEstReg = Item.CoEstReg} },
+               new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, TxCommand="delete", CustomAtributes=new { CoEmpresa = Item.CoEmpresa, CoLocal = Item.CoLocal  } }
+           }.MenuRow("local")) 
+
+            </div>
+        </div>
+        }
+
+
+        }
+
+        @Glo.Pager()

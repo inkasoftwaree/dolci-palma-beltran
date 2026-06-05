@@ -1,0 +1,133 @@
+﻿@model BlogModel
+@{   
+    ViewData["Title"] = "Blog - " + Model.NoTitulo;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="boga-post">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12 mb-30 animate-box" data-animate-effect="fadeInLeft">
+                <span class="heading-meta">@string.Concat(Model.NoServicio, " - ", Model.NoSubServicio)</span>
+                <h2 class="boga-heading">@Model.NoTitulo</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-7 animate-box" data-animate-effect="fadeInLeft">
+                @foreach (string Paragraph in Model.TxBlog.StringToParagraph())
+                {
+                    if (Paragraph.NoNulo())
+                    {
+                        <p>@Paragraph</p>
+                    }
+                }
+                <blockquote>
+                    <h3>"@Model.NoIdeaCentral"</h3> <span>@Model.NoNombreCompleto</span>
+                </blockquote>
+            </div>
+            <div class="col-md-5 animate-box" data-animate-effect="fadeInLeft">
+                <img src="@Url2.Get("GetByIdArchivo", "BlogApi", new BlogModel() { CoEmpresa = Yoo.CoEmpresa, CoBlog = Model.CoBlog, NoTitulo = Model.NoTitulo })" class="img-fluid mb-30" alt="Imagen">
+                @*<img src="images/blog/2.jpg" class="img-fluid mb-30" alt="">*@
+                @*<img src="images/blog/4.jpg" class="img-fluid mb-30" alt="">*@
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Comments -->
+<div class="boga-comments back-gray">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="clear" id="comment-list">
+                    <div class="comments-area" id="comments">
+                        <h2 class="comments-title">Comentarios</h2>
+                        <ol id="OlMensaje" class="comment-list">
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-8">
+                <!-- Leave a comments -->
+                <h3 class="boga-post-heading">Deja un comentario</h3>
+                <form id="FrmBlogMenssage" action="@Url2.Get("Insert","Blog")" method="post" data-codigo='@Html2.Codigo(new {CoEmpresa = Yoo.CoEmpresa, CoBlog = Model.CoBlog })' class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <input type="text" id="NoPersona" name="NoPersona" class="form-control" placeholder="Nombre" required>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <input type="email" class="form-control" id="NoEmail" name="NoEmail" placeholder="Correo" required>
+                            <input type="hidden" id="CoBlog" name="CoBlog" value="@Model.CoBlog" required>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <textarea name="NoMensaje" id="NoMensaje" cols="30" rows="7" class="form-control" placeholder="Mensaje" required></textarea>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <input type="button" id="BtnEnviaMensajeBlog" class="btn btn-contact" value="Enviar comentario">
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script type="text/javascript">
+
+
+
+        (function (blogmensaje, $, undefined) {
+            blogmensaje.nameSpace = 'blogmensaje.';
+
+            //Public Method
+            blogmensaje.init = function () {
+                $('#BtnEnviaMensajeBlog').unbind('click').on('click', blogmensaje.insert);
+                blogmensaje.getAll();
+            };
+
+            blogmensaje.getAll = function () {
+                let filter = $("#FrmBlogMenssage").ToJson($(this).ToJson());
+                $(filter).getX({
+                    url: '@Url.Action("GetAll", "BlogMensaje")'
+                }).done(function (d) {
+                    $('#OlMensaje').html(d);
+                });
+            };
+
+            blogmensaje.insert = function () {
+                if ($("#FrmBlogMenssage").valid()) {
+                    let data = $("#FrmBlogMenssage").ToJson();
+                    $(data).postX({
+                        url:  '@Url.Action("Insert", "BlogMensajeApi")'
+                    }).done(function (d) {
+                        if (d.success === true) {
+                            $("#FrmBlogMenssage input[id=NoPersona]").val('');
+                            $("#FrmBlogMenssage input[id=NoEmail]").val('');
+                            $("#FrmBlogMenssage textarea[id=NoMensaje]").val('');
+                            blogmensaje.getAll();
+
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'El mensaje se envio con exito',
+                                showConfirmButton: false,
+                                timer: 1500
+                            });
+                        }
+                    });
+                }
+            };
+
+
+        }(window.blogmensaje = window.blogmensaje || {}, jQuery));
+
+        blogmensaje.init();
+
+    </script>
+}

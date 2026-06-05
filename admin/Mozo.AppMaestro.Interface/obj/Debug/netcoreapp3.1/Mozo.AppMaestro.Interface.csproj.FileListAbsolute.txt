@@ -1,0 +1,14 @@
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppMaestro.Interface\bin\Debug\netcoreapp3.1\Mozo.AppMaestro.Interface.deps.json
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppMaestro.Interface\bin\Debug\netcoreapp3.1\Mozo.AppMaestro.Interface.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppMaestro.Interface\bin\Debug\netcoreapp3.1\Mozo.AppMaestro.Interface.pdb
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppMaestro.Interface\bin\Debug\netcoreapp3.1\Mozo.Comun.Helper.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppMaestro.Interface\bin\Debug\netcoreapp3.1\Mozo.Model.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppMaestro.Interface\bin\Debug\netcoreapp3.1\Mozo.Model.pdb
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppMaestro.Interface\bin\Debug\netcoreapp3.1\Mozo.Comun.Helper.pdb
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppMaestro.Interface\obj\Debug\netcoreapp3.1\Mozo.AppMaestro.Interface.csprojAssemblyReference.cache
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppMaestro.Interface\obj\Debug\netcoreapp3.1\Mozo.AppMaestro.Interface.AssemblyInfoInputs.cache
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppMaestro.Interface\obj\Debug\netcoreapp3.1\Mozo.AppMaestro.Interface.AssemblyInfo.cs
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppMaestro.Interface\obj\Debug\netcoreapp3.1\Mozo.AppMaestro.Interface.csproj.CoreCompileInputs.cache
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppMaestro.Interface\obj\Debug\netcoreapp3.1\Mozo.AppMaestro.Interface.csproj.CopyComplete
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppMaestro.Interface\obj\Debug\netcoreapp3.1\Mozo.AppMaestro.Interface.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppMaestro.Interface\obj\Debug\netcoreapp3.1\Mozo.AppMaestro.Interface.pdb

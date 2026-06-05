@@ -1,0 +1,29 @@
+﻿@model IEnumerable<HorarioModel>
+@{
+    Layout = null;
+}
+
+    <div class="timeline timeline-justified timeline-4">
+        <div class="timeline-bar"></div>
+        <div class="timeline-items">
+            @if (Model.Count() > 0)
+            {
+                @foreach (HorarioModel Item in Model)
+                {
+
+                    @await Html.PartialAsync("~/Areas/Empresa/Views/Horario/_ItemHorario.cshtml", Item)
+                }
+            }
+
+            <div class="timeline-item">
+              
+
+                @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Nuevo, TxValue = "Nuevo", HtmlAttributes = new { id = "BtnNuevoHorario" }, CustomAtributes = new { CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } })
+
+            </div>
+
+
+
+        </div>
+    </div>
+

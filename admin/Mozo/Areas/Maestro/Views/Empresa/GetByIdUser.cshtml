@@ -1,0 +1,33 @@
+﻿@model Tuple<EmpresaModel, CtlUpload>
+@{Layout = null;
+
+    //string RutaOrigen = Context.Request.Headers["Referer"].Text();
+
+    //int FlModuloMaestroUsuario = 0;
+
+    //if (RutaOrigen.Contains("TabEmpresa"))
+    //{
+    //    FlModuloMaestroUsuario = 1;
+    //}
+    ////ViewContext
+
+    //CtlUpload File = (CtlUpload)ViewBag.File;
+
+    EmpresaModel Empresa = Model.Item1;
+}
+
+<script src="~/assets-custom/js/area/maestro/empresa/empresa-usuario.js" type="text/javascript"></script>
+
+<form class='form' data-codigo='@Html2.Codigo(new {CoEmpresa = Empresa.CoEmpresa , CoEstadoPagina = Empresa.CoEstadoPagina})' id="FrmEmpresaGet">
+    <div class="card-body">
+        @await Html.PartialAsync("~/Areas/Maestro/Views/Empresa/_GetById.cshtml", Model)
+    </div>
+    <div class="card-footer">
+        <div class="row">
+            <div class="col-lg-12 text-right">
+                @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Graba, TxValue = "Grabar", HtmlAttributes = new { id = "BtnGrabaEmpresa" } })
+
+            </div>
+        </div>
+    </div>
+</form>

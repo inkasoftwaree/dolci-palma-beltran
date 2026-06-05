@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Drawing.Common" Version="4.7.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mozo.AppBoga.Interface\Mozo.AppBoga.Interface.csproj" />
+    <ProjectReference Include="..\Mozo.Comun.Helper\Mozo.Comun.Helper.csproj" />
+    <ProjectReference Include="..\Mozo.DaBoga.Interface\Mozo.DaBoga.Interface.csproj" />
+  </ItemGroup>
+
+</Project>

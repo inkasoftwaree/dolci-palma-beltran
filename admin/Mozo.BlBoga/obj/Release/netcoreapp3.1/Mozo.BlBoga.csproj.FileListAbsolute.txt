@@ -1,0 +1,9 @@
+D:\Desarrollo\Mozo\Mozo.BlBoga\bin\Release\netcoreapp3.1\Mozo.BlBoga.deps.json
+D:\Desarrollo\Mozo\Mozo.BlBoga\bin\Release\netcoreapp3.1\Mozo.BlBoga.dll
+D:\Desarrollo\Mozo\Mozo.BlBoga\bin\Release\netcoreapp3.1\Mozo.BlBoga.pdb
+D:\Desarrollo\Mozo\Mozo.BlBoga\obj\Release\netcoreapp3.1\Mozo.BlBoga.csprojAssemblyReference.cache
+D:\Desarrollo\Mozo\Mozo.BlBoga\obj\Release\netcoreapp3.1\Mozo.BlBoga.AssemblyInfoInputs.cache
+D:\Desarrollo\Mozo\Mozo.BlBoga\obj\Release\netcoreapp3.1\Mozo.BlBoga.AssemblyInfo.cs
+D:\Desarrollo\Mozo\Mozo.BlBoga\obj\Release\netcoreapp3.1\Mozo.BlBoga.csproj.CoreCompileInputs.cache
+D:\Desarrollo\Mozo\Mozo.BlBoga\obj\Release\netcoreapp3.1\Mozo.BlBoga.dll
+D:\Desarrollo\Mozo\Mozo.BlBoga\obj\Release\netcoreapp3.1\Mozo.BlBoga.pdb

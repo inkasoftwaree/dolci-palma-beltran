@@ -1,0 +1,49 @@
+﻿@model PermisoModel
+@{
+    ViewBag.Title = "Usuarios";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
+    <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+        <div class="d-flex align-items-center flex-wrap mr-2">
+            <h3 class="text-dark font-weight-bold mt-2 mb-2 mr-5">
+                Permisos
+            </h3>
+            <span class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-5 bg-gray-200"></span>
+            <!--begin::Search Form-->
+            <div class="d-flex align-items-center" id="kt_subheader_search">
+                <form class="ml-5" id="FrmPermisoIndex" data-codigo='@Html2.Codigo(new { CoEmpresa = Yo.CoEmpresa})'>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="input-group">
+                                    <input type="text" id="NoPersona" name="NoPersona" class="form-control form-control-solid" placeholder="Usuario ó nombre...">
+                                    <div class="input-group-append">
+                                        @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Busca, CoSize = EnuCommon.Size.Icon, HtmlAttributes = new { id = "BtnBuscaPermiso" } })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="d-flex- align-items-center flex-wrap mr-2 d-noner" id="kt_subheader_group_actions">
+        </div>
+    </div>
+</div>
+
+<div class="d-flex flex-column-fluid">
+    <div id="DivPermiso" class="container">
+    </div>
+</div>
+
+
+@section scripts {
+    <script src="~/assets-custom/js/area/seguridad/permiso/permiso.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        permiso.init();
+
+    </script>
+
+}

@@ -1,0 +1,55 @@
+@model IEnumerable<ExpedienteModel>
+@{Layout = null;}
+@if (Model.Count() > 0)
+{
+    //NoMateria = dto.NoMateria,
+    //            NoSubMateria = dto.NoSubMateria,
+    //            NoEstado = dto.NoEstado,
+    //            NoArea = dto.NoArea,
+    //            NoApellidoP = dto.NoApellidoP,
+    //            NoApellidoM = dto.NoApellidoM,
+    //            NoPersona = dto.NoPersona
+    //FlVisualiza,
+
+        <table @Glo.PagerId("TblExpedienteClienteBusca")  class='table table-bordered table-white'>
+            <thead class='thead-light'>
+                <tr>
+                    <th>Número</th>
+                    <th>Fecha</th>
+                    <th>Materia</th>
+                    <th>Estado</th>
+                    <th>Cliente</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (ExpedienteModel Item in Model)
+                {
+                <tr>
+                    <td>
+                        @Html2.StateRow(Item.CoEstReg)   @string.Concat(Item.NuExpediente.CerosIzquierda(4), "-", Item.NuAnno)
+                    </td>
+                    <td>
+                        @Item.FeExpediente.FechaHora()
+                    </td>
+                    <td>
+                        @string.Concat(Item.NoMateria, "-", Item.NoSubMateria)
+                    </td>
+                    <td>
+                        @Item.NoEstado
+                    </td>
+                    <td>
+                    </td>
+                  
+                    <td>
+                        @(new List<Button>() {
+                            new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, TxCommand="edit", CustomAtributes=new {CoEmpresa = Item.CoEmpresa, CoExpediente = Item.CoExpediente,  CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion} },
+                                                     
+                        }.MenuRow("expedienteclientebusca"))
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+
+}
+@Glo.Pager()

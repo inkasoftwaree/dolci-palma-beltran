@@ -1,0 +1,11 @@
+﻿@{
+    ViewData["Title"] = "Servicios";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!-- Services -->
+
+
+@await Component.InvokeAsync("GetAllRubro")
+<!-- Case Studies -->
+@await Component.InvokeAsync("GetAllServicioEmpresa")
+

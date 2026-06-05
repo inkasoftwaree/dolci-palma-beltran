@@ -1,0 +1,62 @@
+﻿@model IEnumerable<DocumentoModel>
+@{Layout = null;}
+
+@if (Model.Count() > 0)
+{
+    <table @Glo.PagerId("TblDocumento") class='table table-bordered table-white'>
+        <thead class='thead-light'>
+            <tr>
+                <th></th>
+                <th>Documentos a notificar</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (DocumentoModel Item in Model)
+            {
+            <tr>
+                <td>
+                    @Html2.StateRow(Item.CoEstReg)
+                </td>
+                <td>
+                    @string.Concat(Item.NoTipoDocumento, " ", Item.NuDocumento.CerosIzquierda(4), " - ", Item.NuAnno) del @Item.FeDocumento.FechaHora()
+                </td>
+                <td>
+                    <a href="@Url2.Get("GetByIdArchivo","DocumentoAPi","Boga", new DocumentoModel() { CoEmpresa = Item.CoEmpresa, CoDocumento=Item.CoDocumento })" target="_blank" class="text-dark-75 font-weight-bold font-size-lg"><i class="@Item.NoExtension.Minuscula()"></i></a>
+                </td>
+                <td>
+                    @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Nuevo, CoSize = EnuCommon.Size.Icon, TxCommand = "new-notificacion", TxTooltip = "Nueva notificación", CustomAtributes = new { CoEmpresa = Item.CoEmpresa, CoExpediente = Item.CoExpediente, CoDocumento = Item.CoDocumento, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } })
+                </td>
+            </tr>
+
+
+                    @foreach (NotificacionModel Notificacion in Item.NotificacionCol)
+                    {
+                        <tr>
+                            <td></td>
+                            <td>
+                                @string.Concat("Notificación N° ", Notificacion.NuNotificacion.CerosIzquierda(4), " - ", Notificacion.NuAnno, " del ", Notificacion.FeNotificacion.FechaHora())
+                            </td>
+                            <td>
+                                <a href="@Url2.Get("GetByIdArchivo","NotificacionApi","Boga", new NotificacionModel() { CoEmpresa = Notificacion.CoEmpresa, CoDocumento=Notificacion.CoDocumento, CoNotificacion=Notificacion.CoNotificacion })" target="_blank" class="text-dark-75 font-weight-bold font-size-lg"><i class="@Notificacion.NoExtension.Minuscula()"></i></a>
+
+                            </td>
+                            <td>
+                                @(new List<Button>() {
+                                      new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, TxCommand = "edit", CustomAtributes=new {CoEmpresa = Notificacion.CoEmpresa, CoExpediente = Notificacion.CoExpediente, CoDocumento = Notificacion.CoDocumento, CoNotificacion = Notificacion.CoNotificacion, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion} },
+                                      new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, TxCommand="delete", CustomAtributes=new { CoEmpresa = Notificacion.CoEmpresa, CoExpediente = Notificacion.CoExpediente, CoDocumento = Notificacion.CoDocumento, CoNotificacion = Notificacion.CoNotificacion } },
+                                 }.MenuRow("notificacion"))
+                            </td>
+                        </tr>
+
+                    }
+             
+
+
+            }
+        </tbody>
+    </table>
+
+}
+

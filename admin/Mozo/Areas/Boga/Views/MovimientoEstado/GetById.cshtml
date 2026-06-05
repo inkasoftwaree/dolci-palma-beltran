@@ -1,0 +1,29 @@
+@model MovimientoEstadoModel
+
+@{ Layout = null;
+    //string NoDisabled = Model.CoEstadoPagina == EnuCommon.CoEstadoPagina.Edicion ? NoDisabled= "disabled" : NoDisabled = null;
+}
+    <form class='form' id='FrmMovimientoEstadoGet' data-codigo='@Html2.Codigo(new {CoEmpresa = Model.CoEmpresa, CoExpediente = Model.CoExpediente, CoMovimientoEstado = Model.CoMovimientoEstado, CoEstadoAnterior = Model.CoEstadoAnterior, CoEstadoPagina = Model.CoEstadoPagina })'>
+        <div class='card-body'>
+            <div class='form-group row'>
+                <label class='col-md-3 col-form-label' for='CoEstadoAnterior'>Estado anterior</label>
+                <div class="col-md-9">
+                    <input type="text" class='form-control' asp-for="NoEstadoAnterior" readonly="readonly" />
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class='col-md-3 col-form-label' for='CoEstadoActual'>Estado actual</label>
+                <div class="col-md-9">
+                    <select asp-for="CoEstadoActual" data-type="int" class="form-control form-control-solid" asp-items="@ViewBag.EstadoActualCol" required='required'>
+                        <option value="" selected="selected">Estado..</option>
+                    </select>
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class='col-md-3 col-form-label' for='FeMovimientoEstado'>Fecha</label>
+                <div class="col-md-9">
+                    <input type="date" class="form-control form-control-solid" required id="FeMovimientoEstado" name="FeMovimientoEstado" placeholder="Fecha documento" value="@Model.FeMovimientoEstado.InputFecha()[0]" />
+                </div>
+            </div>
+        </div>
+    </form>

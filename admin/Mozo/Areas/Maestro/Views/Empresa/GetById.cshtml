@@ -1,0 +1,27 @@
+﻿@model Tuple<EmpresaModel, CtlUpload>
+@{
+    Layout = null;
+    // CtlUpload File = (CtlUpload)ViewBag.File;
+
+    EmpresaModel Empresa = Model.Item1;
+    CtlUpload  File = Model.Item2;
+}
+
+<form class='form' data-codigo='@Html2.Codigo(new {CoEmpresa = Empresa.CoEmpresa , CoEstadoPagina = Empresa.CoEstadoPagina})' id="FrmEmpresaGet">
+    <div class="card-body">
+        @await Html.PartialAsync("~/Areas/Maestro/Views/Empresa/_GetById.cshtml", Model)
+        <h3 class="font-size-lg text-dark font-weight-bold mb-6">Módulos:</h3>
+        <div class="mb-15">
+            <div class='form-group row last'>
+                <label class='col-md-3 col-form-label' for='DivIndexEmpresaModulo'></label>
+                <div id="DivIndexEmpresaModulo" class="col-md-9"></div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script type="text/javascript">
+
+    $('@string.Concat("#", File.TxImageName , File.Id)').loadImage({ url: 'Maestro/EmpresaApi/GetByIdArchivo' });
+
+</script>

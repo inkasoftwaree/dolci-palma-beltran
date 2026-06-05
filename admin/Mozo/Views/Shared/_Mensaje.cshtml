@@ -1,0 +1,34 @@
+﻿@using Mozo.Model;
+@{
+    Layout = null;
+    List<MensajeModel> rMensaje = ViewContext.HttpContext.Session.SesionGetsAndRemove<MensajeModel>(EnuCommon.GLOBAL_NAME_SESSION_MESSAGE);
+}
+
+@foreach (MensajeModel Item in rMensaje.AsNotNull())
+{
+    if (Item.CoTipoMensaje == EnuCommon.CoTipoMensaje.Exito)
+    {
+        <div id="MensajeMVC" class="alert alert-success">
+            @Item.NoMensaje
+        </div>
+    }
+    else if (Item.CoTipoMensaje == EnuCommon.CoTipoMensaje.Informacion)
+    {
+        <div id="MensajeMVC" class="alert alert-info">
+            @Item.NoMensaje
+        </div>
+    }
+    else if (Item.CoTipoMensaje == EnuCommon.CoTipoMensaje.Advertencia)
+    {
+        <div id="MensajeMVC" class="alert alert-warning">
+            @Item.NoMensaje
+        </div>
+    }
+    else if (Item.CoTipoMensaje == EnuCommon.CoTipoMensaje.Peligro)
+    {
+        <div id="MensajeMVC" class="alert alert-danger">
+            @Item.NoMensaje
+        </div>
+    }
+
+}

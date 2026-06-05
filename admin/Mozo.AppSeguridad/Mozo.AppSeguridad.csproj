@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Mappers\GlobalSesionMapper.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mozo.AppSeguridad.Interface\Mozo.AppSeguridad.Interface.csproj" />
+    <ProjectReference Include="..\Mozo.Comun.Helper\Mozo.Comun.Helper.csproj" />
+    <ProjectReference Include="..\Mozo.DaSeguridad\Mozo.DaSeguridad.csproj" />
+  </ItemGroup>
+
+</Project>

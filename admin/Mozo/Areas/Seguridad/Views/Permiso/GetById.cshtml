@@ -1,0 +1,62 @@
+﻿@model PermisoModel
+@{ Layout = null; }
+<form class="form" data-codigo='@Html2.Codigo(new {CoEmpresa = Model.CoEmpresa,CoPermiso = Model.CoPermiso, CoPersona = Model.CoPersona, CoEstadoPagina = Model.CoEstadoPagina })' id="FrmPermisoGet">
+    <div class="card-body">
+        <h3 class="font-size-lg text-dark font-weight-bold mb-6">Datos:</h3>
+        <div class="mb-7">
+            <div class="form-group row">
+                <div class="col-lg-4">
+                    <label>Nombre:</label>
+                    <input type="text" class="form-control form-control-solid" readonly="readonly" value="@Model.NoPersona" />
+                </div>
+                <div class="col-lg-4">
+                    <label>Apellido paterno:</label>
+                    <input type="text" class="form-control form-control-solid" readonly="readonly" value="@Model.NoApellidoP" />
+                </div>
+                <div class="col-lg-4">
+                    <label>Apellido materno:</label>
+                    <input type="text" class="form-control form-control-solid" readonly="readonly" value="@Model.NoApellidoM" />
+                </div>
+            </div>
+        </div>
+        <h3 class="font-size-lg text-dark font-weight-bold mb-6">Credenciales:</h3>
+        <div class="mb-7">
+            <div class="form-group row">
+                <div class="col-lg-4">
+                    <label>Usuario:</label>
+                    <input type="text" class="form-control form-control-solid" asp-for="NoUsuario" required="required" />
+                </div>
+                <div class="col-lg-4">
+                    <label class="">Clave:</label>
+                    <input type="text" class="form-control form-control-solid" asp-for="NoClave" required="required" />
+                </div>
+                <div class="col-lg-4">
+                    <label class="">Caduca:</label>
+                    <input type="date" class="form-control form-control-solid" id="FeCaduca" name="FeCaduca" value="@Model.FeCaduca.InputFecha()[0]" required="required" />
+                </div>
+            </div>
+
+        </div>
+
+
+        @if (Model.CoEstadoPagina == EnuCommon.CoEstadoPagina.Edicion)
+        {
+            <h3 class="font-size-lg text-dark font-weight-bold mb-6">Asignar módulo:</h3>
+            <div class="mb-7">
+                <div id="DivModuloUsuarioIndex" class="form-group row">
+                </div>
+                @*<h4 class="form-section">
+                        <i class="icon-key"></i> Módulos asignados
+                        <button type="button" id="BtnNuevaModuloUsuario" title="Nueva acceso" style="float:right;" class="btn btn-icon bg-transparent no-border" >
+                            <i class="fa fa-plus"></i>
+                        </button>
+                    </h4>*@
+            </div>
+
+
+        }
+
+
+    </div>
+
+</form>

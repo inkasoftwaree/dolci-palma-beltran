@@ -1,0 +1,133 @@
+﻿@model ExpedienteModel
+@{
+    ViewBag.Title = "Listado de expedientes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+    <div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
+        <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+            <div class="d-flex align-items-center flex-wrap mr-2">
+                <h3 class="text-dark font-weight-bold mt-2 mb-2 mr-5">
+                    Expediente
+                </h3>
+                <span class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-5 bg-gray-200"></span>
+                <div class="d-flex align-items-center" id="kt_subheader_search">
+                    <form class='ml-5' data-codigo='@Html2.Codigo(new {CoEmpresa = Yo.CoEmpresa})' id='FrmExpedienteBuscaIndex'>
+                    </form>
+                </div>
+            </div>
+            <div class="d-flex- align-items-center flex-wrap mr-2 d-noner" id="kt_subheader_group_actions">
+                @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.NuevoCabecera, TxValue = "Nuevo", HtmlAttributes = new { id = "BtnNuevoExpediente" }, CustomAtributes = new { CoEmpresa = Yo.CoEmpresa, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } })
+            </div>
+        </div>
+    </div>
+    <div class="d-flex flex-column-fluid">
+        <div id="DivExpedienteBusca" class="container">
+        </div>
+    </div>
+
+
+@section scripts {
+    <script type="text/javascript">
+
+        (function (expedientebusca, $, undefined) {
+
+            expedientebusca.nameSpace = 'expedientebusca.';
+
+            expedientebusca.init = function () {
+                $('#BtnNuevoExpediente').unbind('click').on('click', expedientebusca.getTab);
+                expedientebusca.getAll();
+            };
+
+            expedientebusca.getAll = function () {
+                let filter = $("#FrmExpedienteBuscaIndex").ToJson($(this).ToJson());
+                $(filter).getX({
+                    url: 'Boga/ExpedienteBusca/GetAll', flLocal: true
+                }).done(function (d) {
+                    $('#DivExpedienteBusca').html(d);
+                }).always(function () {
+                    $('#DivExpedienteBusca > #TblExpedienteBusca').tablaFuncional({ funcion: expedientebusca.nameSpace + 'getAll' });
+                    $({
+                        idContainer: 'DivExpedienteBusca', nameSpace: 'expedientebusca',
+                        list:
+                            [
+                                { command: 'state', function: 'updateState' },
+                                { command: 'delete', function: 'delete' }
+                            ]
+                    }).confirm();
+                    $('#DivExpedienteBusca a[data-toggle="edit-expediente"]').unbind("click").on('click', expedientebusca.getTab);
+                    $('#DivExpedienteBusca a[data-toggle="responsable-expediente"]').unbind("click").on('click', expedientebusca.GetByResponsable);
+                    //responsable-expediente
+                });
+            };
+
+            expedientebusca.getTab = function () {
+                let filter = $("#FrmExpedienteBuscaIndex").ToJson($(this).ToJson());
+                $(filter).getX({
+                    url: 'Boga/ExpedienteBusca/Tab', flLocal: true
+                }).done(function (d) {
+                    let WinTabExpediente = new WinX({
+                        Id: 'TabExpediente',
+                        Titulo: 'Expediente',
+                        IsVisibleFooter: 0,
+                        IsVisibleHeader: 0,
+                        Tamano: Mozo.LargoModal.Grande
+                    }).Muestra(d);
+                });
+            };
+
+            expedientebusca.delete = function (codigo) {
+                $(codigo).postX({
+                    url: 'Boga/ExpedienteApi/Delete'
+                }).always(expedientebusca.getAll);
+            };
+
+
+            expedientebusca.updateState = function (codigo) {
+                $(codigo).postX({
+                    url: 'Boga/ExpedienteApi/UpdateState'
+                }).always(expedientebusca.getAll);
+            };
+
+
+
+            expedientebusca.GetByResponsable = function () {
+                debugger
+                let filter = $(this).ToJson();
+                $(filter).getX({
+                    url: 'Boga/ExpedienteBusca/GetByResponsable', flLocal: true
+                }).done(function (d) {
+                    var WinExpedienteResponsableSet = new WinX({
+                        Id: 'ExpedienteResponsableSet',
+                        Titulo: 'Responsable',
+                        BotonGraba: {
+                            Funcion: expedientebusca.nameSpace + 'updateResponsable'
+                        }
+                    }).Muestra(d);
+                }).always(function () {
+                    $('#FrmExpedienteResponsableSet').validate(DefaultOptionValidate);
+                    $('button[data-toggle="index-form"]').index();
+                });
+            };
+
+
+            expedientebusca.updateResponsable = function () {
+                if ($('#FrmExpedienteResponsableSet').valid()) {
+                    let data = $('#FrmExpedienteResponsableSet').ToJson();
+                    $(data).postX({
+                        url: 'Boga/ExpedienteApi/UpdateResponsable'
+                    }).done(function (item) {
+                        expedientebusca.GetByResponsable.call({ codigo: item });
+                        expedientebusca.getAll();
+                    });
+                }
+            };
+
+
+        }(window.expedientebusca = window.expedientebusca || {}, jQuery));
+
+        expedientebusca.init();
+
+    </script>
+
+}

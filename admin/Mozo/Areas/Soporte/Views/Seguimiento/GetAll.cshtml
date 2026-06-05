@@ -1,0 +1,63 @@
+﻿@model IEnumerable<SeguimientoModel>
+
+@{
+    Layout = null;
+    int RowIndex = 0;
+}
+
+@if (Model.Count() > 0)
+{
+    <div @Glo.PagerId("TblSeguimiento") class="row d-none d-md-flex d-lg-flex d-xl-flex div-table-cell-head">
+        <div class="col-md-1">N</div>
+        <div class="col-md-2">Ingreso</div>
+        <div class="col-md-8">Seguimiento</div>
+        <div class="col-md-1"></div>
+    </div>
+    foreach (SeguimientoModel Item in Model)
+    {
+        RowIndex = RowIndex + 1;
+        <div class="row div-table-cell-body" scope="row">
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">N°</div>
+            <div class="col-9 col-sm-9 col-md-1 text-center ">
+                @RowIndex
+            </div>
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">Fecha/Duración</div>
+            <div class="col-9 col-sm-9 col-md-2 text-left">
+                <div class="row">
+                    <div class="col-md-12 col-12 col-sm-12"><i class="fa fa-calendar"></i> @Item.FeIngreso.FechaHora()</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-12 col-sm-12"><i class="fa fa-clock-o"></i> @Item.NoDuracion</div>
+                </div>
+            </div>
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">Seguimiento</div>
+            <div class="col-9 col-sm-9 col-md-8 text-left">
+                <div class="row">
+                    <div class="col-md-11 col-sm-10 col-10">
+                        @Item.TxSeguimiento
+                        @if (Item.Archivo != null)
+                        {
+                            <a target="_blank" href="@Url2.Get("GetArchivo","Seguimiento","Soporte", new {CoEmpresa = Item.CoEmpresa, CoSeguimiento = Item.CoSeguimiento } )" id="LnkArchivo" class="@Item.Archivo.NoExtension.Minuscula()" title="@Item.Archivo.NoArchivoConExtension">»</a>
+                        }
+                    </div>
+                    <div class="col-md-1 col-sm-2 col-2">
+                        @if (@Item.TxSoporte.NoNulo())
+                        {
+                            <i data-toggle="popover" data-content="@Item.TxSoporte" data-original-title="" data-trigger="hover" class="ft-info info infoseguimiento"></i>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-sm-3 col-3 div-table-cell-head-left">Opciones</div>
+            <div class="col-sm-9 col-9 col-md-1">
+
+                @(new List<Button>() {
+               new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, TxCommand="edit", CustomAtributes=new { CoEmpresa = Item.CoEmpresa, CoSoporte = Item.CoSoporte, CoSeguimiento = Item.CoSeguimiento, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion } },
+               new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, TxCommand="delete", CustomAtributes=new { CoEmpresa = Item.CoEmpresa, CoSoporte = Item.CoSoporte, CoSeguimiento = Item.CoSeguimiento  } }
+           }.MenuRow("seguimiento"))
+
+            </div>
+        </div>
+    }
+}
+

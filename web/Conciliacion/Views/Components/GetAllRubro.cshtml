@@ -1,0 +1,46 @@
+﻿@model IEnumerable<TipoModel>
+<!-- Services -->
+<div class="boga-services back-gray">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12 mb-40 animate-box" data-animate-effect="fadeInLeft">
+                <span class="heading-meta">Areas de trabajo</span>
+                <h2 class="boga-heading">Servicio de conciliaciones extrajudiciales</h2>
+            </div>
+        </div>
+        <div class="row">
+            @foreach (TipoModel Item in Model)
+            {
+                <div class="col-md-4 animate-box" data-animate-effect="fadeInLeft">
+                    <div class="boga-services-container">
+                        <div class="boga-services-img-area"><span class="@Item.NoIcono"></span></div>
+                        <div class="boga-services-text-area">
+                            <h4 class="boga-services-heading">@Item.NoTipo</h4>
+                            <p>@Item.TxDescripcion</p>
+                        </div>
+                    </div>
+                </div>
+
+            }
+
+        </div>
+    </div>
+</div>
+
+@*Conciliación Con poder
+
+Poder para conciliar
+
+Artículo 14 de la Ley de Conciliación Extrajudicial y los Artiuculo 13 y 14 de su propio reglamento.
+La concurrencia a la audiencia de Conciliación Extrajudicial es personal, salvo las personas que conformen a Ley deban actuar a travez del representante legal.
+
+Poder de personas Juridicas
+(Empresas)
+
+
+
+
+Poder de Personas Naturales*@
+
+
+<!-- Case Studies -->

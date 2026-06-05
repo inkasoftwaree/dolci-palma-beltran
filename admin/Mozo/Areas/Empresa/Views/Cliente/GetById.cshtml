@@ -1,0 +1,51 @@
+﻿@model Tuple<ClienteModel, CtlUpload>
+@{
+    Layout = null;
+    // CtlUpload File = (CtlUpload)ViewBag.File;
+
+    ClienteModel Cliente = Model.Item1;
+    CtlUpload File = Model.Item2;
+}
+
+<form class='form' id='FrmClienteGet' data-codigo='@Html2.Codigo(new {CoEmpresa = Cliente.CoEmpresa,  CoCliente = Cliente.CoCliente, CoEstadoPagina = Cliente.CoEstadoPagina })'>
+    <div class='card-body'>
+        <div class="form-group row">
+            <label class="col-xl-3 col-lg-3 col-md-3 col-form-label">Foto ó logo</label>
+            <div class="col-xl-9 col-lg-9 col-md-9">
+               
+                @await Html.PartialAsync("~/Views/CtlUpload/Index.cshtml", File)
+                <input type="hidden" id="NoArchivo" name="NoArchivo" />
+            </div>
+        </div>
+        <div class='form-group row'>
+            <label class='col-md-3 col-form-label' for='NoCliente'>Cliente</label>
+            <div class="col-md-9">
+                <input type='text' class='form-control' id="NoCliente" name="NoCliente" maxlength='150' required='required' />
+            </div>
+        </div>
+        <div class='form-group row'>
+            <label class='col-md-3 col-form-label' for='NoCliente'>Cargo</label>
+            <div class="col-md-9">
+                <input type='text' class='form-control' id="NoCargo" name="NoCargo" maxlength='50' />
+            </div>
+        </div>
+        <div class='form-group row'>
+            <label class='col-md-3 col-form-label' for='TxOpinion'>Opinion</label>
+            <div class="col-md-9">
+                <textarea id="TxOpinion" name="TxOpinion" rows="5" style='overflow:hidden; overflow-wrap:break-word; resize:none; height:35px;' maxlength='300' class='form-control'></textarea>
+            </div>
+        </div>
+        <div class="form-group row last">
+            <label class="col-md-3 col-form-label" for="FlOpinion">Opinión</label>
+            <div class="col-md-9">
+
+                <label class="checkbox">
+                    <input type="checkbox" name="FlOpinion" id="FlOpinion" @(Cliente.FlOpinion == 1 ? "checked=checked" : "") /> Es opinión
+                    <span></span>
+                </label>
+
+            </div>
+        </div>
+    </div>
+</form>
+

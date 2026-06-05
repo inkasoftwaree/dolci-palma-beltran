@@ -1,0 +1,12 @@
+D:\Desarrollo\Mozo\Mozo.BlEmpresa\bin\Debug\netcoreapp3.1\Mozo.BlEmpresa.deps.json
+D:\Desarrollo\Mozo\Mozo.BlEmpresa\bin\Debug\netcoreapp3.1\Mozo.BlEmpresa.dll
+D:\Desarrollo\Mozo\Mozo.BlEmpresa\bin\Debug\netcoreapp3.1\Mozo.BlEmpresa.pdb
+D:\Desarrollo\Mozo\Mozo.BlEmpresa\obj\Debug\netcoreapp3.1\Mozo.BlEmpresa.AssemblyInfoInputs.cache
+D:\Desarrollo\Mozo\Mozo.BlEmpresa\obj\Debug\netcoreapp3.1\Mozo.BlEmpresa.AssemblyInfo.cs
+D:\Desarrollo\Mozo\Mozo.BlEmpresa\obj\Debug\netcoreapp3.1\Mozo.BlEmpresa.csproj.CoreCompileInputs.cache
+D:\Desarrollo\Mozo\Mozo.BlEmpresa\obj\Debug\netcoreapp3.1\Mozo.BlEmpresa.dll
+D:\Desarrollo\Mozo\Mozo.BlEmpresa\obj\Debug\netcoreapp3.1\Mozo.BlEmpresa.pdb
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.BlEmpresa\obj\Debug\netcoreapp3.1\Mozo.BlEmpresa.csprojAssemblyReference.cache
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.BlEmpresa\obj\Debug\netcoreapp3.1\Mozo.BlEmpresa.AssemblyInfoInputs.cache
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.BlEmpresa\obj\Debug\netcoreapp3.1\Mozo.BlEmpresa.AssemblyInfo.cs
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.BlEmpresa\obj\Debug\netcoreapp3.1\Mozo.BlEmpresa.csproj.CoreCompileInputs.cache

@@ -1,0 +1,78 @@
+﻿@model BandejaEntradaModel
+@{ Layout = null;}
+<div class="flex-row-fluid ml-lg-0" id="kt_inbox_view">
+    <!--begin::Card-->
+
+    <!--begin::Body-->
+    <div class="card-body p-0">
+        <!--begin::Header-->
+        <div class="d-flex align-items-center justify-content-between flex-wrap card-spacer-x py-1">
+            <!--begin::Title-->
+            <div class="d-flex align-items-center mr-2 py-2">
+                <div class="font-weight-bold font-size-h3 mr-3">@Model.NoAsunto</div>
+                @if (Model.NoEtiqueta.NoNulo())
+                {
+                    <span class="label label-light-primary font-weight-bold label-inline mr-2">
+                        @Model.NoEtiqueta
+                    </span>
+                }
+
+            </div>
+            <!--end::Title-->
+            <!--begin::Toolbar-->
+            <div class="d-flex py-2">
+                <span class="btn btn-default btn-sm btn-icon" data-dismiss="modal">
+                    <i class="flaticon2-fax"></i>
+                </span>
+            </div>
+            <!--end::Toolbar-->
+        </div>
+        <div class="mb-3">
+            <div class="cursor-pointer shadow-xs toggle-on" data-inbox="message">
+                <div class="d-flex align-items-center card-spacer-x py-2">
+                    <div class="d-flex flex-column flex-grow-1 flex-wrap mr-2">
+                        <div class="d-flex">
+                            <a href="#" class="font-size-lg font-weight-bolder text-dark-75 text-hover-primary mr-2">@Model.NoPersona</a>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="font-weight-bold text-muted mr-2"> @Model.FeCre.FechaHora(EnuCommon.FormatoFecha.FechaYHora)</div>
+                            <div class="d-flex align-items-center" data-inbox="toolbar">
+                                @*<a href="#"  class="btn btn-icon btn-xs btn-hover-text-warning @(Item.FlFavorito == 1 ? "active":"" ) favorito-bandejaentrada" data-toggle="tooltip" data-placement="right" title="@(Item.FlFavorito == 1 ? "Favorito":"" )">
+                                    <i class="flaticon-star text-muted"></i>
+                                </a>*@
+                                <span class="btn btn-clean btn-sm btn-icon btn-hover-text-warning mr-2 @(Model.FlFavorito == 1 ? "active" : "" )" data-toggle="tooltip" data-placement="top" title="@(Model.FlFavorito == 1 ? "Favorito":"" )">
+                                    <i class="flaticon-star icon-1x"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="card-spacer-x py-3 toggle-off-item">                          
+                                <p class="kt-margin-t-25">
+                                    @Model.NoMensaje
+                                </p>
+                                <p class="kt-margin-t-25">
+                                    Teléfono: @Model.NoTelefono
+                                </p>
+                                <p class="kt-margin-t-25">
+                                    Correo: @Model.NoEmail
+                                </p>
+                                <p>
+                                    @Model.NoPersona
+                                </p>                          
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    </div>
+
+
+
+
+
+
+

@@ -1,0 +1,136 @@
+﻿@model IEnumerable<MenuModel>
+
+@{
+    Layout = null;
+}
+
+
+@if (Model.Count() > 0)
+
+{<div id="DivPrivilegioTree">
+
+        <div id="DivPrivilegioTree">
+
+            <ul>
+
+                @foreach (MenuModel ItemMenu in Model)
+                {
+
+                <li data-jstree='{"icon":"fa flaticon2-menu-2", "opened" : true }'>
+                    @string.Concat(ItemMenu.NuOrden, ".-") <div class='dropdown-inline'>@Html2.StateRow(ItemMenu.CoEstReg ?? default)</div> @ItemMenu.NoMenu
+
+                    @(new List<Button>() {
+                        new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Edita, TxCommand = "edit", CustomAtributes = new { CoModulo = ItemMenu.CoModulo, CoMenu = ItemMenu.CoMenu, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion } },
+                        new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Check, TxCommand = "state", CustomAtributes = new { CoModulo = ItemMenu.CoModulo, CoMenu = ItemMenu.CoMenu, CoEstReg = ItemMenu.CoEstReg } },
+                        new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, TxCommand = "delete", CustomAtributes = new { CoModulo = ItemMenu.CoModulo, CoMenu = ItemMenu.CoMenu } },
+                        new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Separator },
+                        new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Nuevo, TxCommand = "new-pagina", TxValue = "Agregar menú", CustomAtributes = new { CoModulo = ItemMenu.CoModulo, CoMenu = ItemMenu.CoMenu, CoTipoPagina = 1, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } }
+                     }.MenuRow("menu", 2))
+                    <ul>
+                        @foreach (PaginaModel ItemPagina in ItemMenu.PaginalCol.AsNotNull())
+                        {
+                            <li data-jstree='{"icon":"@ItemPagina.CoTipoPagina.GetIcono()", "opened" : true}' data-codigo='@Html2.Codigo(new {CoModulo = ItemPagina.CoModulo, CoMenu = ItemPagina.CoMenu, CoPagina = ItemPagina.CoPagina })'>
+                                @string.Concat(ItemPagina.NuOrden, ".-") <div class='dropdown-inline'>@Html2.StateRow(ItemPagina.CoEstReg ?? default)</div> @ItemPagina.CoTipoPagina.GetText(ItemPagina.NoOpcion, ItemPagina.NoArea, ItemPagina.NoControlador, ItemPagina.NoAccion)
+
+                                @(new List<Button>() {
+                                                   new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, TxCommand="edit", CustomAtributes=new { CoModulo = ItemPagina.CoModulo, CoMenu = ItemPagina.CoMenu, CoPagina = ItemPagina.CoPagina, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion  } },
+                                                   new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Check, TxCommand="state", CustomAtributes=new {  CoModulo = ItemPagina.CoModulo, CoMenu = ItemPagina.CoMenu, CoPagina = ItemPagina.CoPagina, CoEstReg = ItemPagina.CoEstReg} },
+                                                   new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, TxCommand="delete", CustomAtributes=new { CoModulo = ItemPagina.CoModulo, CoMenu = ItemPagina.CoMenu, CoPagina = ItemPagina.CoPagina   } },
+                                                   new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Separator },
+                                                   new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Nuevo, TxCommand= "new", TxValue = "Agregar sub menú", CustomAtributes = new { CoModulo = ItemPagina.CoModulo, CoMenu = ItemPagina.CoMenu, CoPaginaPadre = ItemPagina.CoPagina, CoTipoPagina = 2, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } },
+                                                   new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Nuevo, TxCommand= "new", TxValue = "Agregar vista", CustomAtributes = new { CoModulo = ItemPagina.CoModulo, CoMenu = ItemPagina.CoMenu, CoPaginaPadre = ItemPagina.CoPagina, CoTipoPagina = 3, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } },
+                                                   new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Nuevo, TxCommand= "new", TxValue = "Agregar servicio web", CustomAtributes = new { CoModulo = ItemPagina.CoModulo, CoMenu = ItemPagina.CoMenu, CoPaginaPadre = ItemPagina.CoPagina, CoTipoPagina = 4, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } },
+
+                                       }.MenuRow("pagina", 2))
+                                <ul>
+                                    @foreach (PaginaFlotanteModel ItemPaginaFlotante in ItemPagina.PaginaFlotanteCol.AsNotNull())
+                                    {
+                                        <li data-jstree='{"icon":"@ItemPaginaFlotante.CoTipoPagina.GetIcono()" }' data-codigo='@Html2.Codigo(new {CoModulo = ItemPaginaFlotante.CoModulo, CoMenu = ItemPaginaFlotante.CoMenu, CoPagina = ItemPaginaFlotante.CoPagina })'>
+                                            <div class='dropdown-inline'>@Html2.StateRow(ItemPaginaFlotante.CoEstReg ?? default)</div> @ItemPaginaFlotante.CoTipoPagina.GetText(ItemPaginaFlotante.NoOpcion, ItemPaginaFlotante.NoArea, ItemPaginaFlotante.NoControlador, ItemPaginaFlotante.NoAccion)
+                                            @(new List<Button>() {
+                                                          new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, TxCommand="edit", CustomAtributes=new { CoModulo = ItemPaginaFlotante.CoModulo, CoMenu = ItemPaginaFlotante.CoMenu, CoPagina = ItemPaginaFlotante.CoPagina, CoPaginaPadre = ItemPaginaFlotante.CoPaginaPadre, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion  } },
+                                                          new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Check, TxCommand="state", CustomAtributes=new {  CoModulo = ItemPaginaFlotante.CoModulo, CoMenu = ItemPaginaFlotante.CoMenu, CoPagina = ItemPaginaFlotante.CoPagina, CoPaginaPadre = ItemPaginaFlotante.CoPaginaPadre, CoEstReg = ItemPaginaFlotante.CoEstReg} },
+                                                          new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, TxCommand="delete", CustomAtributes=new { CoModulo = ItemPaginaFlotante.CoModulo, CoMenu = ItemPaginaFlotante.CoMenu, CoPagina = ItemPaginaFlotante.CoPagina, CoPaginaPadre = ItemPaginaFlotante.CoPaginaPadre   } }
+                                      }.MenuRow("pagina"))
+                                        </li>
+                                    }
+
+                                    @foreach (ServicioWebModel ItemServicioWeb in ItemPagina.ServicioWebCol.AsNotNull())
+                                    {
+                                        <li data-jstree='{"icon":"@ItemServicioWeb.CoTipoPagina.GetIcono()"}' data-codigo='@Html2.Codigo(new {CoModulo = ItemServicioWeb.CoModulo, CoMenu = ItemServicioWeb.CoMenu, CoPagina = ItemServicioWeb.CoPagina })'>
+                                            <div class='dropdown-inline'>@Html2.StateRow(ItemServicioWeb.CoEstReg ?? default)</div> @ItemServicioWeb.CoTipoPagina.GetText(ItemServicioWeb.NoOpcion, ItemServicioWeb.NoArea, ItemServicioWeb.NoControlador, ItemServicioWeb.NoAccion)
+                                            @(new List<Button>() {
+                                     new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, TxCommand="edit", CustomAtributes=new { CoModulo = ItemServicioWeb.CoModulo, CoMenu = ItemServicioWeb.CoMenu, CoPagina = ItemServicioWeb.CoPagina, CoPaginaPadre = ItemServicioWeb.CoPaginaPadre, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion  } },
+                                     new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Check, TxCommand="state", CustomAtributes=new {  CoModulo = ItemServicioWeb.CoModulo, CoMenu = ItemServicioWeb.CoMenu, CoPagina = ItemServicioWeb.CoPagina, CoPaginaPadre = ItemServicioWeb.CoPaginaPadre, CoEstReg = ItemServicioWeb.CoEstReg} },
+                                     new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, TxCommand="delete", CustomAtributes=new { CoModulo = ItemServicioWeb.CoModulo, CoMenu = ItemServicioWeb.CoMenu, CoPagina = ItemServicioWeb.CoPagina, CoPaginaPadre = ItemServicioWeb.CoPaginaPadre   } }
+                                  }.MenuRow("pagina"))
+                                        </li>
+                                    }
+
+                                </ul>
+
+                                <ul>
+
+                                    @foreach (SubPaginaModel ItemSubPagina in ItemPagina.SubPaginaCol.AsNotNull())
+                                    {
+                                        <li data-jstree='{"icon":"@ItemSubPagina.CoTipoPagina.GetIcono()", "opened" : true }' data-codigo='@Html2.Codigo(new {CoModulo = ItemSubPagina.CoModulo, CoMenu = ItemSubPagina.CoMenu, CoPagina = ItemSubPagina.CoPagina })'>
+                                            <div class='dropdown-inline'>@Html2.StateRow(ItemSubPagina.CoEstReg ?? default)</div> @ItemSubPagina.CoTipoPagina.GetText(ItemSubPagina.NoOpcion, ItemSubPagina.NoArea, ItemSubPagina.NoControlador, ItemSubPagina.NoAccion)
+                                            @(new List<Button>() {
+                                                           new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, TxCommand="edit", CustomAtributes=new { CoModulo = ItemSubPagina.CoModulo, CoMenu = ItemSubPagina.CoMenu, CoPagina = ItemSubPagina.CoPagina, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion  } },
+                                                           new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Check, TxCommand="state", CustomAtributes=new {  CoModulo = ItemSubPagina.CoModulo, CoMenu = ItemSubPagina.CoMenu, CoPagina = ItemSubPagina.CoPagina, CoEstReg = ItemSubPagina.CoEstReg} },
+                                                           new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, TxCommand="delete", CustomAtributes=new { CoModulo = ItemSubPagina.CoModulo, CoMenu = ItemSubPagina.CoMenu, CoPagina = ItemSubPagina.CoPagina   } },
+                                                           new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Separator },
+                                                           new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Nuevo, TxCommand= "new", TxValue = "Agregar vista", CustomAtributes = new { CoModulo = ItemPagina.CoModulo, CoMenu = ItemSubPagina.CoMenu, CoPaginaPadre = ItemSubPagina.CoPagina, CoTipoPagina = 3, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } },
+                                                           new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Nuevo, TxCommand= "new", TxValue = "Agregar servicio web", CustomAtributes = new { CoModulo = ItemPagina.CoModulo, CoMenu = ItemSubPagina.CoMenu, CoPaginaPadre = ItemSubPagina.CoPagina, CoTipoPagina = 4, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } },
+
+                                                        }.MenuRow("pagina", 2))
+                                            <ul>
+                                                @foreach (PaginaFlotanteModel ItemPaginaFlotante in ItemSubPagina.PaginaFlotanteCol.AsNotNull())
+                                                {
+                                                    <li data-jstree='{"icon":"@ItemPaginaFlotante.CoTipoPagina.GetIcono()" }' data-codigo='@Html2.Codigo(new {CoModulo = ItemPaginaFlotante.CoModulo, CoMenu = ItemPaginaFlotante.CoMenu, CoPagina = ItemPaginaFlotante.CoPagina })'>
+                                                        <div class='dropdown-inline'>@Html2.StateRow(ItemPaginaFlotante.CoEstReg ?? default)</div> @ItemPaginaFlotante.CoTipoPagina.GetText(ItemPaginaFlotante.NoOpcion, ItemPaginaFlotante.NoArea, ItemPaginaFlotante.NoControlador, ItemPaginaFlotante.NoAccion)
+                                                        @(new List<Button>() {
+                                                        new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, TxCommand="edit", CustomAtributes=new { CoModulo = ItemPaginaFlotante.CoModulo, CoMenu = ItemPaginaFlotante.CoMenu, CoPagina = ItemPaginaFlotante.CoPagina, CoPaginaPadre = ItemPaginaFlotante.CoPaginaPadre, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion  } },
+                                                        new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Check, TxCommand="state", CustomAtributes=new {  CoModulo = ItemPaginaFlotante.CoModulo, CoMenu = ItemPaginaFlotante.CoMenu, CoPagina = ItemPaginaFlotante.CoPagina, CoPaginaPadre = ItemPaginaFlotante.CoPaginaPadre, CoEstReg = ItemPaginaFlotante.CoEstReg} },
+                                                        new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, TxCommand="delete", CustomAtributes=new { CoModulo = ItemPaginaFlotante.CoModulo, CoMenu = ItemPaginaFlotante.CoMenu, CoPagina = ItemPaginaFlotante.CoPagina, CoPaginaPadre = ItemPaginaFlotante.CoPaginaPadre   } }
+                                              }.MenuRow("pagina"))
+                                                    </li>
+                                                }
+
+                                                @foreach (ServicioWebModel ItemServicioWeb in ItemSubPagina.ServicioWebCol.AsNotNull())
+                                                {
+                                                    <li data-jstree='{"icon":"@ItemServicioWeb.CoTipoPagina.GetIcono()" }' data-codigo='@Html2.Codigo(new {CoModulo = ItemServicioWeb.CoModulo, CoMenu = ItemServicioWeb.CoMenu, CoPagina = ItemServicioWeb.CoPagina })'>
+                                                        <div class='dropdown-inline'>@Html2.StateRow(ItemServicioWeb.CoEstReg ?? default)</div> @ItemServicioWeb.CoTipoPagina.GetText(ItemServicioWeb.NoOpcion, ItemServicioWeb.NoArea, ItemServicioWeb.NoControlador, ItemServicioWeb.NoAccion)
+                                                        @(new List<Button>() {
+                                                    new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, TxCommand="edit", CustomAtributes=new { CoModulo = ItemServicioWeb.CoModulo, CoMenu = ItemServicioWeb.CoMenu, CoPagina = ItemServicioWeb.CoPagina, CoPaginaPadre = ItemServicioWeb.CoPaginaPadre, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion  } },
+                                                    new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Check, TxCommand="state", CustomAtributes=new {  CoModulo = ItemServicioWeb.CoModulo, CoMenu = ItemServicioWeb.CoMenu, CoPagina = ItemServicioWeb.CoPagina, CoPaginaPadre = ItemServicioWeb.CoPaginaPadre, CoEstReg = ItemServicioWeb.CoEstReg} },
+                                                    new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, TxCommand="delete", CustomAtributes=new { CoModulo = ItemServicioWeb.CoModulo, CoMenu = ItemServicioWeb.CoMenu, CoPagina = ItemServicioWeb.CoPagina, CoPaginaPadre = ItemServicioWeb.CoPaginaPadre   } }
+                                          }.MenuRow("pagina"))
+                                                    </li>
+                                                }
+
+                                            </ul>
+                                        </li>
+                                    }
+                                </ul>
+
+                            </li>
+                        }
+                    </ul>
+
+                </li>
+                }
+
+
+
+            </ul>
+        </div>
+
+
+
+
+    </div>
+}
+
+
+@*@Glo.Paginador()*@

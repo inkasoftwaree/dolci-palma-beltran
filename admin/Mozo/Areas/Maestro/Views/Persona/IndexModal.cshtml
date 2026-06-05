@@ -1,0 +1,39 @@
+﻿@model PersonaModel
+@{
+    Layout = null;
+}
+
+<div class="subheader py-2 py-lg-4 subheader-solid position-static" id="kt_subheader">
+    <div class="container d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+        <div class="d-flex align-items-center flex-wrap mr-2">
+            <h3 class="text-dark font-weight-bold mt-2 mb-2 mr-5">
+                @Model.TxTitulo
+            </h3>
+            <span class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-5 bg-gray-200"></span>
+            @*new { CoEmpresa = Yo.CoEmpresa, CoModulo = Seleccion.CoModulo, CoTipoPersona = Seleccion.CoTipoPersona, TxTitulo = Seleccion.TxTitulo, IdCombo = IdCombo, IdContainer = IdContainer}*@
+            <div class="d-flex align-items-center" id="kt_subheader_search">
+                <form class="ml-5" id="FrmPersonaIndex" data-codigo='@Html2.Codigo(new { CoEmpresa = Model.CoEmpresa, CoModulo = Model.CoModulo, CoTipoPersona = Model.CoTipoPersona, IdContainer = Model.IdContainer, IdCombo = Model.IdCombo })'>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="input-icon input-icon-right">
+                                <input type="text" id="NoPersona" name="NoPersona" class="form-control" placeholder="Usuario ó nombre...">
+                                <span>
+                                    <i id="BtnPersonaBusca" class="flaticon2-search-1 icon-md text-hover-primary"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="d-flex flex-column-fluid">
+    <div id="DivPersona" class="container">
+    </div>
+</div>
+
+<script src="~/assets-custom/js/area/maestro/persona/persona.js" type="text/javascript"></script>
+<script type="text/javascript">
+    persona.init(1);
+</script>

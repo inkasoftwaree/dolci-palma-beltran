@@ -1,0 +1,21 @@
+﻿@model PerfilModel
+@{ Layout = null; }
+    <form class="form" data-codigo='@Html2.Codigo(new {CoModulo = Model.CoModulo, CoPerfil = Model.CoPerfil, CoEstadoPagina = Model.CoEstadoPagina })' id="FrmPerfilGetById">
+        <div class="card-body">
+            <div class='form-group row'>
+                <label class="col-md-3 col-form-label" for="NoModulo">Modulo</label>
+                <div class="col-md-9">
+                    <input type="text" class="form-control form-control-solid" readonly="readonly" value="@Model.NoModulo">
+                </div>
+            </div>
+            <div class='form-group row last'>
+                <label class="col-md-3 col-form-label" for="NoPerfil">Perfil</label>
+                <div class="col-md-9">
+                    <input type="text" class="form-control form-control-solid" asp-for="NoPerfil" required="required" />
+                </div>
+
+            </div>
+        </div>
+    </form>
+
+  

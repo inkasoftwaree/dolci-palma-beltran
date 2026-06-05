@@ -1,0 +1,8 @@
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.Comun.Helper\bin\Debug\netcoreapp3.1\Mozo.Comun.Helper.deps.json
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.Comun.Helper\bin\Debug\netcoreapp3.1\Mozo.Comun.Helper.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.Comun.Helper\bin\Debug\netcoreapp3.1\Mozo.Comun.Helper.pdb
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.Comun.Helper\obj\Debug\netcoreapp3.1\Mozo.Comun.Helper.AssemblyInfoInputs.cache
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.Comun.Helper\obj\Debug\netcoreapp3.1\Mozo.Comun.Helper.AssemblyInfo.cs
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.Comun.Helper\obj\Debug\netcoreapp3.1\Mozo.Comun.Helper.csproj.CoreCompileInputs.cache
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.Comun.Helper\obj\Debug\netcoreapp3.1\Mozo.Comun.Helper.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.Comun.Helper\obj\Debug\netcoreapp3.1\Mozo.Comun.Helper.pdb

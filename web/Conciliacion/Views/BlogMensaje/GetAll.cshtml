@@ -1,0 +1,39 @@
+﻿@model IEnumerable<BlogMensajeModel>
+@{
+    Layout = null;
+}
+
+
+    @foreach (BlogMensajeModel Item in Model)
+    {
+        <li class="comment">
+            <div class="comment-body">
+                <div class="comment-author vcard">
+                    <img class="avatar photo" src="@Url.Content("~/images/team/Empty.jpg")" alt="">
+                    <h3 class="name">@Item.NoPersona</h3>
+                </div>
+                <div class="comment-meta"> @Item.FeCre.FechaHora(EnuCommon.FormatoFecha.FechaYHora)</div>
+                <p>@Item.NoMensaje.</p>
+                <div class="reply"> <a href="#"  class="comment-reply-link disabled "><i class="fas fa-undo disabled"></i> Replay</a> </div>
+            </div>
+            <!-- sub comment block
+            <ol class="children">
+                <li class="comment odd parent">
+                    <div class="comment-body">
+                        <div class="comment-author vcard">
+                            <img class="avatar photo" src="images/team/2.jpg" alt="">
+                            <h3 class="name">Lindsey White</h3>
+                        </div>
+                        <div class="comment-meta"> Dec 27, 2020</div>
+                        <p>Quisque nec iaculis nibh. Suspendisse tempus orci nec enim maximus quis maximus quam suscipit. Fusce dignissim turpis eu neque vehicula condimentum. Morbi pretium orci sed elementum lacinia sapien leo facilisis quam quis elementum risus nulla consequat tellus. Sedturpis mi imperdiet eu lorem pellentesque sollicitudin malesuada arcu.</p>
+                        <div class="reply"> <a href="#" class="comment-reply-link"><i class="fas fa-undo"></i> Replay</a> </div>
+                    </div>
+                </li>
+            </ol>-->
+        </li>
+    }
+
+
+
+
+

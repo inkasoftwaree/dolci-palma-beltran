@@ -1,0 +1,108 @@
+@model NotificacionModel
+@{
+    ViewBag.Title = "Notificaciones";
+    Layout = null;
+}
+
+<div id="FrmNotificacionIndex" data-codigo='@Html2.Codigo(new { CoEmpresa = Model.CoEmpresa, CoExpediente = Model.CoExpediente, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo  })' class="d-flex flex-column-fluid">
+    <div id="DivNotificacion" class="container">
+    </div>
+</div>
+<script type="text/javascript">
+
+
+    (function (notificacion, $, undefined) {
+        notificacion.nameSpace = 'notificacion.';
+        //Private Property
+        let filterForm = $('#FrmNotificacionIndex').ToJson();
+
+        //Public Method
+        notificacion.init = function () {
+            // $('ul#TabExpediente').unbind('click').on('click',"a#BtnNuevoDocumento", notificacion.getById);
+            notificacion.getAll();
+        };
+
+        notificacion.getAll = function () {
+            let filter = $("#FrmNotificacionIndex").ToJson($(this).ToJson());
+            $(filter).getX({
+                url: 'Boga/Notificacion/GetAll', flLocal: true
+            }).done(function (d) {
+                $('#DivNotificacion').html(d);
+            }).always(function () {
+                $('#DivNotificacion > #TblNotificacion').tablaFuncional({ funcion: notificacion.nameSpace + 'getAll' });
+                $({
+                    idContainer: 'DivNotificacion', nameSpace: 'notificacion',
+                    list:
+                        [
+                            //{ command: 'state', function: 'updateState' },
+                            { command: 'delete', function: 'delete' }
+                        ]
+                }).confirm();
+                $('#DivNotificacion a[data-toggle="edit-notificacion"]').unbind("click").on('click', notificacion.getById);
+                $('#DivNotificacion .new-notificacion').unbind("click").on('click', notificacion.getById);
+            });
+        }
+
+        notificacion.getById = function () {
+            let filter = $("#FrmNotificacionIndex").ToJson($(this).ToJson());
+            $(filter).getX({
+                url: 'Boga/Notificacion/GetById', flLocal: true
+            }).done(function (d) {
+                let WinDocumento = new WinX({
+                    Id: 'Notificacion',
+                    Titulo: 'Notificación',
+                    Tamano: Mozo.LargoModal.Grande,
+                    IsVisibleHeader: 0,
+                    BotonGraba: {
+                        Funcion: notificacion.nameSpace + 'insertAndUpdate'
+                    }
+                }).Muestra(d);
+            }).always(function () {
+                $('#FrmNotificacionGet').validate(DefaultOptionValidate);
+                $('button[data-toggle="index-form"]').index();
+            });
+        };
+
+
+
+        notificacion.insertAndUpdate = function () {
+            if ($("#FrmNotificacionGet").valid()) {
+                let data = $("#FrmNotificacionGet").ToJson();
+                let NoArchivo = $("#FrmNotificacionGet a[id=NoArchivo]");
+                data.Archivo = $(NoArchivo).data('archivo');
+                $(data).postX({
+                    url: 'Boga/NotificacionApi/' + MZUtil.accion(data)
+                }).done(function (item) {
+                    notificacion.getById.call({ 'codigo': item });
+                    notificacion.getAll();
+                });
+            }
+        };
+
+        notificacion.delete = function (codigo) {
+            $(codigo).postX({
+                url: 'Boga/NotificacionApi/Delete'
+            }).always(notificacion.getAll());
+        };
+
+
+        //notificacion.updateState = function (codigo) {
+        //    $(codigo).postX({
+        //        url: 'Boga/NotificacionApi/UpdateState'
+        //    }).always(notificacion.getAll);
+        //};
+
+
+        notificacion.loadNotificacion = function (response) {
+            let NoArchivo = $("#FrmNotificacionGet a[id=NoArchivo]");
+            $(NoArchivo).html(response.Archivo.NoArchivoConExtension());
+            $(NoArchivo).data('archivo', response.Archivo);
+        };
+
+
+
+    }(window.notificacion = window.notificacion || {}, jQuery));
+
+    notificacion.init();
+
+</script>

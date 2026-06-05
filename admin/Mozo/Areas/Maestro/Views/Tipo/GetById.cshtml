@@ -1,0 +1,38 @@
+﻿@model TipoModel
+@{ Layout = null; }
+    <form class="form" data-codigo='@Html2.Codigo(new {CoEmpresa = Model.CoEmpresa, CoModulo = Model.CoModulo, CoGrupo = Model.CoGrupo, CoTipo = Model.CoTipo, CoGrupoPadre = Model.CoGrupoPadre, CoTipoPadre = Model.CoTipoPadre, CoEstadoPagina = Model.CoEstadoPagina })' id="FrmTipoGet">
+         <div class="card-body">
+
+            <div class='form-group row'>
+                <label class="col-md-3 col-form-label" for="NuOrden">Orden</label>
+                <div class="col-md-9">
+                    <input type="number" class="form-control form-control-solid" id="NuOrden" name="NuOrden" value="@Model.NuOrden" required="required" />
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class="col-md-3 col-form-label" for="NoTipo">Nombre</label>
+                <div class="col-md-9">
+                    <input type="text" class="form-control form-control-solid" id="NoTipo" name="NoTipo" value="@Model.NoTipo" required="required" />
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class="col-md-3 col-form-label" for="NoSigla">Sigla</label>
+                <div class="col-md-9">
+                    <input type="text" class="form-control form-control-solid" id="NoSigla" name="NoSigla" value="@Model.NoSigla" />
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class="col-md-3 col-form-label" for="NoSigla">Icono ó Imagen</label>
+                <div class="col-md-9">
+                    <input type="text" class="form-control form-control-solid" maxlength="30" id="NoIcono" name="NoIcono" value="@Model.NoIcono" />
+                </div>
+            </div>
+            <div class='form-group row last'>
+                <label class="col-md-3 col-form-label" for="NoSigla">Descripción</label>
+                <div class="col-md-9">
+                    <textarea asp-for="TxDescripcion" rows="4" style='overflow:hidden; overflow-wrap:break-word; resize:none; height:35px;' maxlength='500' class='form-control form-control-solid'></textarea>
+                </div>
+            </div>
+        </div>
+        </form>
+

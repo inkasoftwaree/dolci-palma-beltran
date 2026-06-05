@@ -1,0 +1,204 @@
+﻿@model SoporteModel
+@{
+    ViewBag.Title = "Consulta de Soportes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    GrupoSeleccionModel Grupo = (GrupoSeleccionModel)ViewBag.Grupo;
+}
+<div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
+    <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+        <div class="d-flex align-items-center flex-wrap mr-2">
+            <h3 class="text-dark font-weight-bold mt-2 mb-2 mr-5">
+                @Grupo.TxTitulo
+            </h3>
+            <span class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-5 bg-gray-200"></span>
+            <!--begin::Search Form-->
+            <div class="d-flex align-items-center" id="kt_subheader_search">
+                <form class="form ml-2" data-codigo='@Html2.Codigo(new { CoEmpresa = Yo.CoEmpresa, CoGrupo = Grupo.CoGrupo })' id="FrmSoporteConsultaIndex">
+                    <div class="card-body p-0 ">
+                        <div class="form-group form-control-sm row">
+                            <div class="col-4">
+                                <input type="date" asp-for="FeIngresoIni" class="form-control form-control-sm form-control-solid" placeholder="Fecha inicio" />
+                            </div>
+                            <div class="col-4">
+                                <input type="date" asp-for="FeIngresoFin" class="form-control form-control-sm form-control-solid" placeholder="Fecha final" />
+                            </div>
+                            <div class="col-3">
+                                <select id="CoEstReg" name="CoEstReg" data-type="int" class="form-control form-control-sm form-control-solid">
+                                    <option selected="selected" value="">Estado</option>
+                                    <option value="1">Cerrado</option>
+                                    <option value="0">Abierto</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group form-control-sm row">
+                            <div class="col-4">
+                                <select id="CoSubClasificacion" name="CoSubClasificacion" class="form-control form-control-sm form-control-solid" asp-items="@ViewBag.SubCategoriaCol">
+                                    <option value="" selected="selected">Categoria</option>
+                                </select>
+                            </div>
+                            <div class="col-5">
+                                <select id="CoEspecialista" name="CoEspecialista" data-type="int" class="form-control form-control-sm form-control-solid" asp-items="@ViewBag.EspecialistaCol">
+                                    <option selected="selected">Especialista</option>
+                                </select>
+                            </div>
+                            <div class="col-3">
+                                <div class="input-icon input-icon-right">
+                                    <input type="number" id="CoSoporte" name="CoSoporte" class="form-control form-control-sm form-control-solid" placeholder="Codigo soporte">
+                                    <span>
+                                        <i id="BtnSoporteBusca" class="flaticon2-search-1 icon-md text-hover-primary"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="d-flex- align-items-center flex-wrap mr-2 d-noner" id="kt_subheader_group_actions">
+            @*@Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Busca, TxValue = "Busca", HtmlAttributes = new { id = "BtnSoporteBusca" } })*@
+            @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Reporte, TxValue = "Exportar", HtmlAttributes = new { id = "BtnSoporteExportar" } })
+            @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Reporte, TxValue = "Estadistica", HtmlAttributes = new { id = "BtnSoporteEstadistica" } })
+
+        </div>
+    </div>
+</div>
+<div class="d-flex flex-column-fluid">
+    <div id="DivSoporteConsulta" class="container">
+    </div>
+</div>
+
+@section scripts {
+    <script type="text/javascript">
+        (function (soporteconsulta, $, undefined) {
+            soporteconsulta.nameSpace = 'soporteconsulta.';
+
+            soporteconsulta.init = function () {
+                //$('#BtnSoporteBusca').unbind('click').on('click', soporteconsulta.getAll);
+                $('#BtnSoporteExportar').unbind('click').on('click', soporteconsulta.getAllExportar);
+                $('#BtnSoporteEstadistica').unbind('click').on('click', soporteconsulta.getAllEstadistica);
+                $('#kt_body').removeClass('subheader-fixed');
+            };
+           
+
+            soporteconsulta.getAllExportar = function () {
+
+                //let pr = e.data;
+                //let data = $(this).data('codigo');
+                ////let data = JSON.parse(this.dataset.codigo);
+                //$(data).getF({
+                //    url: pr.url,
+                //}).then(resp => resp.json())
+                //    .then(json => {
+                //        let file = json.file;
+                //        let blob = b64toBlob(file.fileContents, file.contentType);
+                //        let urlBlob = window.URL.createObjectURL(blob);
+                //        let a = document.createElement('a');
+                //        a.style.display = 'none';
+                //        a.href = urlBlob;
+                //        a.download = file.fileDownloadName;
+                //        document.body.appendChild(a);
+                //        a.click();
+                //        window.URL.revokeObjectURL(urlBlob);
+                //    });
+
+
+
+                let filter = $("#FrmSoporteConsultaIndex").ToJson($(this).ToJson());
+                $(filter).getX({
+                    url: 'Soporte/Consulta/GetAllXls', flLocal: true,
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json"
+                }).done(function (json) {
+                    debugger
+                    let file = json.file;
+                    let blob = MZUtil.b64toBlob(file.fileContents, file.contentType);
+                    let urlBlob = window.URL.createObjectURL(blob);
+                    let a = document.createElement('a');
+                    a.style.display = 'none';
+                    a.href = urlBlob;
+                    a.download = file.fileDownloadName;
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(urlBlob);
+                });
+            }
+
+
+
+    @*GetsExportar = function () {
+        let CoEstReg = $('#CoEstReg').val();
+        let FeIngresoIni = $('#FeIngresoIni').val();
+        let CoClasificacionCoSubClasificacion = $('#CoClasificacionCoSubClasificacion').val();
+        let CoUsuarioAsignado = $('#CoUsuarioAsignado').val();
+        //window.location = '@Url2.Get("GetsExporta", "Consulta", "Soporte")?CoEstReg=' + CoEstReg + '&FeIngresoIni=' + FeIngresoIni + '&FeIngresoFin=' + FeIngresoFin + '&CoClasificacionCoSubClasificacion=' + CoClasificacionCoSubClasificacion + '&CoUsuarioAsignado=' + CoUsuarioAsignado;
+
+        window.open('@Url2.Get("GetsExporta", "Consulta", "Soporte")?CoEstReg=' + CoEstReg + '&FeIngresoIni=' + FeIngresoIni + '&FeIngresoFin=' + FeIngresoFin + '&CoClasificacionCoSubClasificacion=' + CoClasificacionCoSubClasificacion + '&CoUsuarioAsignado=' + CoUsuarioAsignado, '_blank');
+
+
+    }*@
+
+        @*GetsSoporte = function () {
+          let Filtro = $.extend({}, $("#FrmConsultaIndex").ToJson(), $(this).ToJson());
+        $.ajax({
+            url: '@Url2.Get("Gets", "Soporte", "Soporte")',
+            type: 'GET',
+            cache: false,
+            async: true,
+            data: Filtro,
+            success: function (data) {
+                $("#divSoporte").html(data);
+            },
+            complete: function () {
+                $('#TblConsulta').tablaFuncional({ funcion: 'GetsSoporte'});
+                $(".edita-soporte").click(GetSoporte);
+
+                                $('.infosoporte').on('mouseenter', function() {
+		$(this).popover('show');
+	});
+
+            }
+        });
+    }*@
+
+
+
+    @*GetSoporte = function () {
+        let Filtro = $(this).ToJson();
+        $.ajax({
+            url: '@Url2.Get("Get", "Consulta", "Soporte" )',
+            type: 'Get',
+            cache: false,
+            data: Filtro,
+            success: function (data) {
+                var Win = new WinX({
+                      Id:'Soporte',
+                      Titulo: 'Consulta Soporte',
+                      Tamano: Mozo.LargoModal.Grande
+                }).Muestra(data);
+
+            }
+        });
+    }*@
+
+
+            soporteconsulta.getAllEstadistica = function () {
+                let filter = $("#FrmSoporteConsultaIndex").ToJson($(this).ToJson());
+                $(filter).getX({
+                    url: 'Soporte/Consulta/GetAllEstadistica', flLocal: true
+                }).done(function (d) {
+                    $('#DivSoporteConsulta').html(d);
+                });
+            }
+
+
+ 
+
+
+        }(window.soporteconsulta = window.soporteconsulta || {}, jQuery));
+
+        soporteconsulta.init();
+
+    </script>
+
+}

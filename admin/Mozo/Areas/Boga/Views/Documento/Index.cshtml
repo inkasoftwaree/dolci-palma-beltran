@@ -1,0 +1,133 @@
+@model ExpedienteModel
+@{
+    ViewBag.Title = "Documentos";
+    Layout = null;
+}
+
+<div id="FrmDocumentoIndex" data-codigo='@Html2.Codigo(new { CoEmpresa = Model.CoEmpresa, CoExpediente = Model.CoExpediente, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo  })' class="d-flex flex-column-fluid">
+    <div id="DivDocumento" class="container">
+    </div>
+</div>
+<script type="text/javascript">
+
+
+    (function (documento, $, undefined) {
+        documento.nameSpace = 'documento.';
+        //Private Property
+        let filterForm = $('#FrmDocumentoIndex').ToJson();
+
+        //Public Method
+        documento.init = function () {
+            $('ul#TabExpediente').unbind('click').on('click',"a#BtnNuevoDocumento", documento.getById);
+            documento.getAll();
+        };
+
+        documento.getAll = function () {
+            let filter = $("#FrmDocumentoIndex").ToJson($(this).ToJson());
+            $(filter).getX({
+                url: 'Boga/Documento/GetAll', flLocal: true
+            }).done(function (d) {
+                $('#DivDocumento').html(d);
+            }).always(function () {
+                $('#DivDocumento > #TblDocumento').tablaFuncional({ funcion: documento.nameSpace + 'getAll' });
+                $({
+                    idContainer: 'DivDocumento', nameSpace: 'documento',
+                    list:
+                        [
+                            { command: 'state', function: 'updateState' },
+                            { command: 'delete', function: 'delete' }
+                        ]
+                }).confirm();
+                $('#DivDocumento a[data-toggle="edit-documento"]').unbind("click").on('click', documento.getById);
+            });
+        }
+
+        documento.getById = function () {
+            let filter = $("#FrmDocumentoIndex").ToJson($(this).ToJson());
+            $(filter).getX({
+                url: 'Boga/Documento/GetById', flLocal: true
+            }).done(function (d) {
+                let WinDocumento = new WinX({
+                    Id: 'Documento',
+                    Titulo: 'Documento',
+                    Tamano: Mozo.LargoModal.Grande,
+                    IsVisibleHeader: 0,
+                    BotonGraba: {
+                        Funcion: documento.nameSpace + 'insertAndUpdate'
+                    }
+                }).Muestra(d);
+            }).always(function () {
+                $('form#FrmDocumentoGet').validate(DefaultOptionValidate);
+                $('form#FrmDocumentoGet').unbind('change').on('change', "select#CoTipoDocumento", documento.getLastDocumento);
+                $('button[data-toggle="index-form"]').index();
+            });
+        };
+
+
+
+        documento.insertAndUpdate = function () {
+            if ($("#FrmDocumentoGet").valid()) {
+                let data = $("#FrmDocumentoGet").ToJson();
+                let NoArchivo = $("#FrmDocumentoGet a[id=NoArchivo]");
+                data.Archivo = $(NoArchivo).data('archivo');
+                $(data).postX({
+                    url: 'Boga/DocumentoApi/' + MZUtil.accion(data)
+                }).done(function (item) {                  
+                        documento.getById.call({ 'codigo': item });
+                        documento.getAll();
+                });
+            }
+        };
+
+        documento.delete = function (codigo) {
+            $(codigo).postX({
+                url: 'Boga/DocumentoApi/Delete'
+            }).always(documento.getAll());
+        };
+
+
+        documento.updateState = function (codigo) {
+            $(codigo).postX({
+                url: 'Boga/DocumentoApi/UpdateState'
+            }).always(documento.getAll);
+        };
+
+
+        @*documento.loadAreaEstudio = function () {
+            let CoAreaEstudio = $("#FrmBlogGet select[id=CoAreaEstudio]");
+            $(CoAreaEstudio).empty();
+            $(CoAreaEstudio).append('<option>Area estudio..</option>');
+            $({ CoEmpresa: @Yoo.CoEmpresa, CoModulo: @EnuSeguridad.CoModulo.Empresa, CoGrupo: @EnuMaestro.Tipo.Empresa.Servicios }).postX({
+                url: 'Maestro/TipoApi/GetAllActivo',
+            }).done(function (result) {
+                $.each(result.data, function (i, Item) {
+                    $(CoAreaEstudio).append("<option value=" + Item.CoTipo + ">" + Item.NoTipo + "</option>");
+                });
+            });
+        };*@
+
+        documento.getLastDocumento = function () {
+            let data = $('#FrmDocumentoGet').ToJson();
+            $(data).getX({
+                url: 'Boga/DocumentoApi/GetLastDocumento'
+            }).done(function (item) {
+                $("#FrmDocumentoGet input[id=NuDocumento]").val(item.NuDocumento);
+            });
+        };
+
+
+
+        documento.loadDocumento = function (response) {
+            let NoArchivo = $("#FrmDocumentoGet a[id=NoArchivo]");
+            debugger
+            $(NoArchivo).html(response.Archivo.NoArchivoConExtension());
+            $(NoArchivo).data('archivo', response.Archivo);
+        };
+
+
+
+    }(window.documento = window.documento || {}, jQuery));
+
+   documento.init();
+
+</script>

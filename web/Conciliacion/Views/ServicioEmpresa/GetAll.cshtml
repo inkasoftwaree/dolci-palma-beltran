@@ -1,0 +1,30 @@
+﻿@model IEnumerable<TipoPadreModel>
+@{
+
+    Layout = null;
+}
+
+<!-- Blog -->
+
+<ul>
+    @foreach (TipoPadreModel Item in Model)
+    {
+        <li type="square">
+            <h6>@Item.NoTipo</h6>
+            <ol>
+
+                @foreach (TipoModel ItemHijo in Item.TipoCol)
+                {
+                    <li><a class="tipo-servicio" href="#" data-codigo='@Html2.Codigo(new {CoAreaEstudio = ItemHijo.CoSubTipo })'>@ItemHijo.NoSubTipo</a></li>
+                }
+
+
+
+            </ol>
+
+        </li>
+
+
+    }
+
+</ul>

@@ -1,0 +1,89 @@
+@model HorarioModel
+@{
+    Layout = null;
+}
+
+    <form class="form" id='FrmHorarioIndex' data-codigo='@Html2.Codigo(new {CoEmpresa = Model.CoEmpresa})'>
+        <div id="DivHorario" class="card-body">
+        </div>
+    </form>
+
+
+
+
+
+
+    <script type="text/javascript">
+
+        (function (horario, $, undefined) {
+            horario.nameSpace = 'horario.';
+
+
+            horario.getAll = function () {
+                let filter = $("#FrmHorarioIndex").ToJson($(this).ToJson());
+                $(filter).getX({
+                    url: 'Empresa/Horario/GetAll', flLocal: true
+                }).done(function (d) {
+                    $('#DivHorario').html(d);
+                }).always(function () {
+                    $('#DivHorario > #TblHorario').tablaFuncional({ funcion: horario.nameSpace + 'getAll' });
+                    $({
+                        idContainer: 'DivHorario', nameSpace: 'horario',
+                        list:
+                            [
+                                //{ command: 'state', function: 'updateState' },
+                                { command: 'delete', function: 'delete' }
+                            ]
+                    }).confirm();
+                    $('#DivHorario a[data-toggle="edit-horario"]').unbind("click").on('click', horario.getById);
+                    $('#BtnNuevoHorario').unbind('click').on('click', horario.getById);
+                });
+            }
+
+            horario.getById = function () {
+                let filter = $("#FrmHorarioIndex").ToJson($(this).ToJson());
+                $(filter).getX({
+                    url: 'Empresa/Horario/GetById', flLocal: true
+                }).done(function (d) {
+                    let WinHorario = new WinX({
+                        Id: 'Horario',
+                        Titulo: 'Horario',
+                        BotonGraba: {
+                            Funcion: horario.nameSpace + 'insertAndUpdate'
+                        }
+                    }).Muestra(d);
+                }).always(function () {
+                    $('#FrmHorarioGet').validate(DefaultOptionValidate);
+                });
+            };
+
+
+            cliente.delete = function () {
+                $($(this).get(0)).postX({
+                    url: 'Empresa/HorarioApi/Delete'
+                }).always(horario.getAll);
+            };
+
+
+            horario.insertAndUpdate = function () {
+                if ($("#FrmHorarioGet").valid()) {
+                    let data = $("#FrmHorarioGet").ToJson();
+                    $(data).postX({
+                        url: 'Empresa/HorarioApi/' + MZUtil.accion(data)
+                    }).done(function (item) {
+                        horario.getById.call({ 'codigo': item });
+                        horario.getAll();
+                    });
+                }
+            };
+
+            horario.init = function () {
+                horario.getAll();
+            };
+
+
+        }(window.horario = window.horario || {}, jQuery));
+
+        horario.init();
+
+    </script>

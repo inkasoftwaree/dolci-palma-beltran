@@ -1,0 +1,87 @@
+﻿@model IEnumerable<TipoModel>
+@{
+    Layout = null;
+    TipoModel Grupo = Model.FirstOrDefault();
+}
+
+
+@if (Model.Count() > 0)
+{
+
+        
+        <div  @Glo.PagerId("TblTipo")  class="row d-none d-md-flex d-lg-flex d-xl-flex div-table-cell-head">
+            <div class="col-md-1">Orden</div>
+
+            @if (Grupo.CoGrupoPadre > 0)
+            {
+                <div class="col-md-5">Nombre</div>
+                <div class="col-md-2">Sigla</div>
+                <div class="col-md-1">#Items</div>
+            }
+            else
+            {
+                <div class="col-md-6">Nombre</div>
+                <div class="col-md-2">Sigla</div>
+            }
+
+
+            <div class="col-md-3">Opciones</div>
+        </div>
+
+        @foreach (TipoModel Item in Model)
+        {
+        <div class="row div-table-cell-body" scope="row">
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Orden</div>
+            <div class="col-9 col-sm-9 col-md-1 text-center ">@Item.NuOrden</div>
+
+            @if (Grupo.CoGrupoPadre > 0)
+            {
+                <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">Nombre</div>
+                <div class="col-9 col-sm-9 col-md-5 text-left">@Html2.StateRow(Item.CoEstReg) @Item.NoTipo</div>
+
+                <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">Sigla</div>
+                <div class="col-9 col-sm-9 col-md-2 text-left">@Item.NoSigla</div>
+
+                <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">#Items</div>
+                <div class="col-9 col-sm-9 col-md-1 text-left">@Item.QtHijo</div>
+            }
+            else
+            {
+                <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">Nombre</div>
+                <div class="col-9 col-sm-9 col-md-6 text-left">@Html2.StateRow(Item.CoEstReg) @Item.NoTipo</div>
+
+                <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">Sigla</div>
+                <div class="col-9 col-sm-9 col-md-2 text-left">@Item.NoSigla</div>
+            }
+
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-sm-3 col-3 div-table-cell-head-left">Opciones</div>
+            <div class="col-sm-9 col-9 col-md-3 text-center">
+
+
+                @*@Html2.MenuRow(new List<Button>() {
+                       new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, CoSize=EnuCommon.Size.Icon, TxCommand="edita-tipo", CustomAtributes=new { CoEmpresa = Item.CoEmpresa, CoGrupo = Item.CoGrupo, CoTipo = Item.CoTipo, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion} },
+                       new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Check, CoSize=EnuCommon.Size.Icon,TxCommand="activa-tipo", CustomAtributes=new { CoEmpresa = Item.CoEmpresa, CoGrupo = Item.CoGrupo, CoTipo = Item.CoTipo, CoEstReg = Item.CoEstReg } },
+                       new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, CoSize=EnuCommon.Size.Icon, TxCommand="elimina-tipo", CustomAtributes=new { CoEmpresa = Item.CoEmpresa, CoGrupo = Item.CoGrupo, CoTipo = Item.CoTipo } }
+                }, "empresa")*@
+
+                @(new List<Button>() {
+                           new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, CoSize=EnuCommon.Size.Icon, TxCommand="edit", CustomAtributes=new { CoEmpresa = Item.CoEmpresa, CoGrupo = Item.CoGrupo, CoTipo = Item.CoTipo, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion} },
+                           new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Check, CoSize=EnuCommon.Size.Icon,TxCommand="state", CustomAtributes=new { CoEmpresa = Item.CoEmpresa, CoGrupo = Item.CoGrupo, CoTipo = Item.CoTipo, CoEstReg = Item.CoEstReg } },
+                           new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, CoSize=EnuCommon.Size.Icon, TxCommand="delete", CustomAtributes=new { CoEmpresa = Item.CoEmpresa, CoGrupo = Item.CoGrupo, CoTipo = Item.CoTipo } }
+                    }.MenuRow("tipo"))
+
+
+                @if (Item.CoGrupoPadre > 0)
+                {
+                    @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Busca, CoSize = EnuCommon.Size.Icon, TxCommand = "ver-subtipo", CustomAtributes = new { CoEmpresa = Item.CoEmpresa, CoModulo = Item.CoModulo, CoGrupoPadre = Item.CoGrupo, CoTipoPadre = Item.CoTipo, CoGrupo = Item.CoGrupoPadre } })
+                }
+
+
+            </div>
+        </div>
+        }
+
+ 
+
+}
+@Glo.Pager()

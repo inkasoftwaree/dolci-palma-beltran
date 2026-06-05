@@ -1,0 +1,164 @@
+﻿@model Tuple<IEnumerable<TipoPadreModel>, IEnumerable<BlogModel>>
+@{
+    ViewData["Title"] = "Blog";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    IEnumerable<TipoPadreModel> CategoriaCol = Model.Item1;
+    IEnumerable<BlogModel> BlogCol = Model.Item2;
+
+    //int? NuPageSizeCurrent = 0;
+    //int? NuPageIndex = 0;
+    //if (Model.Count() > 0)
+    //{
+    //    NuPageSizeCurrent = Model[0].NuPageSizeCurrent();
+    //    NuPageIndex = Model[0].NuPageIndex;
+    //}
+
+}
+
+<!-- Blog -->
+<div class="boga-blog">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12 mb-40 animate-box" data-animate-effect="fadeInLeft">
+                <span class="heading-meta">Nuestros Blog</span>
+                <h2 class="boga-heading">Noticias destacadas</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div id="DivBlog" class="col-md-8 animate-box" data-animate-effect="fadeInLeft">
+
+                @*<div class="row">
+                        <div class="col-md-12">
+                            <ul class="boga-pagination-wrap text-center">
+                                <li><a href="blog.html#"><i class="fa fa-angle-left"></i></a></li>
+                                @for (int NuPage = 0; NuPage < NuPageSizeCurrent; NuPage++)
+                                {
+                                    <li><a href="@Url2.Get("Index","Blog", new BlogModel() {NuPageIndex = NuPage })" @(NuPage == NuPageIndex?"class=active":"") >@(NuPage + 1)</a></li>
+                                }
+                                <li><a href="blog.html#"><i class="fa fa-angle-right"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>*@
+            </div>
+            <!-- Sidebar -->
+            <div class="col-md-4 animate-box" data-animate-effect="fadeInLeft">
+                <div class="boga-sidebar-part">
+                    <div class="boga-sidebar-block boga-sidebar-block-search">
+                        <form class="boga-sidebar-search-form" id="FrmBlogIndex" method="get">
+                            <input type="text" name="NoTitulo" id="NoTitulo" class="form-control search-field" placeholder="Buscar...">
+                            <button type="button" id="BtnBuscaBlog" class="fa fa-search boga-sidebar-search-submit"></button>
+                        </form>
+                    </div>
+                    <div class="boga-sidebar-block boga-sidebar-block-categories">
+                        <div class="boga-sidebar-block-title"> Categorias </div>
+                        @foreach (TipoPadreModel Item in CategoriaCol)
+                        {
+                            <h6>@Item.NoTipo</h6>
+                            <div class="boga-sidebar-block-content">
+
+                                @*<a href="#">@Item.NoTipo</a>*@
+                                <ul class="ul1">
+                                    @foreach (TipoModel ItemHijo in Item.TipoCol)
+                                    {
+                                        <li><a class="tipo-servicio" href="#" data-codigo='@Html2.Codigo(new {CoAreaEstudio = ItemHijo.CoSubTipo })'>@ItemHijo.NoSubTipo</a></li>
+                                    }
+
+                                </ul>
+                            </div>
+                        }
+                    </div>
+                    <div class="boga-sidebar-block boga-sidebar-block-latest-posts">
+                        <div class="boga-sidebar-block-title"> Ultimos </div>
+                        <div class="boga-sidebar-block-content">
+                            @foreach (BlogModel Item in BlogCol)
+                            {
+                                <div class="latest">
+                                    <a href="@Url2.Get("GetById","Blog", new BlogModel() { CoEmpresa = Yoo.CoEmpresa, CoBlog = Item.CoBlog })" class="clearfix">
+                                        <div class="txt1">@Item.NoTitulo</div>
+                                        <div class="txt2">@Item.FeBlog.FechaHora()</div>
+                                    </a>
+                                </div>
+
+                            }
+                        </div>
+                    </div>
+                    <div class="boga-sidebar-block boga-sidebar-block-tags">
+                        <div class="boga-sidebar-block-title"> Tags </div>
+                        <div class="boga-sidebar-block-content">
+                            <ul id="UlTipoServicio" class="tags clearfix">
+                                @foreach (TipoPadreModel Item in CategoriaCol)
+                                {
+                                    <li><a class="tag-servicio" data-codigo='@Html2.Codigo(new {CoAreaEstudio = Item.CoTipo })' href="#">@Item.NoTipo</a></li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script type="text/javascript">
+
+
+
+    (function (blog, $, undefined) {
+        blog.nameSpace = 'blog.';
+        //Private Property
+        let FilterForm = $('#FrmBlogIndex').ToJson();
+
+        //Public Method
+        blog.init = function () {
+            $('.tipo-servicio').unbind('click').on('click', blog.getAllPorTipoServicio);
+            $('#BtnBuscaBlog').unbind('click').on('click', blog.getAllPorTitulo);
+
+            blog.getAll();
+        };
+
+
+        blog.getAllPorTitulo = function () {
+            debugger
+            $('.tipo-servicio').removeClass("active");
+
+            let filter = $("#FrmBlogIndex").ToJson();
+            filter.NoTitulo = $("#FrmBlogIndex input[id=NoTitulo]").val();
+            filter.CoAreaEstudio = null;
+            $("#FrmBlogIndex").data("codigo", filter);
+
+            blog.getAll();
+        };
+
+        blog.getAllPorTipoServicio = function () {
+            let filter = $(this).data("codigo");
+            let filterForm = $("#FrmBlogIndex").ToJson();
+            filterForm.CoAreaEstudio = filter.CoAreaEstudio;
+            $("#FrmBlogIndex").data("codigo", filterForm);
+            $('.tipo-servicio').removeClass("active");
+            $(this).addClass("active");
+            blog.getAll();
+        };
+
+
+
+        blog.getAll = function () {
+            let filter = $("#FrmBlogIndex").ToJson($(this).ToJson());
+            $(filter).getX({
+                url: "@Url2.Get("GetAll", "Blog")"
+            }).done(function (d) {
+                $('#DivBlog').html(d);
+            }).always(function () {
+                $('#TblBlog').tablaFuncional({ idTabla: 'TblBlog', funcion: blog.nameSpace + 'getAll'});
+            });
+        }
+
+
+
+    }(window.blog = window.blog || {}, jQuery));
+
+   blog.init();
+
+    </script>
+}

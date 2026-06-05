@@ -1,0 +1,99 @@
+﻿@model IEnumerable<SoporteModel>
+
+@{
+    Layout = null;
+    int RowIndex = 0;
+}
+
+@if (Model.Count() > 0)
+{
+    <div @Glo.PagerId("TblSoporte") class="row d-none d-md-flex d-lg-flex d-xl-flex div-table-cell-head">
+        <div class="col-md-1">N</div>
+        <div class="col-md-2">Ingreso / Duración</div>
+        <div class="col-md-3">Clasificación / Usu Atendido</div>
+        <div class="col-md-5">Detalle</div>
+        <div class="col-md-1">Opciones</div>
+    </div>
+    foreach (SoporteModel Item in Model)
+    {
+        RowIndex = RowIndex + 1;
+<div class="row div-table-cell-body" scope="row">
+    <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">N°</div>
+    <div class="col-9 col-sm-9 col-md-1 text-center ">
+        @RowIndex <i @(Item.CoEstReg == 1 ? Html.Raw("title='Cerrado' class='la la-lock success'") : Html.Raw("title='Abierto' class='la la-lock-open'"))>  @Item.CoSoporte.CerosIzquierda(4) </i>
+    </div>
+    <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">Fecha/Duración</div>
+    <div class="col-9 col-sm-9 col-md-2 text-left">
+        <div class="row">
+            <div class="col-md-12 col-12 col-sm-12"><i class="fa fa-calendar"></i> @Item.FeIngreso.FechaHora()</div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-12 col-sm-12"><i class="fa fa-clock-o"></i> @Item.NoDuracion</div>
+        </div>
+    </div>
+    <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">Clasificación / Usu Atendido</div>
+    <div class="col-9 col-sm-9 col-md-3 text-left">
+        <div class="row">
+            <div class="col-md-12 col-12 col-sm-12"><i class="fa fa-tags"></i> 
+                <span class="text-bold-600">@string.Concat(Item.NoClasificacion, "-", Item.NoSubClasificacion) @(Item.FeLimite.NoNulo() & Item.CoEstReg == 0 ? Html.Raw("<span class='danger' >Limite: " + Item.FeLimite.FechaHora() + "</span>") : Html.Raw(""))</span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-12 col-sm-12"><i class="fa fa-user"></i> @string.Concat(Item.NoUsuarioAtendido, " (", Item.NoArea, ") / ") <span class="text-muted">@Item.NoUsuarioAsignado</span></div>
+        </div>
+    </div>
+
+
+    <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">Detalle</div>
+    <div class="col-9 col-sm-9 col-md-5 text-left">
+        <div class="row">
+            <div class="col-md-1 col-2 col-sm-2"><i class="fa fa-chevron-right"></i></div>
+            <div class="col-md-10 col-8 col-sm-8">
+                @Item.TxProblema
+                @if (Item.NoExtension != null)
+                {
+                    <button type="button" data-codigo='@Html2.Codigo(new {CoEmpresa = Item.CoEmpresa, CoSoporte =  Item.CoSoporte})' data-toggle="BtnSoporteAdjunto"  title="Adjunto" class="btn btn-outline-secondary btn-icon">
+                        <i class="@Item.NoExtension.Minuscula()"></i>
+                    </button>
+                }
+            </div>
+            <div class="col-md-1 col-2 col-sm-2">
+                @if (@Item.TxSoporte.NoNulo()) {
+                    <i data-toggle="popover" data-content="@Item.TxSoporte" data-original-title="" data-trigger="hover" class="ft-info info infosoporte"></i>
+                }
+            </div>
+        </div>
+        @foreach (SeguimientoModel Seguimiento in Item.SeguimientoCol)
+        {
+            <div class="row">
+                <div class="col-md-1 col-2 col-sm-2"></div>
+                <div class="col-md-1 col-2 col-sm-2"><i class="fa fa-chevron-right"></i></div>
+                <div class="col-md-9 col-6 col-sm-6">
+                    @string.Concat(Seguimiento.TxSeguimiento, " (", Seguimiento.NoDuracion, ")")
+                    @if (Seguimiento.NoExtension != null)
+                    {
+                        <button type="button" data-codigo='@Html2.Codigo(new {CoEmpresa = Seguimiento.CoEmpresa, CoSoporte =  Seguimiento.CoSoporte, CoSeguimiento = Seguimiento.CoSeguimiento})' data-toggle="BtnSeguimientoAdjunto" title="Adjunto" class="btn btn-sm btn-outline-secondary btn-icon">
+                            <i class="@Item.NoExtension.Minuscula()"></i>
+                       </button>
+
+                    }
+                </div>
+                <div class="col-md-1 col-2 col-sm-2">
+                    @if (Seguimiento.TxSoporte.NoNulo())
+                    {
+                        <i data-toggle="popover" data-content="@Seguimiento.TxSoporte" data-original-title="" data-trigger="hover" class="ft-info info infosoporte"></i>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+    <div class="d-md-none d-lg-none d-xl-none d-sm-block col-sm-3 col-3 div-table-cell-head-left">Opciones</div>
+    <div class="col-sm-9 col-9 col-md-1">
+        @(new List<Button>() {
+                           new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, CoSize=EnuCommon.Size.Icon, TxCommand="edit", CustomAtributes=new { CoEmpresa = Item.CoEmpresa, CoGrupo = Item.CoGrupo, CoSoporte = Item.CoSoporte, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion} }                          
+                    }.MenuRow("soporte"))
+    </div>
+</div>
+    }
+}
+@Glo.Pager()

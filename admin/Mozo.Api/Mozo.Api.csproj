@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Helper\Yo.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mozo.AppBoga.Interface\Mozo.AppBoga.Interface.csproj" />
+    <ProjectReference Include="..\Mozo.AppBoga\Mozo.AppBoga.csproj" />
+    <ProjectReference Include="..\Mozo.AppEmpresa.Interface\Mozo.AppEmpresa.Interface.csproj" />
+    <ProjectReference Include="..\Mozo.AppEmpresa\Mozo.AppEmpresa.csproj" />
+    <ProjectReference Include="..\Mozo.AppLogin.Interface\Mozo.AppLogin.Interface.csproj" />
+    <ProjectReference Include="..\Mozo.AppLogin\Mozo.AppLogin.csproj" />
+    <ProjectReference Include="..\Mozo.AppMaestro.Interface\Mozo.AppMaestro.Interface.csproj" />
+    <ProjectReference Include="..\Mozo.AppMaestro\Mozo.AppMaestro.csproj" />
+    <ProjectReference Include="..\Mozo.AppSeguridad.Interface\Mozo.AppSeguridad.Interface.csproj" />
+    <ProjectReference Include="..\Mozo.AppSeguridad\Mozo.AppSeguridad.csproj" />
+    <ProjectReference Include="..\Mozo.AppSoporte.Interface\Mozo.AppSoporte.Interface.csproj" />
+    <ProjectReference Include="..\Mozo.AppSoporte\Mozo.AppSoporte.csproj" />
+    <ProjectReference Include="..\Mozo.CrossCuttingBoga\Mozo.CrossCuttingBoga.csproj" />
+    <ProjectReference Include="..\Mozo.CrossCuttingEmpresa\Mozo.CrossCuttingEmpresa.csproj" />
+    <ProjectReference Include="..\Mozo.CrossCuttingLogin\Mozo.CrossCuttingLogin.csproj" />
+    <ProjectReference Include="..\Mozo.CrossCuttingSeguridad\Mozo.CrossCuttingSeguridad.csproj" />
+    <ProjectReference Include="..\Mozo.CrossCuttingSoporte\Mozo.CrossCuttingSoporte.csproj" />
+    <ProjectReference Include="..\Mozo.CrossCutting\Mozo.CrossCuttingMaestro.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Filter\" />
+    <Folder Include=".config\" />
+    <Folder Include="Temporal\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="7.0.2" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="3.1.8" />
+    <PackageReference Include="NLog" Version="4.7.5" />
+  </ItemGroup>
+
+
+</Project>

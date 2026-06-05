@@ -1,0 +1,3 @@
+D:\Desarrollo\CentroConciliacion\Conciliacion\Mozo.CrossCuttingEmpresa\obj\Debug\netcoreapp2.2\Mozo.CrossCuttingEmpresa.csproj.CoreCompileInputs.cache
+D:\Desarrollo\CentroConciliacion\Conciliacion\Mozo.CrossCuttingEmpresa\obj\Debug\netcoreapp2.2\Mozo.CrossCuttingEmpresa.AssemblyInfoInputs.cache
+D:\Desarrollo\CentroConciliacion\Conciliacion\Mozo.CrossCuttingEmpresa\obj\Debug\netcoreapp2.2\Mozo.CrossCuttingEmpresa.AssemblyInfo.cs

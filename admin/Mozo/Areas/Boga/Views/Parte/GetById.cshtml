@@ -1,0 +1,39 @@
+@model ParteModel
+@{ Layout = null;
+    //string NoDisabled = Model.CoEstadoPagina == EnuCommon.CoEstadoPagina.Edicion ? NoDisabled= "disabled" : NoDisabled = null;
+}
+
+<form class='form' id='FrmParteGet' data-codigo='@Html2.Codigo(new {CoEmpresa = Model.CoEmpresa, CoExpediente = Model.CoExpediente, CoParte = Model.CoParte, CoEstadoPagina = Model.CoEstadoPagina })'>
+    <div class='card-body'>
+        <div class='form-group row'>
+            <label class='col-md-2 col-form-label' for='NuOrden'>Orden</label>
+            <div class="col-md-2">
+                <input type='number' class='form-control form-control-solid' asp-for="NuOrden" required='required' />
+            </div>
+            <label class='col-md-2 col-form-label' for='CoTipoParte'>Tipo</label>
+            <div class="col-md-6">
+                <select asp-for="CoTipoParte" data-type="int" class="form-control form-control-solid" asp-items="@ViewBag.TipoParteCol" required='required'>
+                    <option value="" selected="selected">Tipo parte..</option>
+                </select>
+            </div>
+        </div>
+     
+        <div class='form-group row'>
+            <label class='col-md-2 col-form-label' for='CoPersona'>
+                Parte
+            </label>
+            <div class="col-md-10">
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        @EnuTipoGeneral.TipoPersona.Boga.Parte.ButtonIndex("#FrmParteGet select[id=CoPersona]")
+                    </div>
+                    <select asp-for="CoPersona" data-type="int" class="form-control form-control-solid" asp-items="@ViewBag.PersonaCol" required='required'>
+                        <option value="" selected="selected">Parte ...</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</form>

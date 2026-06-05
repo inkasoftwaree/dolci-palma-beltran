@@ -1,0 +1,84 @@
+﻿@model IEnumerable<EmpresaModel>
+@{
+    Layout = null;
+}
+
+@if (Model.Count() > 0)
+{
+    <div @Glo.PagerId("TblEmpresa") class='row'>
+
+        @foreach (EmpresaModel Item in Model)
+        {
+            <!--begin::Column-->
+            <div class="col-xl-4 col-lg-6 col-md-6 col-sm-6">
+                <!--begin::Card-->
+                <div class="card card-custom gutter-b card-stretch">
+                    <!--begin::Body-->
+                    <div class="card-body text-center pt-4">
+                        <!--begin::Toolbar-->
+                        <div class="d-flex justify-content-end">
+
+                            @(new List<Button>() {
+                              new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, CoSize=EnuCommon.Size.Icon, TxCommand="edit", CustomAtributes=new {CoEmpresa =Item.CoEmpresa, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion} },
+                              new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Check, CoSize=EnuCommon.Size.Icon,TxCommand="state", CustomAtributes=new {CoEmpresa =Item.CoEmpresa,  CoEstReg = Item.CoEstReg } },
+                              new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, CoSize=EnuCommon.Size.Icon, TxCommand="delete", CustomAtributes=new {CoEmpresa =Item.CoEmpresa} }                             
+                              }.MenuRow("empresa"))
+
+                        </div>
+                        <!--end::Toolbar-->
+                        <!--begin::User-->
+                        <div class="mt-7">
+                            <div class="symbol symbol-circle symbol-lg-90">
+                                <img onclick="VerZoomImage(this);" class="load-img-empresa" data-codigo='@Html2.Codigo(new {CoEmpresa =  Item.CoEmpresa})' data-config='@Html2.Codigo(new {url = "Maestro/EmpresaApi/GetByIdArchivo" })' alt="Logo" />
+                            </div>
+                        </div>
+                        <!--end::User-->
+                        <!--begin::Name-->
+                        <div class="my-4">
+                            <a href="#" title="@string.Concat("CoEmpresa: ",Item.CoEmpresa)" class="text-dark font-weight-bold text-hover-primary font-size-h4">@Item.NoEmpresa</a>
+                        </div>
+                        <!--end::Name-->
+                        <!--begin::Label-->
+                        <span class="btn btn-text btn-light-@(Item.CoEstReg==1?"success":"danger")  btn-sm font-weight-bold">@(Item.CoEstReg==1?"Activo":"Inactivo")</span>
+
+                        <div class="card-body pt-5 text-left">
+                            <ul class="list-unstyled">
+
+                                @foreach (EmpresaModuloModel ModuloEmpresa in Item.EmpresaModuloCol.AsNotNull())
+                                {
+
+                                    <li>
+                                        <span class="svg-icon svg-icon-primary svg-icon-2x">
+                                            <!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\General\Settings#3.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                    <rect x="0" y="0" width="24" height="24" />
+                                                    <rect fill="#000000" opacity="0.3" x="2" y="6" width="21" height="12" rx="6" />
+                                                    <circle fill="#000000" cx="17" cy="12" r="4" />
+                                                </g>
+                                            </svg><!--end::Svg Icon-->
+                                        </span>
+                                        <a href="#" class="font-weight-bold text-dark-75 text-hover-primary font-size-lg mb-1">@ModuloEmpresa.NoModulo</a><br />
+                                        <span style="padding-left:2em" class="text-muted font-weight-bold"> @ModuloEmpresa.NoModuloDescripcion</span>
+
+
+                                    </li>
+
+
+                                }
+
+                            </ul>
+                        </div>
+
+
+                    </div>
+                    <!--end::Body-->
+                </div>
+                <!--end::Card-->
+            </div>
+            <!--end::Column-->
+        }
+
+    </div>
+
+}
+@Glo.Pager()

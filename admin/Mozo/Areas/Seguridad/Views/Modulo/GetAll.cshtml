@@ -1,0 +1,52 @@
+﻿@model IEnumerable<ModuloModel>
+
+@{
+    Layout = null;
+}
+
+@if (Model.Count() > 0)
+{
+
+    <div @Glo.PagerId("tblModulo") class="row d-none d-md-flex d-lg-flex d-xl-flex div-table-cell-head">
+        <div class="col-md-1">Orden</div>
+        <div class="col-md-1">ID</div>
+        <div class="col-md-3">Módulo</div>
+        <div class="col-md-2">Área</div>
+        <div class="col-md-2">¿Es Área?</div>
+        <div class="col-md-3">Opciones</div>
+    </div>
+    @foreach (ModuloModel Item in Model)
+    {
+
+        <div class="row div-table-cell-body" scope="row">
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Orden</div>
+            <div class="col-9 col-sm-9 col-md-1 text-center ">@Item.NuOrden @Html2.StateRow(Item.CoEstReg ?? default)</div>
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">ID</div>
+            <div class="col-9 col-sm-9 col-md-1 text-left">@Item.CoModulo</div>
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">Módulo</div>
+            <div class="col-9 col-sm-9 col-md-3">
+                <i class="@Item.NoIcono text-info" ></i>
+                @Item.NoModulo
+            </div>
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">Área</div>
+            <div class="col-9 col-sm-9 col-md-2 text-left">@Item.NoArea</div>
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">¿Es Área?</div>
+            <div class="col-9 col-sm-9 col-md-2 text-left">@(Item.FlArea ==1?"Si":"No")</div>
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-sm-3 col-3 div-table-cell-head-left">Opciones</div>
+            <div class="col-sm-9 col-9 col-md-3 text-center">
+                @(new List<Button>() {
+                    new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, TxCommand="edit", CustomAtributes=new { CoModulo = Item.CoModulo, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion  } },
+                    new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Check, TxCommand="state", CustomAtributes=new {  CoModulo = Item.CoModulo, CoEstReg = Item.CoEstReg} },
+                    new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, TxCommand="delete", CustomAtributes=new { CoModulo = Item.CoModulo   } },
+                     new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Separator},
+                    new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.LinkSelf, TxValue="Menus", TxTooltip="Ver menus y opciones", TxUrl=Url2.Get("Index","Opcion","Seguridad", new { CoModulo =  Item.CoModulo })},
+                }.MenuRow("modulo"))
+
+            </div>
+        </div>
+    }
+
+
+}
+
+@Glo.Pager()

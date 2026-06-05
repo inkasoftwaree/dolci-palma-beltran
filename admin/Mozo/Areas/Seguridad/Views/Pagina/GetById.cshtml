@@ -1,0 +1,96 @@
+﻿@model PaginaModel
+@{ Layout = null;
+    string GetIcono(int? CoTipoPagina)
+    {
+        if (CoTipoPagina == 1)
+        {
+            return "Menu";
+        }
+        else if (CoTipoPagina == 2)
+        {
+            return "Sub menú";
+        }
+        else if (CoTipoPagina == 3)
+        {
+            return "Vista";
+        }
+        else if (CoTipoPagina == 4)
+        {
+            return "Servicio Web";
+        }
+        else
+        {
+            return "";
+        }
+
+    }
+}
+<form class="form" data-codigo='@Html2.Codigo(new { CoModulo = Model.CoModulo, CoMenu = Model.CoMenu, CoPagina = Model.CoPagina, CoPaginaPadre = Model.CoPaginaPadre, CoTipoPagina = Model.CoTipoPagina, CoEstadoPagina = Model.CoEstadoPagina })'  id="FrmPaginaGetById">
+    <div class="card-body">
+        <div class='form-group row'>
+            <label class="col-md-3 col-form-label" for="NoModulo">Módulo</label>
+            <div class="col-md-9">
+                <input type="text" class="form-control form-control-solid" readonly="readonly" value="@Model.NoModulo" />
+            </div>
+        </div>
+        <div class='form-group row'>
+            <label class="col-md-3 col-form-label" for="NoMenu">Menú principal</label>
+            <div class="col-md-9">
+                <input type="text" class="form-control form-control-solid" readonly="readonly" value="@Model.NoMenu" />
+            </div>
+        </div>
+        <div class='form-group row'>
+            <label class="col-md-3 col-form-label" for="NoMenu">@GetIcono(Model.CoTipoPagina)</label>
+            @if(Model.CoTipoPagina == 1 || Model.CoTipoPagina == 2 || Model.CoTipoPagina == 0 || Model.CoTipoPagina == null)
+            {
+                    <div class="col-md-9">
+                        <input type="text" class="form-control form-control-solid" asp-for="NoOpcion" required="required" />
+                    </div>
+            }
+        </div>
+        <div class='form-group row'>
+            <label class="col-md-3 col-form-label" for="NoArea">Area</label>
+            <div class="col-md-9">
+                <select asp-for="CoArea" data-type="int" class="form-control form-control-solid" required="required" asp-items="@ViewBag.ModuloCol">
+                    <option disabled="disabled" selected="selected" value="">@EnuCommon.menSeleccionHtmlSelect</option>
+                </select>
+            </div>
+        </div>
+        <div class='form-group row'>
+            <label class="col-md-3 col-form-label" for="NoControlador">Controlador</label>
+            <div class="col-md-9">
+                <input type="text" class="form-control form-control-solid" asp-for="NoControlador" required="required" />
+            </div>
+        </div>
+        <div class='form-group row'>
+            <label class="col-md-3 col-form-label" for="NoAccion">Acción</label>
+            <div class="col-md-9">
+                <input type="text" class="form-control form-control-solid" asp-for="NoAccion" required="required" />
+            </div>
+        </div>
+
+        @if(Model.CoTipoPagina == 1 || Model.CoTipoPagina == 2 || Model.CoTipoPagina == 0 || Model.CoTipoPagina == null)
+        {
+        <div class='form-group row'>
+            <label class="col-md-3 col-form-label" for="NuOrden">Orden</label>
+            <div class="col-md-9">
+                <input type="number" class="form-control form-control-solid" asp-for="NuOrden" required="required" />
+            </div>
+        </div>
+        <div class='form-group row'>
+            <label class="col-md-3 col-form-label" for="NoParametro">Parametro</label>
+            <div class="col-md-9">
+                <input type="text" class="form-control form-control-solid" asp-for="NoParametro" />
+            </div>
+        </div>
+        }
+
+
+        <div class='form-group row last'>
+            <label class="col-md-3 col-form-label" for="TxDescripcion">Descripción</label>
+            <div class="col-md-9">
+                <textarea asp-for="TxDescripcion" class="form-control form-control-solid"></textarea>
+            </div>
+        </div>
+    </div>
+</form>

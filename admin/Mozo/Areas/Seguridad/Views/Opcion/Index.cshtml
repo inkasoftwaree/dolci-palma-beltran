@@ -1,0 +1,226 @@
+﻿@model MenuModel
+@{
+    ViewBag.Title = "Paginas";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+<div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
+    <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+        <div class="d-flex align-items-center flex-wrap mr-2">
+            <h3 class="text-dark font-weight-bold mt-2 mb-2 mr-5">
+                Menus y paginas
+            </h3>
+            <span class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-5 bg-gray-200"></span>
+            <!--begin::Search Form-->
+            <div class="d-flex align-items-center" id="kt_subheader_search">
+                <form class="ml-5" id="FrmOpcionIndex">
+                    <span class="card-body">
+                        <select asp-for="CoModulo" data-type="int?" class="form-control" asp-items="@ViewBag.ModuloCol">
+                            <option selected="selected" value="">Módulo..</option>
+                        </select>
+                    </span>
+                </form>
+            </div>
+        </div>
+        <div class="d-flex- align-items-center flex-wrap mr-2 d-noner" id="kt_subheader_group_actions">
+            @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.NuevoCabecera, TxValue = "Nuevo menú principal", HtmlAttributes = new { id = "btnNuevoMenu" }, CustomAtributes = new { CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } })
+        </div>
+    </div>
+</div>
+
+<div class="d-flex flex-column-fluid">
+    <div id="DivMenu" class="container ">
+    </div>
+</div>
+
+
+
+@section scripts {
+
+    <link href="~/assets/plugins/custom/jstree/jstree.bundle.css" rel="stylesheet" type="text/css" />
+    <!--begin::Page Vendors(used by this page)-->
+    <script type="text/javascript" src="~/assets/plugins/custom/jstree/jstree.bundle.js"></script>
+
+    <script type="text/javascript">
+
+        (function (menu, $, undefined) {
+            menu.nameSpace = 'menu.';
+
+            menu.getById = function () {
+                if ($('#FrmOpcionIndex select[id=CoModulo]').val() === '') {
+                    msgAdvertencia('Seleccione un modulo'); return false;
+                } else if ($('#CoModulo').val() == -1 || $('#CoModulo').val() == -2) {
+                    msgAdvertencia('El módulo de Seguridad y Maestro, no se puede añadir Perfiles'); return false;
+                }
+
+                let filter = $(this).ToJson();
+                filter.CoModulo = $('#FrmOpcionIndex select[id=CoModulo]').val();
+                $(filter).getX({
+                    url: 'Seguridad/Menu/GetById', flLocal: true
+                }).done(function (d) {
+                    let WinMenu = new WinX({
+                        Id: 'Menu',
+                        Titulo: 'Menu',
+                        BotonGraba: {
+                            Funcion: menu.nameSpace + 'insertAndUpdate'
+                        }
+                    }).Muestra(d);
+                }).always(function () {
+                    $('#FrmMenuGetById').validate(DefaultOptionValidate);
+                });
+            };
+
+
+            menu.insertAndUpdate = function () {
+                if ($("#FrmMenuGetById").valid()) {
+                    let data = $("#FrmMenuGetById").ToJson();
+                    $(data).postX({
+                        url: 'Seguridad/MenuApi/' + MZUtil.accion(data)
+                    }).done(function (item) {
+                        menu.getById.call({ 'codigo': item });
+                        opcion.getAll();
+                    });
+                }
+            };
+
+            menu.delete = function () {
+                $($(this).get(0)).postX({
+                    url: 'Seguridad/MenuApi/Delete'
+                }).always(opcion.getAll);
+            };
+
+
+            menu.updateState = function () {
+                $($(this).get(0)).postX({
+                    url: 'Seguridad/MenuApi/UpdateState'
+                }).always(opcion.getAll);
+            };
+
+
+        }(window.menu = window.menu || {}, jQuery));
+
+
+
+
+        (function (pagina, $, undefined) {
+            pagina.nameSpace = 'pagina.';
+
+            pagina.getById = function () {
+                if ($('#FrmOpcionIndex select[id=CoModulo]').val() == '') {
+                    msgAdvertencia('Seleccione un modulo'); return false;
+                } else if ($('#FrmOpcionIndex select[id=CoModulo]').val() == '-1') {
+                    msgAdvertencia('El módulo de seguridad no se puede añadir Perfiles'); return false;
+                }
+
+                let filter = $(this).ToJson();
+                $(filter).getX({
+                    url: 'Seguridad/Pagina/GetById', flLocal: true
+                }).done(function (d) {
+                    let WinMenu = new WinX({
+                        Id: 'Pagina',
+                        Titulo: 'Página',
+                        BotonGraba: {
+                            Funcion: pagina.nameSpace + 'insertAndUpdate'
+                        }
+                    }).Muestra(d);
+                }).always(function () {
+                    $('#FrmPaginaGetById').validate(DefaultOptionValidate);
+                });
+            };
+
+            pagina.insertAndUpdate = function () {
+                if ($("#FrmPaginaGetById").valid()) {
+                    let data = $("#FrmPaginaGetById").ToJson();
+                    if ($('#FrmPaginaGetById select[id=CoTipoPagina]').val() != 1) { data.NoParametro = '*'; }
+                    $(data).postX({
+                        url: 'Seguridad/PaginaApi/' + MZUtil.accion(data)
+                    }).done(function (item) {
+                        pagina.getById.call({ 'codigo': item });
+                        opcion.getAll();
+                    });
+                }
+            };
+
+            pagina.delete = function () {
+                $($(this).get(0)).postX({
+                    url: 'Seguridad/PaginaApi/Delete'
+                }).always(opcion.getAll);
+            };
+
+
+            pagina.updateState = function () {
+                $($(this).get(0)).postX({
+                    url: 'Seguridad/PaginaApi/UpdateState'
+                }).always(opcion.getAll);
+            };
+
+
+        }(window.pagina = window.pagina || {}, jQuery));
+
+        (function (opcion, $, undefined) {
+            opcion.nameSpace = 'opcion.';
+
+            opcion.getAll = function () {
+                let filter = $("#FrmOpcionIndex").ToJson($(this).ToJson());
+                $(filter).getX({
+                    url: 'Seguridad/Opcion/GetAll', flLocal: true
+                }).done(function (d) {
+                    $('#DivMenu').html(d);
+                }).always(function () {
+
+                    $('#DivPrivilegioTree').jstree(
+                        {
+                            "core": {
+                                "themes": {
+                                    //"variant": "large"
+                                },
+                                "multiple": false
+                            },
+                        }
+                    );
+
+                    $('#DivMenu > #TblOpcion').tablaFuncional({ funcion: opcion.nameSpace + 'getAll' });
+                    $({
+                        idContainer: 'DivMenu', nameSpace: 'menu',
+                        list:
+                            [
+                                { command: 'state', function: 'updateState' },
+                                { command: 'delete', function: 'delete' }
+                            ]
+                    }).confirm();
+                    $('#DivMenu a[data-toggle="edit-menu"]').unbind("click").on('click', menu.getById);
+
+                    $({
+                        idContainer: 'DivMenu', nameSpace: 'pagina',
+                        list:
+                            [
+                                { command: 'state', function: 'updateState' },
+                                { command: 'delete', function: 'delete' }
+                            ]
+                    }).confirm();
+                    $('#DivMenu a[data-toggle="edit-pagina"]').unbind("click").on('click', pagina.getById);
+                    $('#DivMenu a[data-toggle="new-pagina"]').unbind("click").on('click', pagina.getById);
+
+                });
+            };
+
+            opcion.init = function () {
+                $('#btnNuevoMenu').unbind('click').on('click', menu.getById);
+                $('#FrmOpcionIndex select[id=CoModulo]').unbind('change').on('change', opcion.getAll);
+
+                if ($('#FrmOpcionIndex select[id=CoModulo]').val() > 0) {
+                    opcion.getAll();
+                }
+            };
+
+
+
+
+        }(window.opcion = window.opcion || {}, jQuery));
+
+
+        opcion.init();
+
+    </script>
+
+}

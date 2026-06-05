@@ -1,0 +1,135 @@
+﻿@model EmpresaModel
+@{
+    ViewBag.Title = "Empresas";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+    <div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
+        <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+            <div class="d-flex align-items-center flex-wrap mr-2">
+                <h3 class="text-dark font-weight-bold mt-2 mb-2 mr-5">
+                    Empresas
+                </h3>
+                <span class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-5 bg-gray-200"></span>
+                <!--begin::Search Form-->
+                <div class="d-flex align-items-center" id="kt_subheader_search">
+                    <form class="ml-5" id='FrmEmpresaIndex'>
+                    </form>
+                </div>
+            </div>
+            <div class="d-flex- align-items-center flex-wrap mr-2 d-noner" id="kt_subheader_group_actions">
+                @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.NuevoCabecera, TxValue = "Nuevo", HtmlAttributes = new { id = "BtnNuevoEmpresa" }, CustomAtributes = new { CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } })
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="d-flex flex-column-fluid">
+        <div id="DivEmpresa" class="container">
+        </div>
+    </div>
+
+
+    @section scripts {
+
+        <script type="text/javascript">
+   
+
+    (function (empresa, $, undefined) {
+        empresa.nameSpace = 'empresa.';
+
+        empresa.init = function () {
+            $('#BtnNuevoEmpresa').unbind('click').on('click', empresa.getById);
+            empresa.getAll();
+        };
+
+        empresa.getAll = function () {
+            let filter = $("#FrmEmpresaIndex").ToJson($(this).ToJson());
+            $(filter).getX({
+                url: 'Maestro/Empresa/GetAll', flLocal: true
+            }).done(function (d) {
+                $('#DivEmpresa').html(d);
+            }).always(function () {
+                $('#DivEmpresa > #TblEmpresa').tablaFuncional({ funcion: empresa.nameSpace + 'getAll' });
+                $({
+                    idContainer: 'DivEmpresa', nameSpace: 'empresa',
+                    list:
+                        [
+                            { command: 'state', function: 'updateState' },
+                            { command: 'delete', function: 'delete' }
+                        ]
+                }).confirm();
+                $('#DivEmpresa a[data-toggle="edit-empresa"]').unbind('click').on('click', empresa.getById);
+                $('#DivEmpresa .load-img-empresa').loadImage();
+            });
+        }
+
+        empresa.getById = function () {
+            let filter = $("#FrmEmpresaIndex").ToJson($(this).ToJson());
+            $(filter).getX({
+                url: 'Maestro/Empresa/GetById', flLocal: true
+            }).done(function (d) {
+                let WinEmpresa = new WinX({
+                    Id: 'Empresa',
+                    Titulo: 'Mantenimiento empresa',
+                    Tamano: Mozo.LargoModal.Grande,
+                    BotonGraba: {
+                        Funcion: empresa.nameSpace + 'insertAndUpdate'
+                    }
+                }).Muestra(d);
+            }).always(function () {
+                $('#FrmEmpresaGet').validate(DefaultOptionValidate);
+                $('#FrmEmpresaGet').Ubigeo();
+                empresa.indexEmpresaModulo();
+            });
+        };
+
+
+
+        empresa.insertAndUpdate = function () {
+            debugger
+            if ($('#FrmEmpresaGet').valid()) {
+                let data = $('#FrmEmpresaGet').ToJson();
+                data.Archivo = $("#FrmEmpresaGet input[id=NoArchivo]").data('archivo');
+                $(data).postX({
+                    url: 'Maestro/EmpresaApi/' + MZUtil.accion(data),
+                }).done(function (item) {                   
+                    empresa.getAll.call({ codigo: PaginaActiva('TblEmpresa') });
+                    empresa.getById.call({ codigo: item });
+                });
+            }
+        };
+
+        empresa.indexEmpresaModulo = function () {
+            let Filtro = $('#FrmEmpresaGet').data('codigo');
+            $(Filtro).getX({
+                url: 'Seguridad/EmpresaModulo/Index', flLocal: true
+            }).done(function (data) {
+                $('#DivIndexEmpresaModulo').html(data);
+            });
+        };
+
+        empresa.delete = function () {
+            $($(this).get(0)).postX({
+                url: 'Maestro/EmpresaApi/Delete'
+            }).always(empresa.getAll);
+        };
+
+        empresa.updateState = function () {
+            $($(this).get(0)).postX({
+                url: 'Maestro/EmpresaApi/UpdateState'
+            }).always(empresa.getAll);
+        };
+
+        empresa.loadLogo = function () {
+            let file = $(this).get(0);
+            let NoArchivo = $("#FrmEmpresaGet input[id=NoArchivo]");
+            $(NoArchivo).val(file.NoArchivoConExtension());
+            $(NoArchivo).data('archivo', file);
+        };
+
+    }(window.empresa = window.empresa || {}, jQuery));
+
+    empresa.init();
+        </script>
+    }

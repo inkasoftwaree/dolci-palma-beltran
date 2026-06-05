@@ -1,0 +1,108 @@
+﻿@model Tuple<ServicioEmpresaModel, IEnumerable<ServicioEmpresaPadreModel>>
+@{
+
+    ServicioEmpresaModel Servicio = Model.Item1;
+    IEnumerable<ServicioEmpresaPadreModel> ServicioEmpresaPadreCol = Model.Item2;
+
+    ViewData["Title"] = "Detalle servicio";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!-- Case Page -->
+<div class="boga-cases">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-8 animate-box" data-animate-effect="fadeInLeft">
+                <div class="mb-30">
+                    <img src="@Url2.Get("GetByIdArchivo", "ServicioEmpresaApi", new ServicioEmpresaModel() {CoEmpresa=Servicio.CoEmpresa, CoServicioEmpresa =Servicio.CoServicioEmpresa })" class="img-fluid mb-30" title="Imagen" alt="Imagen">
+                    <h3>@Servicio.NoServicio</h3>
+                    @foreach (string Paragraph in Servicio.TxDescripcionServicio.StringToParagraph())
+                    {
+                        if (Paragraph.NoNulo())
+                        {
+                            <p>@Paragraph</p>
+                        }
+                    }
+                </div>
+                <!-- Gallery -->
+                @*<div class="row mb-30">
+                        <div class="col-md-4 gallery-item">
+                            <a href="~/images/case/045.jpg" class="img-zoom">
+                                <div class="gallery-box">
+                                    <div class="gallery-img"> <img src="~/images/case/045.jpg" class="img-fluid mx-auto d-block rounded" alt="work-img"> </div>
+                                    <div class="gallery-detail text-center"> </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-4 gallery-item">
+                            <a href="~/images/case/042.jpg" class="img-zoom">
+                                <div class="gallery-box">
+                                    <div class="gallery-img"> <img src="~/images/case/042.jpg" class="img-fluid mx-auto d-block rounded" alt="work-img"> </div>
+                                    <div class="gallery-detail text-center"> </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-4 gallery-item">
+                            <a href="~/images/case/043.jpg" class="img-zoom">
+                                <div class="gallery-box">
+                                    <div class="gallery-img"> <img src="~/images/case/043.jpg" class="img-fluid mx-auto d-block rounded" alt="work-img"> </div>
+                                    <div class="gallery-detail text-center"> </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-4 gallery-item">
+                            <a href="~/images/case/044.jpg" class="img-zoom">
+                                <div class="gallery-box">
+                                    <div class="gallery-img"> <img src="~/images/case/044.jpg" class="img-fluid mx-auto d-block rounded" alt="work-img"> </div>
+                                    <div class="gallery-detail text-center"> </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-4 gallery-item">
+                            <a href="~/images/case/046.jpg" class="img-zoom">
+                                <div class="gallery-box">
+                                    <div class="gallery-img"> <img src="~/images/case/046.jpg" class="img-fluid mx-auto d-block rounded" alt="work-img"> </div>
+                                    <div class="gallery-detail text-center"> </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-4 gallery-item">
+                            <a href="~/images/case/041.jpg" class="img-zoom">
+                                <div class="gallery-box">
+                                    <div class="gallery-img"> <img src="~/images/case/041.jpg" class="img-fluid mx-auto d-block rounded" alt="work-img"> </div>
+                                    <div class="gallery-detail text-center"> </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>*@
+            </div>
+            <!-- Sidebar -->
+            <div class="col-md-4 animate-box" data-animate-effect="fadeInLeft">
+                <div class="boga-sidebar-part">
+                    <div class="boga-sidebar-block boga-sidebar-block-categories">
+                        <div class="boga-sidebar-block-title">Materias Conciliables</div>
+
+
+                        @foreach (ServicioEmpresaPadreModel Item in ServicioEmpresaPadreCol)
+                        {
+
+                            <h6>@Item.NoServicioPadre</h6>
+
+                            <div class="boga-sidebar-block-content">
+                                <ul class="ul1">
+                                    @foreach (ServicioEmpresaModel ItemServicioEmpresa in Item.ServicioEmpresaCol)
+                                    {
+                                        <li><a @(ItemServicioEmpresa.CoServicio == Servicio.CoServicio ? "class=active" : "") href="@Url2.Get("GetById","ServicioEmpresa",new  ServicioEmpresaModel {CoEmpresa = Yoo.CoEmpresa, CoServicioEmpresa = ItemServicioEmpresa.CoServicioEmpresa })"><span class="fi flaticon-mace"></span> @ItemServicioEmpresa.NoServicio</a></li>
+                                    }
+
+                                </ul>
+                            </div>
+
+
+                        }
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

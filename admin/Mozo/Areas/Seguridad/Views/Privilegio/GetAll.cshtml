@@ -1,0 +1,85 @@
+﻿@model IEnumerable<MenuModel>
+@using Mozo.Areas.Seguridad.Controllers;
+@{
+    Layout = null;
+}
+
+
+@if (Model.Count() > 0)
+{
+
+    <div id="DivPrivilegioTree">
+
+        <ul>
+
+            @foreach (MenuModel ItemMenu in Model)
+            {
+
+            <li data-jstree='{"icon":"fa flaticon2-menu-2", "opened" : true}'>
+                @ItemMenu.NuOrden.- @ItemMenu.NoMenu
+                <ul>
+                    @foreach (PaginaModel ItemPagina in ItemMenu.PaginalCol.AsNotNull())
+                    {
+                        //@(ItemPagina.CoEstReg == 1 ? "checked='checked'" : "")
+                        <li data-jstree='{"icon":"@ItemPagina.CoTipoPagina.GetIcono()", "opened" : true, "selected": @(ItemPagina.CoEstReg == 1 ? "true" : "false")}' data-codigo='@Html2.Codigo(new {CoModulo = ItemPagina.CoModulo, CoMenu = ItemPagina.CoMenu, CoPagina = ItemPagina.CoPagina })'>
+                            @ItemPagina.NuOrden.- @ItemPagina.CoTipoPagina.GetText(ItemPagina.NoOpcion, ItemPagina.NoArea, ItemPagina.NoControlador, ItemPagina.NoAccion)
+                            <ul>
+                                @foreach (PaginaFlotanteModel ItemPaginaFlotante in ItemPagina.PaginaFlotanteCol.AsNotNull())
+                                {
+                                    <li data-jstree='{"icon":"@ItemPaginaFlotante.CoTipoPagina.GetIcono()", "selected": @(ItemPaginaFlotante.CoEstReg == 1 ? "true" : "false") }' data-codigo='@Html2.Codigo(new {CoModulo = ItemPaginaFlotante.CoModulo, CoMenu = ItemPaginaFlotante.CoMenu, CoPagina = ItemPaginaFlotante.CoPagina })'>
+                                        @ItemPaginaFlotante.CoTipoPagina.GetText(ItemPaginaFlotante.NoOpcion, ItemPaginaFlotante.NoArea, ItemPaginaFlotante.NoControlador, ItemPaginaFlotante.NoAccion)
+                                    </li>
+                                }
+
+                                @foreach (ServicioWebModel ItemServicioWeb in ItemPagina.ServicioWebCol.AsNotNull())
+                                {
+                                    <li data-jstree='{"icon":"@ItemServicioWeb.CoTipoPagina.GetIcono()", "selected": @(ItemServicioWeb.CoEstReg == 1 ? "true" : "false")}' data-codigo='@Html2.Codigo(new {CoModulo = ItemServicioWeb.CoModulo, CoMenu = ItemServicioWeb.CoMenu, CoPagina = ItemServicioWeb.CoPagina })'>
+                                        @ItemServicioWeb.CoTipoPagina.GetText(ItemServicioWeb.NoOpcion, ItemServicioWeb.NoArea, ItemServicioWeb.NoControlador, ItemServicioWeb.NoAccion)
+                                    </li>
+                                }
+
+                            </ul>
+
+                            <ul>
+
+                                @foreach (SubPaginaModel ItemSubPagina in ItemPagina.SubPaginaCol.AsNotNull())
+                                {
+                                    <li data-jstree='{"icon":"@ItemSubPagina.CoTipoPagina.GetIcono()", "opened" : true, "selected": @(ItemSubPagina.CoEstReg == 1 ? "true" : "false")}' data-codigo='@Html2.Codigo(new {CoModulo = ItemSubPagina.CoModulo, CoMenu = ItemSubPagina.CoMenu, CoPagina = ItemSubPagina.CoPagina })'>
+                                        @ItemSubPagina.CoTipoPagina.GetText(ItemSubPagina.NoOpcion, ItemSubPagina.NoArea, ItemSubPagina.NoControlador, ItemSubPagina.NoAccion)
+                                        <ul>
+                                            @foreach (PaginaFlotanteModel ItemPaginaFlotante in ItemSubPagina.PaginaFlotanteCol.AsNotNull())
+                                            {
+                                                <li data-jstree='{"icon":"@ItemPaginaFlotante.CoTipoPagina.GetIcono()", "selected": @(ItemPaginaFlotante.CoEstReg == 1 ? "true" : "false")}' data-codigo='@Html2.Codigo(new {CoModulo = ItemPaginaFlotante.CoModulo, CoMenu = ItemPaginaFlotante.CoMenu, CoPagina = ItemPaginaFlotante.CoPagina })'>
+                                                    @ItemPaginaFlotante.CoTipoPagina.GetText(ItemPaginaFlotante.NoOpcion, ItemPaginaFlotante.NoArea, ItemPaginaFlotante.NoControlador, ItemPaginaFlotante.NoAccion)
+                                                </li>
+                                            }
+
+                                            @foreach (ServicioWebModel ItemServicioWeb in ItemSubPagina.ServicioWebCol.AsNotNull())
+                                            {
+                                                <li data-jstree='{"icon":"@ItemServicioWeb.CoTipoPagina.GetIcono()", "selected": @(ItemServicioWeb.CoEstReg == 1 ? "true" : "false")}' data-codigo='@Html2.Codigo(new {CoModulo = ItemServicioWeb.CoModulo, CoMenu = ItemServicioWeb.CoMenu, CoPagina = ItemServicioWeb.CoPagina })'>
+                                                    @ItemServicioWeb.CoTipoPagina.GetText(ItemServicioWeb.NoOpcion, ItemServicioWeb.NoArea, ItemServicioWeb.NoControlador, ItemServicioWeb.NoAccion)
+                                                </li>
+                                            }
+
+                                        </ul>
+                                    </li>
+                                }
+                            </ul>
+
+                        </li>
+                    }
+                </ul>
+
+            </li>
+            }
+
+
+
+        </ul>
+        </div>
+
+      
+        }
+
+
+

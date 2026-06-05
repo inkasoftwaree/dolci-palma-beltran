@@ -1,0 +1,103 @@
+@model MovimientoModel
+@{
+ViewBag.Title = "Titulo de la página";
+Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class='kt-subheader kt-grid__item' id='kt_subheader'>
+<div class='kt-container kt-container--fluid '>
+<div class='kt-subheader__main'>
+<h3 class='kt-subheader__title'>Perfiles</h3>
+<span class='kt-subheader__separator kt-subheader__separator--v'></span>
+<div class='kt-subheader__group' id='kt_subheader_search'>
+<form class='kt-margin-l-20' id='FrmMovimientoIndex'>
+<span class='kt-subheader__desc'>
+</span>
+</form>
+</div>
+</div>
+<div class='kt-subheader__toolbar'>
+@Html2.button(new Button() { CoTipoBoton = Enu.Comun.CoTipoBoton.NuevoCabecera, Value = "Nuevo", HtmlAttributes = new { id = "BtnNuevoMovimiento" }, CustomAtributes = new { CoEstadoPagina = Enu.Comun.CoEstadoPagina.Nuevo } })
+</div>
+</div>
+</div>
+<div class='kt-container  kt-container--fluid  kt-grid__item kt-grid__item--fluid'>
+<div class='row'>
+<div class='col-xl-12 col-md-12'>
+<di class='kt-portlet'>
+<div class='kt-portlet__body'>
+<div id='DivMovimiento' class='kt-section__content'></div>
+</div>
+</di>
+</div>
+</div>
+</div>
+<script type="text/javascript">
+
+$(function () {
+$('#BtnNuevoMovimiento').click(GetMovimiento);
+GetsMovimiento();
+});
+
+function GetsMovimiento() {
+let Filtro = $.extend({}, $('#FrmMovimientoIndex').ToJson(), $(this).ToJson());
+$.ajax({
+url: '@Url.Action("Gets","Movimiento", new { area= "Boga" })',
+method: 'GET',
+data: Filtro,
+success: function (data) {
+$('#DivMovimiento').html(data);
+},
+complete: function () {
+$('#TblMovimiento').tablaFuncional({ funcion: 'GetsMovimiento'});
+$('[data-toggle="elimina-movimiento"]').confirmar({ funcion: 'ConfirmaEliminaMovimiento', trigger: 'click' });
+$('[data-toggle="activa-movimiento"]').confirmar({ funcion: 'ConfirmaActivaMovimiento', trigger: 'click' });
+$('.edita-movimiento').click(GetMovimiento);
+}
+});
+}
+
+GetMovimiento = function () {
+let Filtro = $.extend({}, $('#FrmMovimientoIndex').ToJson(), $(this).ToJson());
+$.ajax({
+url: '@Url.Action("Get", "Movimiento", new { area = "Boga" } )',
+method: 'Get',
+data: Filtro,
+success: function (data) {
+
+let Win = new WinX({
+Titulo: 'Titulo xxxx',
+BotonGraba: {
+Funcion: 'GrabaMovimiento'
+}
+}).Muestra(data);
+}
+});
+}
+
+function ConfirmaEliminaMovimiento(codigo) {
+$.ajax({
+url: '@Url.Action("Delete","MovimientoApi", new { area= "Boga" })',
+method: 'POST',
+dataType: 'json',
+contentType: 'application/json; charset=utf-8',
+data: JSON.stringify(codigo),
+success: function (d) {
+GetsMovimiento();
+},
+});
+ }
+
+function ConfirmaActivaMovimiento(codigo) {
+$.ajax({
+url: '@Url.Action("UpdateState","MovimientoApi", new { area= "Boga"})',
+method: 'POST',
+dataType: 'json',
+contentType: 'application/json; charset=utf-8',
+data: JSON.stringify(codigo),
+success: function (d) {
+GetsMovimiento();
+},
+});
+}
+</script>

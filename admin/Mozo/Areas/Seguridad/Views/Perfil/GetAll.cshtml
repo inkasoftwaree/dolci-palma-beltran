@@ -1,0 +1,52 @@
+﻿@model IEnumerable<PerfilModel>
+
+@{
+    Layout = null;
+    int RowIndex = 0;
+}
+
+@if (Model.Count() > 0)
+{
+   
+        <div @Glo.PagerId("TblPerfil") class="row d-none d-md-flex d-lg-flex d-xl-flex div-table-cell-head">
+            <div class="col-md-1">N</div>
+            <div class="col-md-1">ID</div>
+            <div class="col-md-3">Módulo</div>
+            <div class="col-md-3">Perfil</div>
+            <div class="col-md-4">Opciones</div>
+        </div>
+
+        @foreach (PerfilModel Item in Model)
+        {
+            RowIndex = RowIndex + 1;
+
+        <div class="row div-table-cell-body" scope="row">
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">N°</div>
+            <div class="col-9 col-sm-9 col-md-1 text-center ">@RowIndex</div>
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">ID</div>
+            <div class="col-9 col-sm-9 col-md-1 text-left">@Item.CoPerfil</div>
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">Módulo</div>
+            <div class="col-9 col-sm-9 col-md-3">@Item.NoModulo</div>
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">Área</div>
+            <div class="col-9 col-sm-9 col-md-3 text-left">@Item.NoPerfil</div>
+            <div class="d-md-none d-lg-none d-xl-none d-sm-block col-sm-3 col-3 div-table-cell-head-left">Opciones</div>
+            <div class="col-sm-9 col-9 col-md-4 text-center">
+               @* <a href="@Url2.Get("Index", "Privilegio", "Seguridad", new { CoModulo = Item.CoModulo, CoPerfil = Item.CoPerfil })" class="btn btn-outline-dark btn-sm btn-glow mr-1">Privilegio</a>*@
+
+                @(new List<Button>() {
+                        new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, TxCommand="edit", CustomAtributes=new { CoModulo = Item.CoModulo, CoPerfil = Item.CoPerfil, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion } },
+                        new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, TxCommand="delete", CustomAtributes=new {CoModulo = Item.CoModulo, CoPerfil = Item.CoPerfil   } },
+                        new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Separator},
+                        new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.LinkSelf, TxValue="Privilegio", TxTooltip="Aplicar privilegios de menus y opciones", TxUrl=Url2.Get("Index","Privilegio","Seguridad", new { CoModulo = Item.CoModulo, CoPerfil = Item.CoPerfil, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion  })}
+           }.MenuRow("perfil"))
+
+            </div>
+        </div>
+
+        }
+
+ 
+
+}
+
+        @Glo.Pager()

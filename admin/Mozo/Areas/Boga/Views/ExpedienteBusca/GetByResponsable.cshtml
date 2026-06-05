@@ -1,0 +1,31 @@
+﻿@model ExpedienteModel
+@{  
+    Layout = null;
+}
+<form class='form' id='FrmExpedienteResponsableSet' data-codigo='@Html2.Codigo(new {CoEmpresa = Yo.CoEmpresa, CoExpediente = Model.CoExpediente, CoEstadoPagina = Model.CoEstadoPagina })'>
+    <div class='card-body'>
+        <div class="form-group row">
+            <div class="col-lg-4">
+                <label>Area:</label>
+                <input type='text' readonly="readonly" class='form-control form-control-solid' id="NoArea" name="NoArea" value="@Model.NoArea" />
+            </div>
+            <div class="col-lg-8">
+                <label>Responsable:</label>
+                <div class="input-group">
+                    @EnuTipoGeneral.TipoPersona.Boga.Abogado.ButtonIndex("#FrmExpedienteResponsableSet select[id=CoResponsable]")
+                    <select asp-for="CoResponsable" data-type="int" class="form-control form-control-solid" asp-items="@ViewBag.ResponsableCol" required='required'>
+                        <option selected="selected">Responsable...</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    @*<div class="card-footer">
+        <div class="row">
+            <div class="col-lg-12 text-right">
+                @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Graba, TxValue = "Grabar", HtmlAttributes = new { id = "BtnGraba" } })
+                @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Salir, TxValue = "Salir", HtmlAttributes = new { data_dismiss = "modal" } })
+            </div>
+        </div>
+    </div>*@
+</form>

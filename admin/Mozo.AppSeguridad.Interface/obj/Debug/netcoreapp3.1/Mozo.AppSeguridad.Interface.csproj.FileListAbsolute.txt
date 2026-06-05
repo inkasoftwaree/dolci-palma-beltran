@@ -1,0 +1,14 @@
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSeguridad.Interface\bin\Debug\netcoreapp3.1\Mozo.AppSeguridad.Interface.deps.json
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSeguridad.Interface\bin\Debug\netcoreapp3.1\Mozo.AppSeguridad.Interface.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSeguridad.Interface\bin\Debug\netcoreapp3.1\Mozo.AppSeguridad.Interface.pdb
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSeguridad.Interface\bin\Debug\netcoreapp3.1\Mozo.Comun.Helper.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSeguridad.Interface\bin\Debug\netcoreapp3.1\Mozo.Model.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSeguridad.Interface\bin\Debug\netcoreapp3.1\Mozo.Model.pdb
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSeguridad.Interface\bin\Debug\netcoreapp3.1\Mozo.Comun.Helper.pdb
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSeguridad.Interface\obj\Debug\netcoreapp3.1\Mozo.AppSeguridad.Interface.AssemblyInfoInputs.cache
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSeguridad.Interface\obj\Debug\netcoreapp3.1\Mozo.AppSeguridad.Interface.AssemblyInfo.cs
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSeguridad.Interface\obj\Debug\netcoreapp3.1\Mozo.AppSeguridad.Interface.csproj.CoreCompileInputs.cache
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSeguridad.Interface\obj\Debug\netcoreapp3.1\Mozo.AppSeguridad.Interface.csproj.CopyComplete
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSeguridad.Interface\obj\Debug\netcoreapp3.1\Mozo.AppSeguridad.Interface.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSeguridad.Interface\obj\Debug\netcoreapp3.1\Mozo.AppSeguridad.Interface.pdb
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.AppSeguridad.Interface\obj\Debug\netcoreapp3.1\Mozo.AppSeguridad.Interface.csprojAssemblyReference.cache

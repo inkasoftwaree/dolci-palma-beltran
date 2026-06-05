@@ -1,0 +1,385 @@
+﻿@model Tuple<PersonaModel, CtlUpload>
+@{
+    Layout = null;
+    PersonaModel Persona = Model.Item1;
+    CtlUpload File = Model.Item2;
+    SelectList TipoDocumentoCol = ViewBag.TipoDocumentoCol;
+
+
+    SelectList SexoList = new SelectList(new List<TipoModel>()
+{
+            new TipoModel(){NoTipo ="Masculino", CoTipo=1},
+            new TipoModel(){NoTipo ="Femenino", CoTipo=2},
+        }, "CoTipo", "NoTipo", Persona.CoSexo);
+}
+
+
+@*@Persona PersonaModel
+    @{
+        Layout = null;
+        SelectList TipoDocumentoCol = ViewBag.TipoDocumentoCol;
+    }*@
+
+<form class="form" data-codigo='@Html2.Codigo(new {CoEmpresa = Persona.CoEmpresa, CoModulo = Persona.CoModulo, CoTipoPersona = Persona.CoTipoPersona, CoPersona = Persona.CoPersona, CoEstadoPagina = Persona.CoEstadoPagina, NoFuncion = Persona.NoFuncion })' id="FrmPersonaGet">
+    <div class="card-body">
+        <h3 class="font-size-lg text-dark font-weight-bold mb-6">Información:</h3>
+        <div class='mb-15'>
+            <div class="form-group row">
+                <label class="col-xl-2 col-lg-2 col-md-2 col-form-label">Foto</label>
+                <div class="col-xl-3 col-lg-3 col-md-3">
+                    @await Html.PartialAsync("~/Views/CtlUpload/Index.cshtml", File)
+                    <input type="hidden" id="NoArchivo" name="NoArchivo" />
+                </div>
+
+                @if (Persona.CoEstadoPagina == EnuCommon.CoEstadoPagina.Edicion)
+                {
+
+                    <label class="col-xl-2 col-lg-2 col-md-2 col-form-label" for="NoPersona">Tipo</label>
+                    <div id="DivIndexTipoPersona" class="col-xl-5 col-lg-5 col-md-5"></div>
+
+
+                }
+            </div>
+
+            <div class='form-group row'>
+                <label class="col-xl-2 col-lg-2 col-md-2 col-form-label" for="CoTipoDocumento">Documento</label>
+                <div class="col-xl-4 col-lg-4 col-md-4">
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text">
+                                <select id="CoTipoDocumento" name="CoTipoDocumento" data-type="int" class="input-group-sm bg-transparent border-0">
+                                    @foreach (SelectListItem Item in TipoDocumentoCol)
+                                    {
+                                        if (Persona.CoEstadoPagina == EnuCommon.CoEstadoPagina.Nuevo)
+                                        {
+                                            if (Item.Selected == true)
+                                            {
+                                                <option selected="selected" value="@Item.Value">@Item.Text</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@Item.Value">@Item.Text</option>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            if (Item.Value.Num() == Persona.CoTipoDocumento)
+                                            {
+                                                <option selected="selected" value="@Item.Value">@Item.Text</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@Item.Value">@Item.Text</option>
+                                            }
+                                        }
+                                    }
+                                </select>
+                            </span>
+                        </div>
+                        <input type="text" id="NuDocumento" name="NuDocumento" value="@Persona.NuDocumento" class="form-control form-control-solid" placeholder="Numero" />
+                    </div>
+                </div>
+                <label class="col-xl-2 col-lg-2 col-md-2 col-form-label" for="FeAlta">Alta</label>
+                <div class="col-xl-4 col-lg-4 col-md-4">
+                    <input type="date" class="form-control form-control-solid" id="FeAlta" name="FeAlta" value="@Persona.FeAlta.InputFecha()[0]" />
+                </div>
+            </div>
+
+            <div class='form-group row'>
+                <label class="col-xl-2 col-lg-2 col-md-2 col-form-label" for="NoPersona">Nombre</label>
+                <div class="col-xl-10 col-lg-10 col-md-10">
+                    <input type="text" value="@Persona.NoPersona" id="NoPersona" name="NoPersona" class="form-control form-control-solid" placeholder="Nombre o razón social" required="required" />
+                </div>
+            </div>
+
+            <div class='form-group row'>
+                <label class="col-xl-2 col-lg-2 col-md-2 col-form-label" for="NoApellidoP">Apellidos</label>
+                <div class="col-xl-5 col-lg-5 col-md-5">
+                    <input type="text" id="NoApellidoP" name="NoApellidoP" value="@Persona.NoApellidoP" class="form-control form-control-solid" placeholder="Paterno" />
+                </div>
+                <div class="col-xl-5 col-lg-5 col-md-5">
+                    <input type="text" id="NoApellidoM" name="NoApellidoM" value="@Persona.NoApellidoM"  class="form-control form-control-solid" placeholder="Materno" />
+                </div>
+            </div>
+
+            <div class='form-group row'>
+                <label class="col-xl-2 col-lg-2 col-md-2 col-form-label" for="NoApellidoP">Nacimiento</label>
+                <div class="col-xl-4 col-lg-4 col-md-4">
+                    <input type="date" class="form-control form-control-solid" id="FeNacimiento" name="FeNacimiento" placeholder="Fecha de nacimiento" value="@Persona.FeNacimiento.InputFecha()[0]" />
+                </div>
+                <div class="col-xl-3 col-lg-3 col-md-3">
+                    <select id="CoSexo" name="CoSexo" data-type="int" placeholder="Genero" asp-items="@SexoList" class="form-control form-control-solid">
+                        <option>Genero</option>
+                    </select>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-md-3">
+                    <select id="CoEstadoCivil" name="CoEstadoCivil" data-type="int" class="form-control form-control-solid" placeholder="Estado civil" asp-items="@ViewBag.EstadoCivilCol">
+                        <option>Estado civil</option>
+                    </select>
+                </div>
+            </div>
+
+
+            @if (Persona.CoEstadoPagina == EnuCommon.CoEstadoPagina.Edicion)
+            {
+
+                <div class="form-group row">
+                    <label class="col-xl-2 col-lg-2 col-md-2 col-form-label" for="DivTelefono">
+                        <i class="fa fa-phone"></i> @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Nuevo, CoSize = EnuCommon.Size.Icon, TxTooltip = "Teléfono", HtmlAttributes = new { id = "BtnNuevoTelefono" }, TxCommand = "nuevo-telcor", CustomAtributes = new { CoEmpresa = Persona.CoEmpresa, CoClasificacion = 1, CoPersona = Persona.CoPersona, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } })
+
+                    </label>
+                    <div id="DivTelefono" class="col-xl-10 col-lg-10 col-md-10"> </div>
+                </div>
+
+
+                <div class="form-group row">
+                    <label class="col-xl-2 col-lg-2 col-md-2 col-form-label" for="DivCorreo">
+                        <i class="fa fa-envelope"></i> @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Nuevo, CoSize = EnuCommon.Size.Icon, TxTooltip = "Correo", HtmlAttributes = new { id = "BtnNuevoEmail" }, TxCommand = "nuevo-telcor", CustomAtributes = new { CoEmpresa = Persona.CoEmpresa, CoClasificacion = 2, CoPersona = Persona.CoPersona, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } })
+                    </label>
+                    <div id="DivCorreo" class="col-xl-10 col-lg-10 col-md-10"> </div>
+                </div>
+
+            }
+
+
+
+            <div class='form-group row'>
+                <label class="col-xl-2 col-lg-2 col-md-2 col-form-label" for='NoWeb'>Url</label>
+                <div class="col-xl-10 col-lg-10 col-md-10">
+                    <div class="input-icon">
+                        <input type='text' class='form-control form-control-solid' value="@Persona.NoWeb" id="NoWeb" name="NoWeb" maxlength='250' />
+                        <span>
+                            <i class="fa fa-globe-americas"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class='col-xl-2 col-lg-2 col-md-2 col-form-label' for='NoUrlFacebook'>Facebook</label>
+                <div class="col-md-9">
+                    <div class="input-icon">
+                        <input type='text' class='form-control form-control-solid' value="@Persona.NoUrlFacebook"   id="NoUrlFacebook" name="NoUrlFacebook" maxlength='250' />
+                        <span>
+                            <i class="socicon-facebook"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class='col-xl-2 col-lg-2 col-md-2 col-form-label' for='NoUrlTwitter'>Twitter</label>
+                <div class="col-md-9">
+                    <div class="input-icon">
+                        <input type='text' class='form-control form-control-solid' value="@Persona.NoUrlTwitter"  id="NoUrlTwitter" name="NoUrlTwitter" maxlength='250' />
+                        <span>
+                            <i class="socicon-twitter"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class='col-xl-2 col-lg-2 col-md-2 col-form-label' for='NoUrlYoutube'>Youtube</label>
+                <div class="col-md-9">
+                    <div class="input-icon">
+                        <input type='text' class='form-control form-control-solid' value="@Persona.NoUrlYoutube"  id="NoUrlYoutube" name="NoUrlYoutube" maxlength='250' />
+                        <span>
+                            <i class="socicon-youtube"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class='col-xl-2 col-lg-2 col-md-2 col-form-label' for='NoUrlLinkedLn'>Linkedln</label>
+                <div class="col-md-9">
+                    <div class="input-icon">
+                        <input type='text' class='form-control form-control-solid' value="@Persona.NoUrlLinkedLn" id="NoUrlLinkedLn" name="NoUrlLinkedLn" maxlength='250' />
+                        <span>
+                            <i class="socicon-linkedin"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="font-size-lg text-dark font-weight-bold mb-6">Dirección:</h3>
+        <div class='mb-15'>
+            <div class='form-group row'>
+                <label class="col-xl-2 col-lg-2 col-md-2 col-form-label" for="NoApellidoP"></label>
+                <div class="col-md-10">
+                    <textarea id="NoDireccion" name="NoDireccion" rows="3" style="overflow: hidden; overflow-wrap: break-word; resize: none; height: 35px;" maxlength="300" placeholder="Dirección" class="form-control form-control-solid">@Persona.NoDireccion</textarea>
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label class="col-xl-2 col-lg-2 col-md-2 col-form-label" for="CoDepartamento"></label>
+                <div class="col-md-3">
+                    <select id="CoDepartamento" name="CoDepartamento" class="form-control form-control-solid" asp-items="@ViewBag.DepartamentoCol" data-url="@Url2.Get("GetsProvincia","UbigeoApi","Maestro")">
+                        <option selected="selected" value="">Departamento</option>
+                    </select>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-md-3">
+                    <select id="CoProvincia" name="CoProvincia" class="form-control form-control-solid" asp-items="@ViewBag.ProvinciaCol" data-url="@Url2.Get("GetsDistrito","UbigeoApi","Maestro")">
+                        <option selected="selected" value="">Provincia</option>
+                    </select>
+                </div>
+                <div class="col-xl-4 col-lg-4 col-md-4">
+                    <select id="CoDistrito" name="CoDistrito" class="form-control form-control-solid" asp-items="@ViewBag.DistritoCol">
+                        <option selected="selected" value="">Distrito</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class='form-group row'>
+                <label class="col-xl-2 col-lg-2 col-md-2 col-form-label" for="NoCodigoPostal"></label>
+                <div class="col-xl-3 col-lg-3 col-md-3">
+                    <input type="text" id="NoCodigoPostal" name="NoCodigoPostal" value="@Persona.NoCodigoPostal" placeholder="Código postal" class="form-control form-control-solid" />
+                </div>
+            </div>
+        </div>
+        <h3 class="font-size-lg text-dark font-weight-bold mb-6">Empresa:</h3>
+        <div class='mb-15'>
+            <div class='form-group row'>
+                <label class="col-xl-2 col-lg-2 col-md-2 col-form-label" for="CoRubro">Rubro</label>
+                <div class="col-xl-10 col-lg-10 col-md-10">
+                    <select id="CoRubro" name="CoRubro" data-type="int" class="form-control form-control-solid" asp-items="@ViewBag.RubroCol">
+                        <option selected="selected" value="">@EnuCommon.menSeleccionHtmlSelect</option>
+                    </select>
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class="col-xl-2 col-lg-2 col-md-2 col-form-label" for="CoArea">Area</label>
+                <div class="col-xl-10 col-lg-10 col-md-10">
+                    <select id="CoArea" name="CoArea" data-type="int" class="form-control form-control-solid" asp-items="@ViewBag.AreaCol">
+                        <option selected="selected" value="">@EnuCommon.menSeleccionHtmlSelect</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class='form-group row'>
+                <label class="col-xl-2 col-lg-2 col-md-2 col-form-label" for="CoCargo">Cargo</label>
+                <div class="col-xl-10 col-lg-10 col-md-10">
+                    <div class="input-group">
+                        @EnuTipo.Maestro.Cargo.ButtonIndex("FrmPersonaGet", "CoCargo")
+                        <select id="CoCargo" name="CoCargo" data-type="int" class="form-control form-control-solid" asp-items="@ViewBag.CargoCol">
+                            <option selected="selected" value="">@EnuCommon.menSeleccionHtmlSelect</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class="col-xl-2 col-lg-2 col-md-2 col-form-label" for="rm-label" f">Profesión</label>
+                <div class="col-xl-10 col-lg-10 col-md-10">
+                    <div class="input-group">
+                        @EnuTipo.Maestro.Profesion.ButtonIndex("FrmPersonaGet", "CoProfesion")
+                        <select id="CoProfesion" name="CoProfesion" data-type="int" class="form-control form-control-solid" asp-items="@ViewBag.ProfesionCol">
+                            <option selected="selected" value="">@EnuCommon.menSeleccionHtmlSelect</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</form>
+
+<script type="text/javascript">
+
+   
+
+    $('@string.Concat("#", File.TxImageName , File.Id)').loadImage({ url: 'Maestro/PersonaApi/GetByIdArchivo' });
+
+
+
+    (function (telcor, $, undefined) {
+        telcor.nameSpace = 'telcor.';
+
+        telcor.init = function () {
+            $('#BtnNuevoTelefono, #BtnNuevoEmail').click(telcor.getById);
+            telcor.getAll(1); //Telefono
+            telcor.getAll(2); //Email
+        };
+
+
+        telcor.getAll = function (CoClasificacion) {
+            let filter = $('#FrmPersonaGet').ToJson();
+            filter.CoClasificacion = CoClasificacion;
+            $(filter).getX({
+                url: 'Maestro/TelCor/GetAll', flLocal: true
+            }).done(function (d) {
+                if (CoClasificacion == 1) {
+                    $("#DivTelefono").html(d);
+                } else if (CoClasificacion == 2) {
+                    $("#DivCorreo").html(d);
+                }
+            }).always(function () {                
+                $({
+                    idContainer: 'DivTelefono', nameSpace: 'telcor',
+                    list:
+                        [
+                            { command: 'delete', function: 'delete' }
+                        ]
+                }).confirm();
+                $({
+                    idContainer: 'DivCorreo', nameSpace: 'telcor',
+                    list:
+                        [
+                            { command: 'delete', function: 'delete' }
+                        ]
+                }).confirm();
+                $('#DivTelefono a[data-toggle="edit-telcor"]').unbind("click").on('click', telcor.getById);
+                $('#DivCorreo a[data-toggle="edit-telcor"]').unbind("click").on('click', telcor.getById);
+            });
+        };
+
+
+        telcor.getById = function () {
+            let filter = $(this).ToJson();
+            let Titulo = 'Teléfono';
+            if (filter.CoClasificacion == 2) { Titulo = 'Correo'; }
+            $(filter).getX({
+                url: 'Maestro/TelCor/GetById', flLocal: true
+            }).done(function (d) {
+                let WinTelCor = new WinX({
+                    Id: 'TelCor',
+                    Titulo: Titulo,
+                    Tamano: Mozo.LargoModal.Chico,
+                    BotonGraba: {
+                        Funcion: telcor.nameSpace + 'insertAndUpdate'
+                    },
+                });
+                WinTelCor.Muestra(d);
+            }).always(function () {
+                $('#FrmGetTelCor').validate(DefaultOptionValidate);
+            });
+        };
+
+
+
+
+        telcor.insertAndUpdate = function () {
+            if ($("#FrmGetTelCor").valid()) {
+                let data = $("#FrmGetTelCor").ToJson();
+                $(data).postX({
+                    url: 'Maestro/TelCorApi/' + MZUtil.accion(data)
+                }).done(function (item) {
+                    telcor.getById.call({ codigo: item });
+                    telcor.getAll(item.CoClasificacion);
+                    //GetsTelCor2.call({ codigo: Item });
+                });
+            }
+        };
+
+        telcor.delete = function () {
+            $($(this).get(0)).postX({
+                url: 'Maestro/TelCorApi/Delete'
+            }).always(telcor.getAll(codigo.CoClasificacion));
+        };
+
+
+
+    }(window.telcor = window.telcor || {}, jQuery));
+
+    telcor.init();
+
+</script>

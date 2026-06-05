@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Mappers\GlobalSesionMapper.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mozo.AppLogin.Interface\Mozo.AppLogin.Interface.csproj" />
+    <ProjectReference Include="..\Mozo.Bl\Mozo.Model.csproj" />
+    <ProjectReference Include="..\Mozo.DaLogin\Mozo.DaLogin.csproj" />
+    <ProjectReference Include="..\Mozo.Entity\Mozo.Entity.csproj" />
+  </ItemGroup>
+
+</Project>

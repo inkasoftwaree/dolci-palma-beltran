@@ -1,0 +1,39 @@
+﻿@model ModuloUsuarioModel
+@inject Seguridad.Modulo Modulo
+@inject Seguridad.Perfil Perfil
+@{ Layout = null;
+}
+<form class="form" data-codigo='@Html2.Codigo(new {CoEmpresa = Model.CoEmpresa, CoModuloUsuario = Model.CoModuloUsuario, CoPersona = Model.CoPersona, CoEstadoPagina = Model.CoEstadoPagina })' id="FrmModuloUsuarioGet">
+    <div class="card-body">
+        <div class='form-group row'>
+            <label class="col-md-3 col-form-label" for="CoModulo"> Módulo</label>
+            <div class="col-md-9">
+                @if (Model.CoEstadoPagina == EnuCommon.CoEstadoPagina.Nuevo)
+                {
+                    <select asp-for="CoModulo" data-type="int" class="form-control form-control-solid" required="required" asp-items="@Modulo.GetAllActivoSinArea()">
+                        <option disabled="disabled" selected="selected" value="">@EnuCommon.menSeleccionHtmlSelect</option>
+                    </select>
+                }
+                else
+                {
+                    <input type="text" class="form-control form-control-solid" readonly="readonly" value="@Model.NoModulo" >
+                    <input type="hidden" asp-for="CoModulo" />
+                }
+            </div>
+        </div>
+        <div class='form-group row'>
+            <label class="col-md-3 col-form-label" for="CoPerfil"> Perfil</label>
+            <div class="col-md-9">
+                <select asp-for="CoPerfil" data-type="int" class="form-control form-control-solid" required="required" asp-items="@Perfil.GetAllActivo(new PerfilModel() {CoModulo = Model.CoModulo })">
+                    <option disabled="disabled" selected="selected" value="">@EnuCommon.menSeleccionHtmlSelect</option>
+                </select>
+            </div>
+        </div>
+        <div class='form-group row last'>
+            <label class="col-md-3 col-form-label" for="FeExpiracion"> Expira</label>
+            <div class="col-md-9">
+                <input type="date" class="form-control form-control-solid" id="FeExpiracion" name="FeExpiracion" value="@Model.FeExpiracion.InputFecha()[0]" required="required" />
+            </div>
+        </div>
+    </div>
+</form>

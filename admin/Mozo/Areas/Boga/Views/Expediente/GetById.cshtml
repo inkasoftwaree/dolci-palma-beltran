@@ -1,0 +1,171 @@
+﻿@model ExpedienteModel
+@{
+    // ViewBag.Title = "Titulo de la página";
+    Layout = null;
+}
+
+<form class='form' id='FrmExpedienteGet' data-codigo='@Html2.Codigo(new {CoEmpresa = Model.CoEmpresa, CoExpediente = Model.CoExpediente, CoEstadoPagina = Model.CoEstadoPagina })'>
+    <div class='card-body'>
+
+        <div class='form-group row'>
+            <label class='col-md-2 col-form-label' for='CoMateria'>Materia</label>
+            <div class="col-md-8">
+                <div class="input-group">
+                    @EnuTipo.Boga.MateriaExpediente.ButtonIndex("#FrmExpedienteGet select[id=CoMateria]")
+                    <select asp-for="CoMateria" data-type="int" class="form-control form-control-solid" asp-items="@ViewBag.MateriaCol" required>
+                        <option value="" selected="selected">Materia..</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <label class="checkbox">
+                    <input type="checkbox" name="FlVisualiza" id="FlVisualiza" @(Model.FlVisualiza == 1 ? "checked=checked" : "") /> Visualiza al exterior
+                    <span></span>
+                </label>
+            </div>
+        </div>
+        <div class='form-group row'>
+            <label class='col-md-2 col-form-label' for='CoMateria'>Sub Materia</label>
+            <div class="col-md-10">
+                <select asp-for="CoSubMateria" data-type="int" class="form-control form-control-solid" asp-items="@ViewBag.SubMateriaCol" required='required'>
+                    <option selected="selected">Sub Materia..</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            @if (Model.CoEstadoPagina == EnuCommon.CoEstadoPagina.Nuevo)
+            {
+                <label class='col-md-2 col-form-label' for='NuExpediente'>Número</label>
+                <div class="col-lg-4">
+                    <div class="input-group">
+                        <input type='number' readonly="readonly" class='form-control form-control-solid' asp-for="NuExpediente" required='required' />
+                        <input type='number' readonly="readonly" class='form-control form-control-solid' asp-for="NuAnno" required='required' />
+                        @*<select asp-for="NuAnno" data-type="int" class="form-control form-control-solid" style="width:40px" asp-items="@TipoGeneral.GetAllActivo(new TipoGeneralModel() {CoGrupo = EnuTipoGeneral.Anio})" required='required'>
+                        <option value="" selected="selected">Anio..</option>
+                    </select>*@
+                    </div>
+                </div>
+            }
+            <label class='col-md-2 col-form-label' for='FeExpediente'>Fecha</label>
+            <div class="col-lg-4">
+                <input type="date" class="form-control form-control-solid" required id="FeExpediente" name="FeExpediente" placeholder="Fecha documento" value="@Model.FeExpediente.InputFecha()[0]" />
+            </div>
+        </div>
+
+
+
+            <div class='form-group row'>
+                <label class='col-md-2 col-form-label' for='TxDescripcion'>Descripción</label>
+                <div class="col-md-10">
+                    <textarea asp-for="TxDescripcion" rows="6" style='overflow:hidden; overflow-wrap:break-word; resize:none; height:35px;' maxlength='700' class='form-control form-control-solid'></textarea>
+                </div>
+            </div>
+            @if (Model.CoEstadoPagina == EnuCommon.CoEstadoPagina.Nuevo)
+            {
+                <div class="form-group row">
+                    <div class="col-lg-4">
+                        <label>Area:</label>
+                        <input type='text' readonly="readonly" class='form-control form-control-solid' asp-for="NoArea" />
+                    </div>
+                    <div class="col-lg-8">
+                        <label>Conciliador:</label>
+                        <div class="input-group">
+                            @EnuTipoGeneral.TipoPersona.Boga.Abogado.ButtonIndex("#FrmExpedienteGet select[id=CoResponsable]")
+                            <select asp-for="CoResponsable" data-type="int" class="form-control form-control-solid" asp-items="@ViewBag.ResponsableCol" required='required'>
+                                <option selected="selected">Responsable...</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+
+    <div class="card-footer">
+        <div class="row">
+            <div class="col-lg-12 text-right">
+                @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Graba, TxValue = "Grabar", HtmlAttributes = new { id = "BtnGraba" } })
+                @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Salir, TxValue = "Salir", HtmlAttributes = new { data_dismiss = "modal" } })
+            </div>
+        </div>
+    </div>
+
+</form>
+
+<script type="text/javascript">
+
+    (function (expediente, $, undefined) {
+
+        expediente.nameSpace = 'expediente.';
+
+        expediente.init = function () {
+            $('#FrmExpedienteGet').unbind('click').on('click', '#BtnGraba', expediente.insertAndUpdate);
+            $('#FrmExpedienteGet').unbind('change').on('change', '#CoMateria', loadSubMateria);
+            $('button[data-toggle="index-form"]').index();
+            $('#FrmExpedienteGet').validate(DefaultOptionValidate);
+        };
+
+        //new TipoModel() { CoEmpresa= Model.CoEmpresa,CoGrupoPadre = EnuTipo.Boga.MateriaExpediente.CoGrupo, CoTipoPadre = Model.CoMateria})"
+
+        function loadSubMateria() {
+            let CoMateria = $(this).val().toInt();
+            let CoSubMateria = $('#FrmExpedienteGet select[id=CoSubMateria]');
+            $(CoSubMateria).empty();
+            $(CoSubMateria).append('<option>Sub Materia..</option>');
+            $({
+                CoEmpresa: @Model.CoEmpresa, CoGrupoPadre: @EnuTipo.Boga.MateriaExpediente.CoGrupo, CoTipoPadre: CoMateria
+            }).postX({
+                url: 'Maestro/TipoApi/GetAllHijoActivo',
+            }).done(function (result) {
+                $.each(result, function (i, Item) {
+                    $(CoSubMateria).append("<option value=" + Item.CoTipo + ">" + Item.NoTipo + "</option>");
+                });
+            });
+        }
+
+
+        //expediente.getById = function () {
+        //    let filter = $("#FrmExpedienteIndex").ToJson($(this).ToJson());
+        //    $(filter).getX({
+        //        url:  'Boga/Expediente/GetById'
+        //    }).done(function (d) {
+        //        let WinExpediente = new WinX({
+        //            Id: 'Expediente',
+        //            Titulo: 'Expediente',
+        //            Tamano: Mozo.LargoModal.Grande,
+        //            BotonGraba: {
+        //                Funcion: expediente.nameSpace + 'insertAndUpdate'
+        //            }
+        //        }).Muestra(d);
+        //    }).always(function () {
+        //        $('#FrmExpedienteGet').validate(DefaultOptionValidate);
+        //        $('button[data-toggle="index-form"]').index();
+        //    });
+        //};
+        //GetAllHijoActivoOption
+
+        expediente.insertAndUpdate = function () {
+            if ($('#FrmExpedienteGet').valid()) {
+                let data = $('#FrmExpedienteGet').ToJson();
+                $(data).postX({
+                    url: 'Boga/ExpedienteApi/' + MZUtil.accion(data)
+                }).done(function (d) {
+                        if (expedientetab.CoEstadoPagina == Mozo.CoEstadoPagina.Nuevo) {
+                            let Item = d.data;
+                            expedientebusca.getTab.call({ codigo: Item });
+                        }
+                        else
+                        {
+                            expedientetab.reload();
+                        }
+                });
+            }
+        };
+
+        //   $('button[data-toggle="index-form"]').index();
+    }(window.expediente = window.expediente || {}, jQuery));
+
+    expediente.init();
+
+</script>

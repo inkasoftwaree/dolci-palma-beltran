@@ -1,0 +1,9 @@
+D:\Desarrollo\Mozo\Mozo.BlSeguridad\bin\Release\netcoreapp3.1\Mozo.BlSeguridad.deps.json
+D:\Desarrollo\Mozo\Mozo.BlSeguridad\bin\Release\netcoreapp3.1\Mozo.BlSeguridad.dll
+D:\Desarrollo\Mozo\Mozo.BlSeguridad\bin\Release\netcoreapp3.1\Mozo.BlSeguridad.pdb
+D:\Desarrollo\Mozo\Mozo.BlSeguridad\obj\Release\netcoreapp3.1\Mozo.BlSeguridad.csprojAssemblyReference.cache
+D:\Desarrollo\Mozo\Mozo.BlSeguridad\obj\Release\netcoreapp3.1\Mozo.BlSeguridad.AssemblyInfoInputs.cache
+D:\Desarrollo\Mozo\Mozo.BlSeguridad\obj\Release\netcoreapp3.1\Mozo.BlSeguridad.AssemblyInfo.cs
+D:\Desarrollo\Mozo\Mozo.BlSeguridad\obj\Release\netcoreapp3.1\Mozo.BlSeguridad.csproj.CoreCompileInputs.cache
+D:\Desarrollo\Mozo\Mozo.BlSeguridad\obj\Release\netcoreapp3.1\Mozo.BlSeguridad.dll
+D:\Desarrollo\Mozo\Mozo.BlSeguridad\obj\Release\netcoreapp3.1\Mozo.BlSeguridad.pdb

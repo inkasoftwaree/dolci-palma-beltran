@@ -1,0 +1,131 @@
+﻿@model ClienteModel
+@{
+    ViewBag.Title = "Cliente";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
+    <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+        <div class="d-flex align-items-center flex-wrap mr-2">
+            <h3 class="text-dark font-weight-bold mt-2 mb-2 mr-5">
+                Clientes
+            </h3>
+            <span class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-5 bg-gray-200"></span>
+            <div class="d-flex align-items-center" id="kt_subheader_search">
+                <form class='ml-5' id='FrmClienteIndex' data-codigo='@Html2.Codigo(new {CoEmpresa = Yo.CoEmpresa})'>
+                </form>
+            </div>
+        </div>
+        <div class="d-flex- align-items-center flex-wrap mr-2 d-noner" id="kt_subheader_group_actions">
+            @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.NuevoCabecera, TxValue = "Nuevo", HtmlAttributes = new { id = "BtnNuevoCliente" }, CustomAtributes = new { CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } })
+        </div>
+    </div>
+</div>
+
+<div class="d-flex flex-column-fluid">
+    <div id="DivCliente" class="container">
+    </div>
+</div>
+
+
+@section scripts {
+    <script type="text/javascript">
+
+
+
+        (function (cliente, $, undefined) {
+
+        cliente.nameSpace = 'cliente.';
+        //Private Property
+        let FilterForm = $('#FrmClienteIndex').ToJson();
+
+        //Public Method
+        cliente.init = function () {
+            $('#BtnNuevoCliente').unbind('click').on('click', cliente.getById);
+            cliente.getAll();
+        };
+
+        cliente.getAll = function () {
+            let filter = $("#FrmClienteIndex").ToJson($(this).ToJson());
+            $(filter).getX({
+                url: 'Empresa/Cliente/GetAll', flLocal: true
+            }).done(function (d) {
+                $('#DivCliente').html(d);
+            }).always(function () {
+                $('#DivCliente > #TblCliente').tablaFuncional({ funcion: cliente.nameSpace + 'getAll' });
+                $({
+                    idContainer: 'DivCliente', nameSpace: 'cliente',
+                    list:
+                        [
+                            { command: 'state', function: 'updateState' },
+                            { command: 'delete', function: 'delete' }
+                        ]
+                }).confirm();
+                $('#DivCliente a[data-toggle="edit-cliente"]').unbind("click").on('click', cliente.getById);
+            });
+        }
+
+        cliente.getById = function () {
+            let filter = $("#FrmClienteIndex").ToJson($(this).ToJson());
+            $(filter).getX({
+                url: 'Empresa/Cliente/GetById', flLocal: true
+            }).done(function (d) {
+                let WinBlog = new WinX({
+                    Id: 'Cliente',
+                    Titulo: 'Cliente',
+                    Tamano: Mozo.LargoModal.Grande,
+                    BotonGraba: {
+                        Funcion: cliente.nameSpace + 'insertAndUpdate'
+                    }
+                }).Muestra(d);
+            }).always(function () {
+                $('#FrmClienteGet').validate(DefaultOptionValidate);
+              
+            });
+        };
+
+
+
+        cliente.insertAndUpdate = function () {
+            if ($("#FrmClienteGet").valid()) {
+                let data = $("#FrmClienteGet").ToJson();
+                let NoArchivo = $("#FrmClienteGet input[id=NoArchivo]");
+                data.Archivo = $(NoArchivo).data('archivo');
+                $(data).postX({
+                    url: 'Empresa/ClienteApi/' + MZUtil.accion(data)
+                }).done(function (item) {
+                    cliente.getById.call({ 'codigo': item });
+                        cliente.getAll();
+                });
+            }
+        };
+
+        cliente.delete = function () {
+            $($(this).get(0)).postX({
+                url: 'Empresa/ClienteApi/Delete'
+            }).always(cliente.getAll);
+        };
+
+
+        cliente.updateState = function () {
+            $($(this).get(0)).postX({
+                url: 'Empresa/ClienteApi/UpdateState'
+            }).always(cliente.getAll);
+        };
+
+
+
+        cliente.loadImage = function (response) {
+            let NoArchivo = $("#FrmClienteGet input[id=NoArchivo]");
+            $(NoArchivo).val(response.Archivo.NoArchivoConExtension());
+            $(NoArchivo).data('archivo', response.Archivo);
+        };
+
+
+
+    }(window.cliente = window.cliente || {}, jQuery));
+
+   cliente.init();
+
+    </script>
+}

@@ -1,0 +1,277 @@
+﻿@model EmpresaModel
+@inject Maestro.Tipo Tipo
+@{
+    ViewData["Title"] = "Contacto";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+
+    List<string> TelefonoCol = new List<string>();
+    List<string> CelularCol = new List<string>();
+
+    if (Model.NoTelefono.NoNulo())
+    {
+        foreach (string Tel in Yoo.NoCelular.StringToParagraph(" "))
+        {
+            if (Tel.NoNulo())
+            {
+                TelefonoCol.Add(Tel);
+            }
+        }
+    }
+
+
+    if (Model.NoCelular.NoNulo())
+    {
+        foreach (string Tel in Yoo.NoCelular.StringToParagraph(" "))
+        {
+            if (Tel.NoNulo())
+            {
+                if (!Tel.Contains("W"))
+                {
+                    CelularCol.Add(Tel);
+                }
+            }
+        }
+    }
+
+}
+
+<!-- Contact -->
+<div class="boga-contact">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12 mb-40 animate-box" data-animate-effect="fadeInLeft">
+                <span class="heading-meta">Ponerse en contacto</span>
+                <h2 class="boga-heading">Contactenos</h2>
+            </div>
+        </div>
+        <!-- Map Section-->
+        <div class="map-section animate-box" data-animate-effect="fadeInLeft">
+            <div class="row">
+                <div class="col-md-12">
+                    <div id="contactMap"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <!-- Contact Info -->
+            <div class="col-md-5 mb-30 animate-box" data-animate-effect="fadeInLeft">
+                @if (Model.NoTelefono.NoNulo() || Model.NoCelular.NoNulo())
+                    {
+
+                <div class="boga-contact-info2">
+                    <div class="feat-inner2">
+                        <span class="icon fi flaticon-support"></span>
+                        <div class="feat-info2">
+                            @if (TelefonoCol.Count > 0)
+                            {
+                                <h5>Teléfono</h5>
+                                @foreach (string Tel in TelefonoCol)
+                                {
+                                    <h6><i class="fa fa-phone-square-alt"></i> @Tel</h6>
+                                }
+                            }
+                            @if (CelularCol.Count > 0)
+                            {
+                                <h5>Celular</h5>
+                                @foreach (string Tel in CelularCol)
+                                {
+                                    <h6><i class="fa fa-phone-alt"></i> @Tel</h6>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+                }
+                <div class="boga-contact-info2">
+                    <div class="feat-inner2">
+                        <span class="icon fi flaticon-home-3"></span>
+                        <div class="feat-info2">
+                            <h5>Oficina principal</h5>
+                            <h6>@Model.NoDireccion</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="boga-contact-info2">
+                    <div class="feat-inner2">
+                        <span class="icon fi flaticon-email"></span>
+                        <div class="feat-info2">
+                            <h5>Correo</h5>
+                            <h6>@Model.NoCorreo</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="boga-contact-info2">
+                    <div class="feat-inner2">
+                        <span class="icon fi flaticon-clock"></span>
+                        <div class="feat-info2">
+                            <h5>Horario de atención</h5>
+                            <h6>
+                                Lunes a Viernes: de 08:00 am a 8:00 pm<br />
+                                Sábados: Previa Cita
+                            </h6>
+
+                            @*@foreach (HorarioModel Item in Model.HorarioCol.AsNotNull())
+                                {
+                                    <h6>@string.Concat(Item.NoDia, " ", Item.HoInicio, " - ", Item.HoFinal)</h6>
+                                }*@
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="boga-contact-info2">
+                    <div class="feat-inner2">
+                        <span class="icon fab fa-facebook"></span>
+                        <div class="feat-info2">
+                            <h5>Facebook</h5>
+                            <a title="Facebook" href="@Model.NoUrlFacebook" target="_blank">@Model.NoUrlFacebook</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="boga-contact-info2">
+                    <div class="feat-inner2">
+                        <span class="icon fab fa-twitter"></span>
+                        <div class="feat-info2">
+                            <h5>Twitter</h5>
+                            <a title="Twitter" href="@Model.NoUrlTwitter" target="_blank">@Model.NoUrlTwitter</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="boga-contact-info2">
+                    <div class="feat-inner2">
+                        <span class="icon fab fa-linkedin"></span>
+                        <div class="feat-info2">
+                            <h5>LinkedLn</h5>
+                            <a title="LinkedLn" href="@Model.NoUrlLinkedLn" target="_blank">@Model.NoUrlLinkedLn</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="boga-contact-info2">
+                    <div class="feat-inner2">
+                        <span class="icon fab fa-instagram"></span>
+                        <div class="feat-info2">
+                            <h5>Instagram</h5>
+                            <a title="Instagram" href="https://www.instagram.com/" target="_blank">https://www.instagram.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Contact Form -->
+            <div class="col-md-7 animate-box" data-animate-effect="fadeInLeft">
+                <h4>
+                    No dudes en preguntar. Escribenos!
+                </h4>
+                <p>
+                    Tus controversias tienen solución.  ¡Dejanos ayudarte!
+                    @*Si no conoce la ley, puede causarle un gran problema si lo ignora. ¡Dejanos ayudarte!*@
+                </p>
+
+                <form method="post" action="@Url2.Get("Insert","Home")" id="FrmContact" class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <input name="NoPersona" id="NoPersona" type="text" class="form-control" placeholder="Nombres y apellido / empresa" required>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <input type="text" name="NoTelefono" id="NoTelefono" class="form-control" placeholder="Teléfono">
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <input type="email" name="NoEmail" required id="NoEmail" class="form-control" placeholder="Correo electrónico">
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <select asp-for="CoServicio" data-type="int" asp-items="@Tipo.GetAllHijoXGrupo(new TipoModel() { CoEmpresa= Yoo.CoEmpresa, CoModulo = EnuSeguridad.CoModulo.Empresa, CoGrupo = EnuTipo.Empresa.Servicio.CoGrupo })" required='required'>
+                                <option value="" selected="selected">Asunto</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    @*<div class="col-sm-6">
+                            <div class="form-group">
+                                <input type="text" name="NoAsunto" required id="NoAsunto" class="form-control" placeholder="Asunto">
+                            </div>
+                        </div>*@
+
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <textarea name="NoMensaje" id="NoMensaje" required cols="30" rows="7" class="form-control" placeholder="Mensaje"></textarea>
+                            @*<textarea asp-for="NoMensaje" cols="30" rows="7" class="form-control" placeholder="Mensaje"></textarea>*@
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <input type="button" id="BtnNuevoComentario" class="btn btn-contact" value="Enviar mensaje">
+                        </div>
+                    </div>
+
+
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCe2q1gFSd75jKUnTDPq0nZWaMlEu6vL30"></script>
+<script src="~/js/googlemap.js"></script>
+
+
+
+@section scripts {
+    <script type="text/javascript">
+
+
+
+    (function (bandejaentrada, $, undefined) {
+        bandejaentrada.nameSpace = 'bandejaentrada.';
+        //Private Property
+        //let FilterForm = $('#FrmContact').ToJson();
+
+        //Public Method
+        bandejaentrada.init = function () {
+            $('#BtnNuevoComentario').unbind('click').on('click', bandejaentrada.insertAndUpdate);
+        };
+
+
+
+        bandejaentrada.insertAndUpdate = function () {
+            if ($("#FrmContact").valid()) {
+                let data = $("#FrmContact").ToJson();
+                $(data).postX({
+                    url: '@Url.Action("Insert", "BandejaEntradaApi")' //Mozo.Path + 'BandejaEntradaApi/InsertAndUpdate'
+                }).done(function (d) {
+                    if (d.success === true) {
+                        $("#FrmContact input[id=NoPersona]").val('');
+                        $("#FrmContact input[id=NoTelefono]").val('');
+                        $("#FrmContact input[id=NoEmail]").val('');
+                        $("#FrmContact textarea[id=NoMensaje]").val('');
+                        $("#FrmContact select[id=CoServicio]").val('');
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'El mensaje se envio con exito',
+                            showConfirmButton: false,
+                            timer: 1500
+                        });
+
+                    }
+                });
+            }
+        };
+
+
+
+
+    }(window.bandejaentrada = window.bandejaentrada || {}, jQuery));
+
+        bandejaentrada.init();
+
+    </script>
+}

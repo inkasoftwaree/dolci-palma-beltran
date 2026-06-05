@@ -1,0 +1,57 @@
+﻿@model IEnumerable<PersonaModel>
+<!-- Services -->
+<div class="boga-team back-gray team">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12 mb-30 animate-box" data-animate-effect="fadeInLeft">
+                <span class="heading-meta">Nuestro equipo experto</span>
+                <h2 class="boga-heading">Conoce a nuestros conciliadores extrajudiciales</h2>
+            </div>
+        </div>
+        <div class="row">
+            @foreach (PersonaModel Item in Model)
+            {
+                <div class="col-md-4">
+                    <div class="item">
+                        <div class="img">
+                            <img src="@Url2.Get("GetByIdArchivo", "PersonaApi", new PersonaModel() {CoEmpresa= Yoo.CoEmpresa, CoPersona = Item.CoPersona, NoPersona = Item.NoPersona })" title="@Item.NoNombreCompleto" alt="@Item.NoPersona">
+                            @*<img src="~/images/team/5.jpg" alt="">*@
+                        </div>
+                        <div class="info">
+                            <h5>@Item.NoNombreCompleto</h5>
+                            <h6>@Item.NoProfesion</h6>
+                            <div class="social valign">
+                                <div class="full-width">
+                                    <a href="@Item.NoUrlFacebook" target="_blank">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </a>
+                                    <a href="@Item.NoUrlTwitter" target="_blank">
+                                        <i class="fab fa-twitter"></i>
+                                    </a>
+                                    <a href="@Item.NoUrlLinkedLn" target="_blank">
+                                        <i class="fab fa-linkedin-in"></i>
+                                    </a>
+
+                                    @foreach (TelCorModel ItemTelCor in Item.TelCorCol.AsNotNull())
+                                    {
+                                        <h6><b>Mail:</b> @ItemTelCor.NoTelCor</h6>
+                                        @*<p><b>@ItemTelCor.NoTipoTelCor:</b> @ItemTelCor.NoTelCor</p>*@
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+
+
+
+
+
+
+
+        </div>
+    </div>
+</div>
+<!-- Case Studies -->

@@ -1,0 +1,129 @@
+﻿@model ServicioEmpresaModel
+@{
+    ViewBag.Title = "Servicios";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+    <div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
+        <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+            <div class="d-flex align-items-center flex-wrap mr-2">
+                <h3 class="text-dark font-weight-bold mt-2 mb-2 mr-5">
+                    Servicios
+                </h3>
+                <span class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-5 bg-gray-200"></span>
+                <div class="d-flex align-items-center" id="kt_subheader_search">
+                    <form class='ml-5' id='FrmServicioEmpresaIndex' data-codigo='@Html2.Codigo(new {CoEmpresa = Yo.CoEmpresa})'>
+                    </form>
+                </div>
+            </div>
+            <div class="d-flex- align-items-center flex-wrap mr-2 d-noner" id="kt_subheader_group_actions">
+                @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.NuevoCabecera, TxValue = "Nuevo", HtmlAttributes = new { id = "BtnNuevoServicioEmpresa" }, CustomAtributes = new { CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } })
+            </div>
+        </div>
+    </div>
+    <div class="d-flex flex-column-fluid">
+        <div id="DivServicioEmpresa" class="container">
+        </div>
+    </div>
+
+
+
+
+@section scripts {
+    <script type="text/javascript">
+
+
+
+        (function (servicioempresa, $, undefined) {
+            servicioempresa.nameSpace = 'servicioempresa.';
+            //Private Property
+            let FilterForm = $('#FrmServicioEmpresaIndex').ToJson();
+
+            //Public Method
+            servicioempresa.init = function () {
+                $('#BtnNuevoServicioEmpresa').unbind('click').on('click', servicioempresa.getById);
+                servicioempresa.getAll();
+            };
+
+            servicioempresa.getAll = function () {
+                let filter = $("#FrmServicioEmpresaIndex").ToJson($(this).ToJson());
+                $(filter).getX({
+                    url: 'Empresa/ServicioEmpresa/GetAll', flLocal: true
+                }).done(function (d) {
+                    $('#DivServicioEmpresa').html(d);
+                }).always(function () {
+                    $('#DivServicioEmpresa > #TblServicioEmpresa').tablaFuncional({ funcion: servicioempresa.nameSpace + 'getAll' });
+                    $({
+                        idContainer: 'DivServicioEmpresa', nameSpace: 'servicioempresa',
+                        list:
+                            [
+                                { command: 'state', function: 'updateState' },
+                                { command: 'delete', function: 'delete' }
+                            ]
+                    }).confirm();
+                    $('#DivServicioEmpresa a[data-toggle="edit-servicioempresa"]').unbind("click").on('click', servicioempresa.getById);
+                });
+            }
+
+            servicioempresa.getById = function () {
+                let filter = $("#FrmServicioEmpresaIndex").ToJson($(this).ToJson());
+                $(filter).getX({
+                    url: 'Empresa/ServicioEmpresa/GetById', flLocal: true
+                }).done(function (d) {
+                    let WinServicio = new WinX({
+                        Id: 'Servicio',
+                        Titulo: 'Servicio',
+                        Tamano: Mozo.LargoModal.Grande,
+                        BotonGraba: {
+                            Funcion: servicioempresa.nameSpace + 'insertAndUpdate'
+                        }
+                    }).Muestra(d);
+                }).always(function () {
+                    $('#FrmServicioEmpresaGet').validate(DefaultOptionValidate);
+                });
+            };
+
+
+
+            servicioempresa.insertAndUpdate = function () {
+                if ($("#FrmServicioEmpresaGet").valid()) {
+                    let data = $("#FrmServicioEmpresaGet").ToJson();
+                    let NoArchivo = $("#FrmServicioEmpresaGet input[id=NoArchivo]");
+                    data.Archivo = $(NoArchivo).data('archivo');
+                    $(data).postX({
+                        url: 'Empresa/ServicioEmpresaApi/' + MZUtil.accion(data)
+                    }).done(function (item) {
+                        servicioempresa.getById.call({ 'codigo': item });
+                        servicioempresa.getAll();
+                    });
+                }
+            };
+
+            servicioempresa.delete = function () {
+                $($(this).get(0)).postX({
+                    url: 'Empresa/ServicioEmpresaApi/Delete'
+                }).always(servicioempresa.getAll);
+            };
+
+
+            servicioempresa.updateState = function () {
+                $($(this).get(0)).postX({
+                    url: 'Empresa/ServicioEmpresaApi/UpdateState'
+                }).always(servicioempresa.getAll);
+            };
+
+
+            servicioempresa.loadImage = function (response) {
+                let NoArchivo = $("#FrmServicioEmpresaGet input[id=NoArchivo]");
+                $(NoArchivo).val(response.Archivo.NoArchivoConExtension());
+                $(NoArchivo).data('archivo', response.Archivo);
+            };
+
+
+
+        }(window.servicioempresa = window.servicioempresa || {}, jQuery));
+
+        servicioempresa.init();
+
+    </script>
+}

@@ -1,0 +1,488 @@
+/*================================================================================
+	Item Name: Robust - Responsive Admin Template
+	Version: 2.0
+	Author: PIXINVENT
+	Author URL: http://www.themeforest.net/user/pixinvent
+================================================================================
+
+NOTE:
+------
+PLACE HERE YOUR OWN SCSS CODES AND IF NEEDED, OVERRIDE THE STYLES FROM THE OTHER STYLESHEETS.
+WE WILL RELEASE FUTURE UPDATES SO IN ORDER TO NOT OVERWRITE YOUR STYLES IT'S BETTER LIKE THIS.  */
+
+
+/*Tipos de archivo*/
+.doc, .docx, .pdf, .jpg, .html, .zip {
+    display: inline-block;
+    text-indent: -9999px;
+    width: 24px;
+    height: 24px;
+    background-size: 24px 24px;
+    padding-left: 18px !important;
+    /*display: block;
+  text-indent: -9999px;
+  width: 100px;
+  height: 82px;
+  background: url(kiwi.svg);
+  background-size: 100px 82px;*/
+}
+
+.docx {
+    background: url(../../assets/media/svg/files/doc.svg);
+}
+
+.doc {
+    background: url(../../assets/media/svg/files/doc.svg);
+}
+
+.pdf {
+    background: url(../../assets/media/svg/files/pdf.svg);
+}
+
+.jpg {
+    background: url(../../assets/media/svg/files/jpg.svg);
+}
+
+.html {
+    background: url(../../assets/media/svg/files/html.svg);
+}
+
+
+/*Fin tipos de archivo*/
+/**Loading**/
+.modalEpera {
+    display: none;
+    position: fixed;
+    z-index: 20000;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba( 255, 255, 255, .3 ) url(data:image/png;base64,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) 50% 50% no-repeat;
+}
+
+
+body.loading {
+    overflow: hidden;
+}
+
+    /* Anytime the body has the loading class, our
+   modal element will be visible */
+    body.loading .modalEpera {
+        display: block;
+    }
+
+/**Fin Loading**/
+
+
+
+
+
+
+/**Zoom Image**/
+#imgZoom {
+    /*myImg*/
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+    #imgZoom:hover {
+        /*imgZoom*/
+        opacity: 0.7;
+    }
+
+/* The Modal (background) */
+#divZoom, .divZoom {
+    /*.modal*/
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 10000; /* Sit on top */
+    padding-top: 100px; /* Location of the box */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    /*background-color: rgb(0,0,0); /* Fallback color */
+    background-color: rgba(0,0,0,0.9); /* Black w/ opacity */
+    
+}
+
+
+
+
+/* Modal Content (image) */
+.modalcontentzoom {
+    /*.modal-content*/
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    z-index: 19000;
+    /*margin: auto;
+    padding: 20px;    
+    width: 80%;*/
+}
+
+/* Caption of Modal Image */
+#captionZoom {
+    /*#caption*/
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    text-align: center;
+    color: #ccc;
+    padding: 10px 0;
+    height: 150px;
+}
+
+/* Add Animation */
+.modalcontentzoom, #captionZoom {
+    /*.modal-content, #caption*/
+    -webkit-animation-name: zoom;
+    -webkit-animation-duration: 0.6s;
+    animation-name: zoom;
+    animation-duration: 0.6s;
+}
+
+@-webkit-keyframes zoom {
+    from {
+        -webkit-transform: scale(0)
+    }
+
+    to {
+        -webkit-transform: scale(1)
+    }
+}
+
+@keyframes zoom {
+    from {
+        transform: scale(0)
+    }
+
+    to {
+        transform: scale(1)
+    }
+}
+
+/* The Close Button */
+.closezoom {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+    .closezoom:hover, .closezoom:focus {
+        color: #bbb;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+
+/* 100% Image Width on Smaller Screens */
+@media only screen and (max-width: 700px) {
+    .modalcontentzoom {
+        width: 100%;
+    }
+}
+
+/**Fin Zoom Image**/
+
+
+
+
+/*Grid Table
+   
+
+*/
+
+.div-table-cell-relleno {
+    border-bottom: 1px solid #ffffff !important;
+    border-top: 1px solid #ffffff !important;
+    border-left: 1px solid #d0d6db;
+    padding-top: 2px;
+    margin-right: -1px;
+    margin-bottom: -1px;
+}
+
+.div-table-cell-ajusta > div {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.div-table-cell-body > div, .div-table-cell-head > div, .div-table-cell-foot > div {
+    border: 1px solid #d0d6db;
+    padding-top: 2px;
+    /*padding-left: 2px;*/
+    margin-right: -1px;
+    margin-bottom: -1px;
+    /*word-wrap: break-word;*/
+    color: black;
+}
+
+.div-table-cell-head, .div-table-cell-body {
+    background-color: white;
+}
+
+
+.div-table-cell-head > div {
+    text-align: center;
+    font-weight: bold;
+}
+
+.row > .div-table-cell-head-left {
+    text-align: left;
+}
+
+.div-table-object-center {
+    margin: 0 auto;
+    float: none;
+    text-align: center;
+}
+
+.div-table-cell-foot > div {
+}
+
+/*.div-table-cell-body:nth-child(even) {
+    background-color: #FFFFFF;
+}
+
+.div-table-cell-body:nth-child(odd) {
+    background-color: #F5F5F5;
+}*/
+
+
+/*.div-table-cell-body:hover > div {
+    background-color: #daf2fb;
+}*/
+
+.div-table-info {
+    padding-top: 4px;
+    padding-bottom: 10px;
+    padding-left: 1px;
+    white-space: nowrap;
+    vertical-align: central;
+}
+
+.div-table-paginate {
+    margin: 0;
+    white-space: nowrap;
+    text-align: right;
+    padding-top: 2px;
+}
+
+    .div-table-paginate ul.pagination {
+        margin: 0px;
+        padding-top: 4px;
+        padding-bottom: 10px;
+        white-space: nowrap;
+        justify-content: flex-end
+    }
+
+@media screen and (max-width: 767px) {
+    .div-table-info {
+        text-align: center;
+    }
+
+
+
+    .div-table-paginate ul.pagination {
+        text-align: center;
+        justify-content: center !important;
+        -webkit-box-pack: center !important;
+    }
+}
+
+.fondo-dark > div {
+    color: #E6E6E6;
+    font-weight: normal;
+    background-color: #444343;
+    border: 0;
+}
+
+[accesskey]::after {
+    content: " [" attr(accesskey) "]";
+}
+
+
+
+
+/**Control upload**/
+
+/*******************tabla grilla**********/
+table.progressTable {
+    border-collapse: collapse;
+    border: 0px;
+    width: 100%;
+}
+
+    table.progressTable tbody td {
+        border-collapse: collapse;
+        border: 1px solid #ddd;
+        line-height: normal;
+        text-align: left;
+        cursor: pointer;
+        vertical-align: middle;
+    }
+
+    table.progressTable tbody th {
+        border: 1px solid #666666;
+        padding: 5px 2px;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    table.progressTable thead th {
+        border-collapse: collapse;
+        border: 1px solid #808080;
+        text-align: center;
+        font-weight: normal;
+        background-color: #CCCCCC;
+        vertical-align: middle;
+        font-weight: bold;
+    }
+
+        table.progressTable thead th:empty {
+            background: transparent;
+            border: none;
+        }
+
+
+@media only screen and (max-width: 760px), (min-device-width: 768px) and (max-device-width: 1024px) {
+
+    /* Force table to not be like tables anymore */
+    table.progressTable,
+    table.progressTable thead,
+    table.progressTable tbody,
+    table.progressTable th,
+    table.progressTable td,
+    table.progressTable tr {
+        display: block;
+        overflow: hidden;
+        -webkit-box-sizing: border-box;
+        -moz-box-sizing: border-box;
+        box-sizing: border-box;
+        float: left;
+        clear: left;
+        width: 100%
+    }
+
+        /* Hide table headers (but not display: none;, for accessibility) */
+        table.progressTable thead tr {
+            position: absolute;
+            top: -9999px;
+            left: -9999px;
+        }
+
+        table.progressTable tr {
+            margin: 0 0 1rem 0;
+        }
+
+            table.progressTable tr:nth-child(odd) {
+                background: #ccc;
+            }
+
+        table.progressTable td {
+            /* Behave  like a "row" */
+            border: none;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 50%;
+        }
+
+            table.progressTable td:before {
+                /* Now like a table header */
+                position: absolute;
+                /* Top/left values mimic padding */
+                top: 0;
+                left: 6px;
+                width: 45%;
+                padding-right: 10px;
+                white-space: nowrap;
+            }
+
+            /*
+		Label the data
+    You could also use a data-* attribute and content for this. That way "bloats" the HTML, this way means you need to keep HTML and CSS in sync. Lea Verou has a clever way to handle with text-shadow.
+		*/
+            table.progressTable td:nth-of-type(1):before {
+                content: "Archivo";
+            }
+
+            table.progressTable td:nth-of-type(2):before {
+                content: "Tamaño";
+            }
+
+            table.progressTable td:nth-of-type(3):before {
+                content: "Progreso";
+            }
+
+            table.progressTable td:nth-of-type(4):before {
+                content: "Eliminar";
+            }
+}
+
+
+/*table.progressTable tfoot th {
+        font-weight: bold;
+        color: #000000;
+        border: 1px solid #ddd;
+        padding: 3px;
+        text-align: right;
+        vertical-align: top;
+        font-size: 11px;
+        background-color: powderblue;
+    }*/
+
+/*table.progressTable tfoot th.total, table.progressTable tbody td.total {
+            background-color: darkgrey;
+            padding: 3px;
+        }*/
+
+
+
+
+
+
+/*.total-progress {
+    text-align: right;
+    font-weight: bold;
+    background-color: chartreuse;
+    margin: 0px;
+    height: 20px
+}*/
+
+/**Fin Control upload**/
+.svg-success {
+    filter: invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);
+    height: 50px;
+    width: 50px;
+}
+.svg-danger {
+    filter: invert(17%) sepia(97%) saturate(5214%) hue-rotate(357deg) brightness(97%) contrast(118%);
+    height: 50px;
+    width: 50px;
+}
+
+/**Begin: ajustar las celdas**/
+.no-gutters2 {
+    margin-right: 0;
+    margin-left: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    > .col, > [class*="col-"]
+        {
+            padding-right: 0;
+            padding-left: 0;
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+}
+/**End: ajustar las celdas**/

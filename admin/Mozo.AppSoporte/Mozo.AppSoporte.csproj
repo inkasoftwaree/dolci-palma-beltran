@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Mappers\ArchivoMapper.cs" />
+    <Compile Remove="Mappers\ReporteMapper.cs" />
+    <Compile Remove="Mappers\SoporteCorreoMapper.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mozo.AppMaestro\Mozo.AppMaestro.csproj" />
+    <ProjectReference Include="..\Mozo.AppSoporte.Interface\Mozo.AppSoporte.Interface.csproj" />
+    <ProjectReference Include="..\Mozo.Comun.Helper\Mozo.Comun.Helper.csproj" />
+    <ProjectReference Include="..\Mozo.DaSoporte.Interface\Mozo.DaSoporte.Interface.csproj" />
+  </ItemGroup>
+
+</Project>

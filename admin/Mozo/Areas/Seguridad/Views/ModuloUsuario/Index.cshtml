@@ -1,0 +1,97 @@
+﻿@model ModuloUsuarioModel
+@{
+    Layout = null;
+}
+<div id="FrmModuloUsuarioIndex" class="col-md-3" data-codigo='@Html2.Codigo(new {CoEmpresa = Model.CoEmpresa, CoPersona = Model.CoPersona, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo })'>
+    @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.Nuevo, CoSize = EnuCommon.Size.Icon, TxTooltip = "Asignar Módulos", HtmlAttributes = new { id = "BtnNuevoModuloUsuario" }, CustomAtributes = new { CoEmpresa = Model.CoEmpresa, CoModulo = Model.CoModulo, CoPerfil = Model.CoPerfil, CoPersona = Model.CoPersona, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } })
+</div>
+<div id="DivModuloUsuario" class="col-md-9"></div>
+
+
+<script type="text/javascript">
+
+    (function (modulousuario, $, undefined) {
+
+        modulousuario.nameSpace = 'modulousuario.';
+
+
+        modulousuario.init = function () {
+            $('#BtnNuevoModuloUsuario').unbind("click").on('click', modulousuario.getById);
+            modulousuario.getAll();
+        };
+
+        modulousuario.insertAndUpdate = function () {
+            if ($("#FrmModuloUsuarioGet").valid()) {
+                let data = $("#FrmModuloUsuarioGet").ToJson();
+                $(data).postX({
+                    url: 'Seguridad/ModuloUsuarioApi/' + MZUtil.accion(data)
+                }).done(function (item) {
+                        modulousuario.getById.call({ codigo: item });
+                        modulousuario.getAll.call({ codigo: PaginaActiva('TblModuloUsuario') });
+                });
+            }
+        };
+
+        modulousuario.getById = function () {
+            let filter = $("#FrmModuloUsuarioIndex").ToJson($(this).ToJson());
+            $(filter).getX({
+                url: 'Seguridad/ModuloUsuario/GetById', flLocal: true
+            }).done(function (d) {
+                var WinModuloUsuarioGet = new WinX({
+                    Id: 'ModuloUsuarioGet',
+                    Titulo: 'Asignar Módulo',
+                    BotonGraba: {
+                        Funcion: modulousuario.nameSpace + 'insertAndUpdate'
+                    }
+                }).Muestra(d);
+            }).always(function () {
+                $('#FrmModuloUsuarioGet').validate(DefaultOptionValidate);
+                $('#FrmModuloUsuarioGet select[id=CoModulo]').change(modulousuario.loadPerfil);
+            });
+        };
+
+
+        modulousuario.getAll = function () {
+            let filter = $("#FrmModuloUsuarioIndex").ToJson();
+            $(filter).getX({
+                url: 'Seguridad/ModuloUsuario/GetAll', flLocal: true
+            }).done(function (d) {
+                $("#DivModuloUsuario").html(d);
+            }).always(function () {
+                $('#DivModuloUsuario > #tblModuloUsuario').tablaFuncional({ funcion: modulousuario.nameSpace + 'getAll' });
+                $({
+                    idContainer: 'DivModuloUsuario', nameSpace: 'modulousuario',
+                    list:
+                        [   
+                            { command: 'delete', function: 'delete' }
+                        ]
+                }).confirm();
+                $('#DivModuloUsuario a[data-toggle="edit-modulousuario"]').unbind("click").on('click', modulousuario.getById);
+            });
+        };
+
+
+        modulousuario.delete = function () {
+            $($(this).get(0)).postX({
+                url: 'Seguridad/ModuloUsuarioApi/Delete'
+            }).always(modulousuario.getAll);
+        };
+
+        modulousuario.loadPerfil = function () {
+            let CoPerfil = $('#FrmModuloUsuarioGet select[id=CoPerfil]');
+            $(CoPerfil).empty();
+            $({ "CoModulo": ToInt($(this).val()) }).getX({
+                url: 'Seguridad/PerfilApi/GetAllActivo'
+            }).done(function (result) {
+                $.each(result, function (i, Item) {
+                    $(CoPerfil).append("<option value=" + Item.CoPerfil + ">" + Item.NoPerfil + "</option>");
+                });
+            });
+        };
+
+
+    }(window.modulousuario = window.modulousuario || {}, jQuery));
+
+    modulousuario.init();
+
+</script>

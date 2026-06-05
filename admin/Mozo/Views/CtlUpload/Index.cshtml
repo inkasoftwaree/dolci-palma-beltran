@@ -1,0 +1,54 @@
+﻿@model CtlUpload
+@{ Layout = null;
+}
+
+
+@if (Model.FlPreview == null || Model.FlPreview == 0)
+{
+    @*<button type="button" class="btn btn-outline-secondary btn-icon"><i class="la la-paperclip"></i></button>*@
+    <label title="@Model.TxTitle" class="btn btn-outline-secondary btn-icon">
+        <i class="la la-paperclip"></i>
+        <input type='file' id='@string.Concat(Model.TxPrefij, "InputFile", Model.Id)' data-codigo='@Html2.Codigo(new {TxAcceptedFormat =Model.TxAcceptedFormat, FlMultiple =Model.FlMultiple, Id = Model.Id, TxPrefij = Model.TxPrefij, CoSendTo =Model.CoSendTo, TxEndProcessFunction =Model.TxEndProcessFunction, FlPreview = Model.FlPreview } )' name='@string.Concat(Model.TxPrefij,"InputFile", Model.Id)' style="display:none;" class='form-control-file' @Model.GetRequired() @Model.GetAcceptedFormat() @Model.GetMultiple() />
+    </label>
+}
+else
+{
+
+    @*<div class="image-input image-input-outline" id="kt_image_4" style="background-image: url(assets/media/users/blank.png)">
+            <div class="image-input-wrapper" style="background-image: url(assets/media/users/100_1.jpg)"></div>
+            <label class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow" data-action="change" data-toggle="tooltip" title="" data-original-title="Change avatar">
+                <i class="fa fa-pen icon-sm text-muted"></i>
+                <input type="file" name="profile_avatar" accept=".png, .jpg, .jpeg" />
+                <input type="hidden" name="profile_avatar_remove" />
+            </label>
+            <span class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow" data-action="cancel" data-toggle="tooltip" title="Cancel avatar">
+                <i class="ki ki-bold-close icon-xs text-muted"></i>
+            </span>
+            <span class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow" data-action="remove" data-toggle="tooltip" title="Remove avatar">
+                <i class="ki ki-bold-close icon-xs text-muted"></i>
+            </span>
+        </div>*@
+
+    <div class="image-input image-input-empty image-input-outline" id='@string.Concat(Model.TxPrefij,"Image", Model.Id)' style="background-image: url(@Url.Content("~/assets/media/users/blank.png"))">
+        <div class="image-input-wrapper" title="@Model.TxTitle" onclick="VerZoomImage(this);" data-codigo='@Model.Data' name='@string.Concat(Model.TxImageName, Model.Id)' id='@string.Concat(Model.TxImageName, Model.Id)' />
+        @*<div class="image-input-wrapper" title="@Model.TituloInputFile" onclick="VerZoomImage(this);" id='@string.Concat("CtlUploadDivImage", @Model.PrefixId)' style="background-image: url(@Url.Content(Model.TxUrl))" />*@
+        <label class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow" data-action="change" data-toggle="tooltip" title="Cambiar imagen" data-original-title="Cambiar imagen">
+            <i class="fa fa-pen icon-sm text-muted"></i>
+            <input type='file' id='@string.Concat(Model.TxPrefij,"InputFile", Model.Id)' data-codigo='@Html2.Codigo(new {TxImageName = Model.TxImageName, TxAcceptedFormat =Model.TxAcceptedFormat, FlMultiple =Model.FlMultiple, Id = Model.Id, TxPrefij = Model.TxPrefij, CoSendTo = Model.CoSendTo, TxEndProcessFunction = Model.TxEndProcessFunction, FlPreview = Model.FlPreview } )' name='@string.Concat(Model.TxPrefij,"InputFile", Model.Id)' style="display:none;" class='form-control-file' @Model.GetRequired() @Model.GetAcceptedFormat() @Model.GetMultiple() />
+            <input type="hidden" name="profile_avatar_remove" />
+        </label>
+        @*<span class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow" data-action="cancel" data-toggle="tooltip" title="Cancelar imagen">
+                    <i class="ki ki-bold-close icon-xs text-muted"></i>
+            </span>
+            <span class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow" data-action="remove" data-toggle="tooltip" title="Remover imagen">
+                    <i class="ki ki-bold-close icon-xs text-muted"></i>
+            </span>*@
+    </div>
+
+}
+
+<script type="text/javascript">
+
+        upload.init('@string.Concat(Model.TxPrefij, "InputFile", Model.Id)');
+
+</script>

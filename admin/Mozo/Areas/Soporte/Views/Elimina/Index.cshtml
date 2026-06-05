@@ -1,0 +1,122 @@
+﻿@model SoporteModel
+@{
+    ViewBag.Title = "Registro de Soportes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    GrupoSeleccionModel Grupo = (GrupoSeleccionModel)ViewBag.Grupo;
+}
+<div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
+    <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+        <div class="d-flex align-items-center flex-wrap mr-2">
+            <h3 class="text-dark font-weight-bold mt-2 mb-2 mr-5">
+                @Grupo.TxTitulo
+            </h3>
+            <span class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-5 bg-gray-200"></span>
+            <!--begin::Search Form-->
+            <div class="d-flex align-items-center" id="kt_subheader_search">
+                <form class="form ml-2" data-codigo='@Html2.Codigo(new { CoEmpresa = Yo.CoEmpresa, CoGrupo = Grupo.CoGrupo })' id="FrmSoporteEliminaIndex">
+                    <div class="card-body p-0 ">
+                        <div class="form-group form-control-sm row">
+                            <div class="col-4">
+                                <input type="date" asp-for="FeIngresoIni" class="form-control form-control-sm form-control-solid" placeholder="Fecha inicio" />
+                            </div>
+                            <div class="col-4">
+                                <input type="date" asp-for="FeIngresoFin" class="form-control form-control-sm form-control-solid" placeholder="Fecha final" />
+                            </div>
+                            <div class="col-3">
+                                <select id="CoEstReg" name="CoEstReg" data-type="int" class="form-control form-control-sm form-control-solid">
+                                    <option selected="selected" value="">Estado</option>
+                                    <option value="1">Cerrado</option>
+                                    <option value="0">Abierto</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group form-control-sm row">
+                            <div class="col-4">
+                                <select id="CoSubClasificacion" name="CoSubClasificacion" class="form-control form-control-sm form-control-solid" asp-items="@ViewBag.SubCategoriaCol">
+                                    <option value="" selected="selected">Categoria</option>
+                                </select>
+                            </div>
+                            <div class="col-5">
+                                <select id="CoEspecialista" name="CoEspecialista" data-type="int" class="form-control form-control-sm form-control-solid" asp-items="@ViewBag.EspecialistaCol">
+                                    <option selected="selected">Especialista</option>
+                                </select>
+                            </div>
+                            <div class="col-3">
+                                <div class="input-icon input-icon-right">
+                                    <input type="number" id="CoSoporte" name="CoSoporte" class="form-control form-control-sm form-control-solid" placeholder="Codigo soporte">
+                                    <span>
+                                        <i id="BtnSoporteBusca" class="flaticon2-search-1 icon-md text-hover-primary"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        @*<div class="d-flex- align-items-center flex-wrap mr-2 d-noner" id="kt_subheader_group_actions">
+                @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.NuevoCabecera, TxValue = "Nuevo", HtmlAttributes = new { id = "BtnSoporteNuevo" }, CustomAtributes = new { CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } })
+            </div>*@
+    </div>
+</div>
+<div class="d-flex flex-column-fluid">
+    <div id="DivSoporteElimina" class="container">
+    </div>
+</div>
+
+@section scripts {
+    <script type="text/javascript">
+        (function (soporteelimina, $, undefined) {
+            soporteelimina.nameSpace = 'soporteelimina.';
+
+            soporteelimina.init = function () {
+                $('#BtnSoporteBusca').unbind('click').on('click', soporteelimina.getAll);
+                $('#kt_body').removeClass('subheader-fixed');
+            };
+
+            soporteelimina.getAll = function () {
+                //let filter = $("#FrmSoporteEliminaIndex").ToJson($(this).ToJson());
+                let filter = $("#FrmSoporteEliminaIndex").ToJson($(this).ToJson());
+                $(filter).getX({
+                    url: 'Soporte/Elimina/GetAll', flLocal: true
+                }).done(function (d) {
+                    $('#DivSoporteElimina').html(d);
+                }).always(function () {
+                    $('#DivSoporteElimina > #TblSoporteElimina').tablaFuncional({ funcion: soporteelimina.nameSpace + 'getAll' });
+                    $({
+                        idContainer: 'DivSoporteElimina', nameSpace: 'soporteelimina',
+                        list:
+                            [
+                                //{ command: 'state', function: 'updateState' },
+                                { command: 'delete', function: 'delete' }
+                            ]
+                    }).confirm();
+                  
+                    $('#DivSoporteElimina button[data-toggle="BtnSoporteAdjunto"]').unbind("click").on('click', { url: 'Soporte/SoporteApi/GetByIdArchivo' }, MZUtil.downloadFile);
+                    $('#DivSoporteElimina button[data-toggle="BtnSeguimientoAdjunto"]').unbind("click").on('click', { url: 'Soporte/SeguimientoApi/GetByIdArchivo' }, MZUtil.downloadFile);
+
+                    $('.infosoporte').on('mouseenter', function () {
+                        $(this).popover('show');
+                    });
+                    //$('#DivSoporte .load-img-empresa').loadImage();
+                });
+            }
+
+
+
+            soporteelimina.delete = function () {
+                $($(this).get(0)).postX({
+                    url: 'Soporte/SoporteApi/Delete'
+                }).always(soporteelimina.getAll);
+            };
+
+
+
+
+        }(window.soporteelimina = window.soporteelimina || {}, jQuery));
+
+        soporteelimina.init();
+    </script>
+
+}

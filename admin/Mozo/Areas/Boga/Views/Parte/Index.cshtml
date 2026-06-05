@@ -1,0 +1,98 @@
+@model ParteModel
+@{
+    ViewBag.Title = "Partes";
+    Layout = null;
+}
+
+<div id="FrmParteIndex" data-codigo='@Html2.Codigo(new { CoEmpresa = Model.CoEmpresa, CoExpediente = Model.CoExpediente, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo  })' class="d-flex flex-column-fluid">
+    <div id="DivParte" class="container">
+    </div>
+</div>
+<script type="text/javascript">
+
+
+    (function (documento, $, undefined) {
+        parte.nameSpace = 'parte.';
+        //Private Property
+        let filterForm = $('#FrmParteIndex').ToJson();
+
+        //Public Method
+        parte.init = function () {
+            $('ul#TabExpediente').unbind('click').on('click',"a#BtnNuevoParte", parte.getById);
+            parte.getAll();
+        };
+
+        parte.getAll = function () {
+            let filter = $("#FrmParteIndex").ToJson($(this).ToJson());
+            $(filter).getX({
+                url: 'Boga/Parte/GetAll', flLocal: true
+            }).done(function (d) {
+                $('#DivParte').html(d);
+            }).always(function () {
+                $('#DivParte > #TblParte').tablaFuncional({ funcion: parte.nameSpace + 'getAll' });
+                $({
+                    idContainer: 'DivParte', nameSpace: 'parte',
+                    list:
+                        [
+                            //{ command: 'state', function: 'updateState' },
+                            { command: 'delete', function: 'delete' }
+                        ]
+                }).confirm();
+                $('#DivParte a[data-toggle="edit-parte"]').unbind("click").on('click', parte.getById);
+            });
+        }
+
+        parte.getById = function () {
+            let filter = $("#FrmParteIndex").ToJson($(this).ToJson());
+            $(filter).getX({
+                url: 'Boga/Parte/GetById', flLocal: true
+            }).done(function (d) {
+                let WinParte = new WinX({
+                    Id: 'Parte',
+                    Titulo: 'Partes',                    
+                    //IsVisibleHeader: 0,
+                    BotonGraba: {
+                        Funcion: parte.nameSpace + 'insertAndUpdate'
+                    }
+                }).Muestra(d);
+            }).always(function () {
+                $('form#FrmParteGet').validate(DefaultOptionValidate);
+                $('button[data-toggle="index-form"]').index();
+            });
+        };
+
+
+
+        parte.insertAndUpdate = function () {
+            if ($("form#FrmParteGet").valid()) {
+                let data = $("form#FrmParteGet").ToJson();
+                $(data).postX({
+                    url: 'Boga/ParteApi/' + MZUtil.accion(data)
+                }).done(function (item) {
+                    parte.getById.call({ 'codigo': item });
+                        parte.getAll();
+                });
+            }
+        };
+
+        parte.delete = function (codigo) {
+            $(codigo).postX({
+                url: 'Boga/ParteApi/Delete'
+            }).always(parte.getAll());
+        };
+
+
+
+        parte.loadDocumento = function (response) {
+            let NoArchivo = $("#FrmDocumentoGet a[id=NoArchivo]");
+            $(NoArchivo).html(response.Archivo.NoArchivoConExtension());
+            $(NoArchivo).data('archivo', response.Archivo);
+        };
+
+
+
+    }(window.parte = window.parte || {}, jQuery));
+
+   parte.init();
+
+</script>

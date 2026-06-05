@@ -1,0 +1,95 @@
+@model MovimientoEstadoModel
+@{
+    ViewBag.Title = "Estado";
+    Layout = null;
+}
+
+<div id="FrmMovimientoEstadoIndex" data-codigo='@Html2.Codigo(new { CoEmpresa = Model.CoEmpresa, CoExpediente = Model.CoExpediente, CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo  })' class="d-flex flex-column-fluid">
+    <div id="DivMovimientoEstado" class="container">
+    </div>
+</div>
+<script type="text/javascript">
+
+
+    (function (movimientoestado, $, undefined) {
+        movimientoestado.nameSpace = 'movimientoestado.';
+        //Private Property
+        let filterForm = $('#FrmMovimientoEstadoIndex').ToJson();
+
+        //Public Method
+        movimientoestado.init = function () {
+            $('ul#TabExpediente').unbind('click').on('click',"a#BtnNuevoMovimientoEstado", movimientoestado.getById);
+            movimientoestado.getAll();
+        };
+
+        movimientoestado.getAll = function () {
+            let filter = $("#FrmMovimientoEstadoIndex").ToJson($(this).ToJson());
+            $(filter).getX({
+                url: 'Boga/MovimientoEstado/GetAll', flLocal: true
+            }).done(function (d) {
+                $('#DivMovimientoEstado').html(d);
+            }).always(function () {
+                $('#DivMovimientoEstado > #TblMovimientoEstado').tablaFuncional({ funcion: movimientoestado.nameSpace + 'getAll' });
+                $({
+                    idContainer: 'DivMovimientoEstado', nameSpace: 'movimientoestado',
+                    list:
+                        [
+                            { command: 'state', function: 'updateState' },
+                            { command: 'delete', function: 'delete' }
+                        ]
+                }).confirm();
+                $('#DivMovimientoEstado a[data-toggle="edit-movimientoestado"]').unbind("click").on('click', movimientoestado.getById);
+            });
+        }
+
+        movimientoestado.getById = function () {
+            let filter = $("#FrmMovimientoEstadoIndex").ToJson($(this).ToJson());
+            $(filter).getX({
+                url: 'Boga/MovimientoEstado/GetById', flLocal: true
+            }).done(function (d) {
+                let WinMovimientoEstado = new WinX({
+                    Id: 'MovimientoEstado',
+                    Titulo: 'Estado',
+                    //Tamano: Mozo.LargoModal.Grande,
+                    IsVisibleHeader: 0,
+                    BotonGraba: {
+                        Funcion: movimientoestado.nameSpace + 'insertAndUpdate'
+                    }
+                }).Muestra(d);
+            }).always(function () {
+                $('form#FrmMovimientoEstadoGet').validate(DefaultOptionValidate);
+                //$('button[data-toggle="index-form"]').index();
+            });
+        };
+
+
+
+        movimientoestado.insertAndUpdate = function () {
+            if ($("form#FrmMovimientoEstadoGet").valid()) {
+                let data = $("form#FrmMovimientoEstadoGet").ToJson();
+                $(data).postX({
+                    url: 'Boga/MovimientoEstadoApi/' + MZUtil.accion(data)
+                }).done(function (item) {
+                        expedientetab.GetByIdHead();
+                        movimientoestado.getById.call({ 'codigo': item });                        
+                        movimientoestado.getAll();
+                });
+            }
+        };
+
+        movimientoestado.delete = function (codigo) {
+            $(codigo).postX({
+                url: 'Boga/MovimientoEstadoApi/Delete'
+            }).always(movimientoestado.getAll());
+        };
+
+
+     
+
+
+
+    }(window.movimientoestado = window.movimientoestado || {}, jQuery));
+
+   movimientoestado.init();
+
+</script>

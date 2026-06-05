@@ -1,0 +1,6 @@
+Buscar 		= 	btn-info		Icono = fa fa-search
+Grabar 		= 	btn-primary		Icono = fa fa-floppy-o
+Salir		= 	btn-warning		Icono = fa fa-times
+Nuevo 		= 	btn-add-todo	Icono = fa fa-plus
+Eliminar	= 	btn-danger		Icono = fa fa-trash-o
+

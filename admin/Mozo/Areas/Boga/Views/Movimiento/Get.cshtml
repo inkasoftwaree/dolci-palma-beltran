@@ -1,0 +1,75 @@
+@model MovimientoModel
+@{ Layout = null;}
+<form class='kt-form' id ='FrmMovimientoGet' data-codigo='@Html2.Codigo(new {CoEstadoPagina = Model.CoEstadoPagina })' >
+<div class='kt-portlet__body'>
+<div class='form-group row'>
+<label class='col-md-3 col-form-label' for='CoEmpresa' >Empresa</label>
+<div class="col-md-9">
+<input type='number' class='form-control' asp-for="CoEmpresa" required='required' />
+</div>
+</div>
+<div class='form-group row'>
+<label class='col-md-3 col-form-label' for='CoExpediente' >Expediente</label>
+<div class="col-md-9">
+<input type='number' class='form-control' asp-for="CoExpediente" required='required' />
+</div>
+</div>
+@Html.hidden(x => x.CoMovimiento)
+<div class='form-group row'>
+<label class='col-md-3 col-form-label' for='CoAreaAnterior' >Areaanterior</label>
+<div class="col-md-9">
+<input type='number' class='form-control' asp-for="CoAreaAnterior" required='required' />
+</div>
+</div>
+<div class='form-group row'>
+<label class='col-md-3 col-form-label' for='CoResponsableAnterior' >Responsableanterior</label>
+<div class="col-md-9">
+<input type='number' class='form-control' asp-for="CoResponsableAnterior" required='required' />
+</div>
+</div>
+<div class='form-group row'>
+<label class='col-md-3 col-form-label' for='CoAreaActual' >Areaactual</label>
+<div class="col-md-9">
+<input type='number' class='form-control' asp-for="CoAreaActual" required='required' />
+</div>
+</div>
+<div class='form-group row'>
+<label class='col-md-3 col-form-label' for='CoResponsableActual' >Responsableactual</label>
+<div class="col-md-9">
+<input type='number' class='form-control' asp-for="CoResponsableActual" required='required' />
+</div>
+</div>
+<div class='form-group row'>
+<label class='col-md-3 col-form-label' for='FeMovimiento' >Movimiento</label>
+<div class="col-md-9">
+<input type='text' class='form-control' asp-for="FeMovimiento" maxlength='14' required='required' />
+</div>
+</div>
+</div>
+</form>
+<script type="text/javascript">
+
+$(function () {
+$('#FrmMovimientoGet').validate(DefaultOptionValidate);
+});
+
+GrabaMovimiento = function () {
+if ($('#FrmMovimientoGet').valid()) {
+let data = $('#FrmMovimientoGet').ToJson();
+$.ajax({
+url: '@Url.Action("Graba","MovimientoApi", new { area= "Boga" })',
+method: 'POST',
+dataType: 'json',
+contentType: 'application/json; charset=utf-8',
+data: JSON.stringify(data),
+success: function (d) {
+if (d.success == true) {
+let Item = d.data;
+GetMovimiento.call({ 'codigo': Item });
+GetsMovimiento();
+}
+}
+ });
+}
+}
+</script>

@@ -1,0 +1,135 @@
+﻿@model ModuloModel
+@{
+    ViewBag.Title = "Modulos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!--begin::Subheader-->
+<div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
+    <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+        <div class="d-flex align-items-center flex-wrap mr-2">
+            <h3 class="text-dark font-weight-bold mt-2 mb-2 mr-5">
+                Modulos
+            </h3>
+            <span class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-5 bg-gray-200"></span>
+            <!--begin::Search Form-->
+            <div class="d-flex align-items-center" id="kt_subheader_search">
+                <form class="ml-5" id="FrmModuloIndex" >
+                    <div class="input-group input-group-sm input-group-solid" style="max-width: 175px">
+                        <input type="text" class="form-control" placeholder="Buscar..." id="generalSearch">
+                        <div class="input-group-append">
+                            <span class="input-group-text">
+                                <span class="svg-icon">
+                                    <!--begin::Svg Icon | path:assets/media/svg/icons/General/Search.svg-->
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                        <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                            <rect x="0" y="0" width="24" height="24" />
+                                            <path d="M14.2928932,16.7071068 C13.9023689,16.3165825 13.9023689,15.6834175 14.2928932,15.2928932 C14.6834175,14.9023689 15.3165825,14.9023689 15.7071068,15.2928932 L19.7071068,19.2928932 C20.0976311,19.6834175 20.0976311,20.3165825 19.7071068,20.7071068 C19.3165825,21.0976311 18.6834175,21.0976311 18.2928932,20.7071068 L14.2928932,16.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" />
+                                            <path d="M11,16 C13.7614237,16 16,13.7614237 16,11 C16,8.23857625 13.7614237,6 11,6 C8.23857625,6 6,8.23857625 6,11 C6,13.7614237 8.23857625,16 11,16 Z M11,18 C7.13400675,18 4,14.8659932 4,11 C4,7.13400675 7.13400675,4 11,4 C14.8659932,4 18,7.13400675 18,11 C18,14.8659932 14.8659932,18 11,18 Z" fill="#000000" fill-rule="nonzero" />
+                                        </g>
+                                    </svg>
+                                    <!--end::Svg Icon-->
+                                </span>
+                                <!--<i class="flaticon2-search-1 icon-sm"></i>-->
+                            </span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <!--end::Search Form-->
+        </div>
+        <div class="d-flex- align-items-center flex-wrap mr-2 d-noner" id="kt_subheader_group_actions">
+            @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.NuevoCabecera, TxValue = "Nuevo", HtmlAttributes = new { id = "btnNuevoModulo" }, CustomAtributes = new { CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } })
+        </div>
+    </div>
+</div>
+
+
+
+<div class="d-flex flex-column-fluid">
+    <div id="DivModulo" class="container">
+    </div>
+</div>
+
+    @section scripts {
+        <script type="text/javascript">
+
+
+            (function (modulo, $, undefined) {
+                modulo.nameSpace = 'modulo.';
+
+                modulo.init = function () {
+                    $('#btnNuevoModulo').unbind("click").on('click', modulo.getById);
+                    modulo.getAll();
+                };
+
+                modulo.getAll = function () {
+                    let filter = $("#FrmModuloIndex").ToJson();
+                    $(filter).getX({
+                        url: 'Seguridad/Modulo/GetAll', flLocal:true
+                    }).done(function (d) {
+                        $("#DivModulo").html(d);
+                    }).always(function () {
+                        $('#DivModulo > #tblModulo').tablaFuncional({ funcion: modulo.nameSpace + 'getAll' });
+                        $({
+                            idContainer: 'DivModulo', nameSpace: 'modulo',
+                            list:
+                                [
+                                    { command: 'state', function: 'updateState' },
+                                    { command: 'delete', function: 'delete' }
+                                ]
+                        }).confirm();
+                        $('#DivModulo a[data-toggle="edit-modulo"]').unbind("click").on('click', modulo.getById);
+                    });
+                };
+
+                modulo.getById = function () {
+                    let filter = $("#FrmModuloGetById").ToJson($(this).ToJson());
+                    $(filter).getX({
+                        url: 'Seguridad/Modulo/GetById', flLocal: true
+                    }).done(function (d) {
+                        var WinModulo = new WinX({
+                            Id: 'Modulo',
+                            Titulo: 'Asignar Módulo',
+                            BotonGraba: {
+                                Funcion: modulo.nameSpace + 'insertAndUpdate'
+                            }
+                        }).Muestra(d);
+                    }).always(function () {
+                        $('#FrmModuloGetById').validate(DefaultOptionValidate);
+                    });
+                };
+
+                modulo.insertAndUpdate = function () {
+                    if ($("#FrmModuloGetById").valid()) {
+                        let data = $("#FrmModuloGetById").ToJson();
+                        $(data).postX({
+                            url:  'Seguridad/ModuloApi/' + MZUtil.accion(data)
+                        }).done(function (item) {
+                            modulo.getById.call({ codigo: item });
+                            modulo.getAll.call({ codigo: PaginaActiva('TblModuloUsuario') });                            
+                        });
+                    }
+                };
+
+
+                modulo.delete = function () {
+                    $($(this).get(0)).postX({
+                        url: 'Seguridad/ModuloApi/Delete'
+                    }).always(modulo.getAll);
+                };
+
+
+                modulo.updateState = function () {
+                    $($(this).get(0)).postX({
+                        url: 'Seguridad/ModuloApi/UpdateState'
+                    }).always(modulo.getAll);
+                };
+
+
+            }(window.modulo = window.modulo || {}, jQuery));
+
+            modulo.init();
+
+
+        </script>
+    }

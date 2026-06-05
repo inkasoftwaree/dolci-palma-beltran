@@ -1,0 +1,39 @@
+﻿@model ExpedienteModel
+
+@{
+    Layout = null;
+}
+<div class="alert-icon">
+    <i class="fas fa-swatchbook"></i>
+</div>
+<div class="alert-text">
+    <div class="row">
+        <div class="col-6">
+            <a href="#" class="d-flex align-items-center text-dark text-hover-primary font-size-h5 font-weight-bold mr-3">
+                @string.Concat("Exp.: ", Model.NuExpediente.CerosIzquierda(4), "-", Model.NuAnno)  <span class="label label-lg label-light-info label-inline mr-2">@Model.NoEstado</span>
+            </a>
+        </div>
+        <div class="col-6 text-right">
+            <a href="#" class="text-dark-50 text-hover-primary font-weight-bold mr-lg-2 mr-2 mb-lg-0 mb-2">
+                @string.Concat("Responsable ", Model.NoResponsable)
+            </a>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-6">
+            <a href="#" class="text-dark-50 text-hover-primary font-weight-bold mr-lg-8 mr-5 mb-lg-0 mb-2">
+                @Model.NoMateria
+            </a>
+        </div>
+        <div class="col-6 text-right">
+            <a href="#" class="text-dark-50 text-hover-primary font-weight-bold mr-lg-2 mr-2 mb-lg-0 mb-2">
+                @Model.NoArea
+            </a>
+        </div>
+    </div>
+</div>
+<div class="alert-close">
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true"><i class="ki ki-close"></i></span>
+    </button>
+</div>

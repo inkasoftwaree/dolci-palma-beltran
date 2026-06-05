@@ -1,0 +1,54 @@
+﻿@model ModuloUsuarioModel
+@inject Maestro.Tipo Tipo
+@{ Layout = null; }
+
+<form class="kt-form" data-codigo='@Html2.Codigo(new {CoEmpresa = Model.CoEmpresa, CoModuloUsuario = Model.CoModuloUsuario, CoModulo = Model.CoModulo, CoPersona = Model.CoPersona, CoEstadoPagina = Model.CoEstadoPagina})' id="FrmConfigModuloSoporte">
+    <div class="kt-portlet__body">
+        <div class="row last">
+            <label class="col-md-6"> Grupo de soporte del usuario especialista</label>
+            <div class="col-md-6">
+                <select asp-for="CoGrupo" required asp-items="@Tipo.GetAllActivo(new TipoModel() {CoEmpresa CoGrupo = Enu.Maestro.CoGrupo.Soporte.Grupo })" class="form-control">
+                    <option selected="selected" value="">@CO_Constante.menSeleccionHtmlSelect</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script type="text/javascript">
+
+
+    $(function () {
+        $('#FrmConfigModuloSoporte').validate(DefaultOptionValidate);
+    });
+
+
+
+    GrabaConfigModuloSoporte = function () {
+        if ($("#FrmConfigModuloSoporte").valid()) {
+            let data = $.extend({}, $("#FrmConfigModuloSoporte").ToJson(), $(this).ToJson());
+            $.ajax({
+                url:'@Url2.Get("GrabaConfiguracion", "ModuloUsuarioApi", "Seguridad")',
+                type: 'POST',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                cache: false,
+                data: JSON.stringify(data),
+                success: function (d) {
+                    if (d.success == true) {
+                        let Item = d.data;
+                        GetsModuloUsuario.call({ codigo: Item});
+                        GetConfigModuloSoporte.call({ codigo: Item});
+                    }
+                }
+            });
+        }
+    }
+
+
+
+
+
+
+
+</script>

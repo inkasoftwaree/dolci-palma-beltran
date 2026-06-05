@@ -1,0 +1,460 @@
+@model PersonaModel
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_LayoutLogin.cshtml";
+
+    List<SelectListItem> TipoDocumentoCol = ViewBag.TipoDocumentoCol;
+
+
+    string NoCelularW = null;
+
+
+    List<string> TelefonoCol = new List<string>();
+    List<string> CelularCol = new List<string>();
+    //if (Yo.NoCelular.NoNulo())
+    string NoTelefono = null;
+    string NoCelular = null;
+    if (NoTelefono == null)
+    {
+        foreach (string Tel in NoTelefono.StringToParagraph(" "))
+        {
+            if (Tel.NoNulo())
+            {
+                TelefonoCol.Add(Tel);
+            }
+        }
+    }
+
+    //if (Yo.NoCelular.NoNulo())
+    if (NoCelular == null)
+    {
+        foreach (string Tel in NoCelular.StringToParagraph(" "))
+        {
+            if (Tel.NoNulo())
+            {
+                if (Tel.Contains("W"))
+                {
+                    NoCelularW = Tel.Replace("W", "");
+                }
+                else
+                {
+                    CelularCol.Add(Tel);
+                }
+            }
+        }
+    }
+
+}
+
+<!--begin::Login-->
+<div class="login login-4 wizard d-flex flex-column flex-lg-row flex-column-fluid wizard" id="kt_login">
+    <!--begin::Content-->
+    <div class="login-container d-flex flex-center flex-row flex-row-fluid order-2 order-lg-1 flex-row-fluid bg-white py-lg-0 pb-lg-0 pt-15 pb-12">
+        <!--begin::Container-->
+        <div class="login-content login-content-signup d-flex flex-column">
+            <!--begin::Aside Top-->
+            <div class="d-flex flex-column-auto flex-column px-10">
+                <!--begin::Aside header-->
+                <a href="#" class="login-logo pb-lg-4 pb-10">
+                    <img src="@Url2.Get("GetByIdArchivo", "EmpresaApi", "Maestro", new PersonaModel() {CoEmpresa= Yo.CoEmpresa })" class="max-h-70px" alt="Logo" />
+                </a>
+                <!--end::Aside header-->
+                <!--begin: Wizard Nav-->
+                <div class="wizard-nav pt-5 pt-lg-15 pb-10">
+                    <!--begin::Wizard Steps-->
+                    <div class="wizard-steps d-flex flex-column flex-sm-row">
+
+                        <!--begin::Wizard Step 1 Nav-->
+                        <div class="wizard-step flex-grow-1 flex-basis-0" data-wizard-type="step" data-wizard-state="current">
+                            <div class="wizard-wrapper pr-7">
+                                <div class="wizard-icon">
+                                    <i class="wizard-check ki ki-check"></i>
+                                    <span class="wizard-number">1</span>
+                                </div>
+                                <div class="wizard-label">
+                                    <h3 class="wizard-title">Cuenta</h3>
+                                    <div class="wizard-desc">Detalle</div>
+                                </div>
+                                <span class="svg-icon pl-6">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                        <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                            <polygon points="0 0 24 0 24 24 0 24" />
+                                            <rect fill="#000000" opacity="0.3" transform="translate(8.500000, 12.000000) rotate(-90.000000) translate(-8.500000, -12.000000)" x="7.5" y="7.5" width="2" height="9" rx="1" />
+                                            <path d="M9.70710318,15.7071045 C9.31657888,16.0976288 8.68341391,16.0976288 8.29288961,15.7071045 C7.90236532,15.3165802 7.90236532,14.6834152 8.29288961,14.2928909 L14.2928896,8.29289093 C14.6714686,7.914312 15.281055,7.90106637 15.675721,8.26284357 L21.675721,13.7628436 C22.08284,14.136036 22.1103429,14.7686034 21.7371505,15.1757223 C21.3639581,15.5828413 20.7313908,15.6103443 20.3242718,15.2371519 L15.0300721,10.3841355 L9.70710318,15.7071045 Z" fill="#000000" fill-rule="nonzero" transform="translate(14.999999, 11.999997) scale(1, -1) rotate(90.000000) translate(-14.999999, -11.999997)" />
+                                        </g>
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                        <!--end::Wizard Step 1 Nav-->
+                        <!--begin::Wizard Step 1 Nav-->
+                        <div class="wizard-step flex-grow-1 flex-basis-0" data-wizard-type="step">
+                            <div class="wizard-wrapper pr-7">
+                                <div class="wizard-icon">
+                                    <i class="wizard-check ki ki-check"></i>
+                                    <span class="wizard-number">2</span>
+                                </div>
+                                <div class="wizard-label">
+                                    <h3 class="wizard-title">Nombre</h3>
+                                    <div class="wizard-desc">Detalle</div>
+                                </div>
+                                <span class="svg-icon pl-6">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                        <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                            <polygon points="0 0 24 0 24 24 0 24" />
+                                            <rect fill="#000000" opacity="0.3" transform="translate(8.500000, 12.000000) rotate(-90.000000) translate(-8.500000, -12.000000)" x="7.5" y="7.5" width="2" height="9" rx="1" />
+                                            <path d="M9.70710318,15.7071045 C9.31657888,16.0976288 8.68341391,16.0976288 8.29288961,15.7071045 C7.90236532,15.3165802 7.90236532,14.6834152 8.29288961,14.2928909 L14.2928896,8.29289093 C14.6714686,7.914312 15.281055,7.90106637 15.675721,8.26284357 L21.675721,13.7628436 C22.08284,14.136036 22.1103429,14.7686034 21.7371505,15.1757223 C21.3639581,15.5828413 20.7313908,15.6103443 20.3242718,15.2371519 L15.0300721,10.3841355 L9.70710318,15.7071045 Z" fill="#000000" fill-rule="nonzero" transform="translate(14.999999, 11.999997) scale(1, -1) rotate(90.000000) translate(-14.999999, -11.999997)" />
+                                        </g>
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                        <!--end::Wizard Step 1 Nav-->
+                        <!--begin::Wizard Step 2 Nav-->
+                        <div class="wizard-step flex-grow-1 flex-basis-0" data-wizard-type="step">
+                            <div class="wizard-wrapper pr-7">
+                                <div class="wizard-icon">
+                                    <i class="wizard-check ki ki-check"></i>
+                                    <span class="wizard-number">3</span>
+                                </div>
+                                <div class="wizard-label">
+                                    <h3 class="wizard-title">Dirección</h3>
+                                    <div class="wizard-desc">Detalle</div>
+                                </div>
+                                <span class="svg-icon pl-6">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                        <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                            <polygon points="0 0 24 0 24 24 0 24" />
+                                            <rect fill="#000000" opacity="0.3" transform="translate(8.500000, 12.000000) rotate(-90.000000) translate(-8.500000, -12.000000)" x="7.5" y="7.5" width="2" height="9" rx="1" />
+                                            <path d="M9.70710318,15.7071045 C9.31657888,16.0976288 8.68341391,16.0976288 8.29288961,15.7071045 C7.90236532,15.3165802 7.90236532,14.6834152 8.29288961,14.2928909 L14.2928896,8.29289093 C14.6714686,7.914312 15.281055,7.90106637 15.675721,8.26284357 L21.675721,13.7628436 C22.08284,14.136036 22.1103429,14.7686034 21.7371505,15.1757223 C21.3639581,15.5828413 20.7313908,15.6103443 20.3242718,15.2371519 L15.0300721,10.3841355 L9.70710318,15.7071045 Z" fill="#000000" fill-rule="nonzero" transform="translate(14.999999, 11.999997) scale(1, -1) rotate(90.000000) translate(-14.999999, -11.999997)" />
+                                        </g>
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                        <!--end::Wizard Step 2 Nav-->
+                        <!--begin::Wizard Step 3 Nav-->
+                        <div class="wizard-step flex-grow-1 flex-basis-0" data-wizard-type="step">
+                            <div class="wizard-wrapper">
+                                <div class="wizard-icon">
+                                    <i class="wizard-check ki ki-check"></i>
+                                    <span class="wizard-number">4</span>
+                                </div>
+                                <div class="wizard-label">
+                                    <h3 class="wizard-title">Completado</h3>
+                                    <div class="wizard-desc">Enviar</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--end::Wizard Step 3 Nav-->
+                    </div>
+                    <!--end::Wizard Steps-->
+                </div>
+                <!--end: Wizard Nav-->
+            </div>
+            <!--end::Aside Top-->
+            <!--begin::Signin-->
+            <div class="login-form">
+                <!--begin::Form-->
+                <form class="form px-10" novalidate="novalidate" data-codigo='@Html2.Codigo(new { CoEmpresa = Yo.CoEmpresa })' id="FrmRegistro">
+                    <!--begin: Wizard Step 1-->
+                    <div class="" data-wizard-type="step-content" data-wizard-state="current">
+                        <!--begin::Title-->
+                        <div class="pb-10 pb-lg-12">
+                            <h3 class="font-weight-bolder text-dark font-size-h2 font-size-h1-lg">Crear Cuenta</h3>
+                            <div class="text-muted font-weight-bold font-size-h4">
+                                Ya tienes una cuenta?
+                                <a href="@Url2.Get("Login", "Account")" class="text-primary font-weight-bolder">Ingresar</a>
+                            </div>
+                        </div>
+                        <!--begin::Title-->
+                        <!--begin::Form Group-->
+                        <div class="form-group">
+                            <label class="font-size-h6 font-weight-bolder text-dark">Correo</label>
+                            <input type="email" class="form-control form-control-solid h-auto py-7 px-6 rounded-lg border-0 font-size-h6" id="NoCorreo" name="NoCorreo" placeholder="Correo electrónico" value="" required />
+                            <span class="form-text text-muted">Por favor ingrese el correo electronico.</span>
+                        </div>
+                        <!--end::Form Group-->
+                        <!--begin::Form Group-->
+                        <div class="form-group">
+                            <label class="font-size-h6 font-weight-bolder text-dark">Télefono y/o celular</label>
+                            <input type="text" class="form-control form-control-solid h-auto py-7 px-6 rounded-lg border-0 font-size-h6" id="NoTelefono" name="NoTelefono" placeholder="Télefono y/o celular" value="" />
+                            <span class="form-text text-muted">Por favor ingrese el Télefono y/o celular.</span>
+                        </div>
+                        <!--end::Form Group-->
+                    </div>
+                    <!--end: Wizard Step 1-->
+                    <!--begin: Wizard Step 2-->
+                    <div class="" data-wizard-type="step-content">
+                        <!--begin::Title-->
+                        <div class="pb-10 pb-lg-12">
+                            <h3 class="font-weight-bolder text-dark font-size-h2 font-size-h1-lg">Nombres</h3>
+                            <div class="text-muted font-weight-bold font-size-h4">Ingreso documento y nombres</div>
+                        </div>
+                        <!--begin::Title-->
+                        <!--begin::Form Group-->
+                        <div class="form-group">
+                            <label class="font-size-h6 font-weight-bolder text-dark">Documento</label>
+                            <div class="input-group input-group-lg">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">
+                                        <select asp-for="CoTipoDocumento" data-type="int" class="form-control form-control-solid h-auto border-0 font-size-h6" required>
+                                            @foreach (SelectListItem Item in TipoDocumentoCol)
+                                            {
+                                                if (Model.CoEstadoPagina == EnuCommon.CoEstadoPagina.Nuevo)
+                                                {
+                                                    if (Item.Selected == true)
+                                                    {
+                                                        <option selected="selected" value="@Item.Value">@Item.Text</option>
+                                                    }
+                                                    else
+                                                    {
+                                                        <option value="@Item.Value">@Item.Text</option>
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    if (Item.Value.Num() == Model.CoTipoDocumento)
+                                                    {
+                                                        <option selected="selected" value="@Item.Value">@Item.Text</option>
+                                                    }
+                                                    else
+                                                    {
+                                                        <option value="@Item.Value">@Item.Text</option>
+                                                    }
+                                                }
+                                            }
+                                        </select>
+                                    </span>
+                                </div>
+                                <input type="text" id="NuDocumento" name="NuDocumento" class="form-control form-control-solid h-auto py-7 px-6 rounded-lg border-0 font-size-h6" placeholder="Número" value="" required />
+                            </div>
+                            <span class="form-text text-muted">Por favor ingrese el tipo y el número de documento.</span>
+                        </div>
+                        <!--end::Form Group-->
+                        <!--begin::Form Group-->
+                        <div class="form-group">
+                            <label class="font-size-h6 font-weight-bolder text-dark">Nombre y/o razón social</label>
+                            <input type="text" class="form-control form-control-solid h-auto py-7 px-6 rounded-lg border-0 font-size-h6" id="NoPersona" name="NoPersona" placeholder="Nombre" value="" required />
+                            <span class="form-text text-muted">Por favor ingrese el nombre o razón social.</span>
+                        </div>
+                        <!--end::Form Group-->
+                        <!--begin::Row-->
+                        <div class="row">
+                            <div class="col-xl-6">
+                                <!--begin::Input-->
+                                <div class="form-group">
+                                    <label class="font-size-h6 font-weight-bolder text-dark">Apellido paterno</label>
+                                    <input type="text" class="form-control form-control-solid h-auto py-7 px-6 rounded-lg border-0 font-size-h6" id="NoApellidoP" name="NoApellidoP" placeholder="Apellido paterno" value="" />
+                                    <span class="form-text text-muted">Por favor ingrese el apellido paterno.</span>
+                                </div>
+                                <!--end::Input-->
+                            </div>
+                            <div class="col-xl-6">
+                                <!--begin::Input-->
+                                <div class="form-group">
+                                    <label class="font-size-h6 font-weight-bolder text-dark">Apellido materno</label>
+                                    <input type="text" class="form-control form-control-solid h-auto py-7 px-6 rounded-lg border-0 font-size-h6" id="NoApellidoM" name="NoApellidoM" placeholder="Apellido materno" value="" />
+                                    <span class="form-text text-muted">Por favor ingrese el apellido materno.</span>
+                                </div>
+                                <!--end::Input-->
+                            </div>
+                        </div>
+                        <!--end::Row-->
+                    </div>
+                    <!--end: Wizard Step 2-->
+                    <!--begin: Wizard Step 3-->
+                    <div class="pb-5" data-wizard-type="step-content">
+                        <!--begin::Title-->
+                        <div class="pt-lg-0 pt-5 pb-15">
+                            <h3 class="font-weight-bolder text-dark font-size-h2 font-size-h1-lg">Detalles de la dirección</h3>
+                        </div>
+                        <!--begin::Title-->
+                        <!--begin::Row-->
+                        <div class="row">
+                            <div class="col-xl-12">
+                                <!--begin::Input-->
+                                <div class="form-group">
+                                    <label class="font-size-h6 font-weight-bolder text-dark">Dirección</label>
+                                    <textarea id="NoDireccion" name="NoDireccion" rows="3" style="overflow: hidden; overflow-wrap: break-word; resize: none; height: 35px;" maxlength="300" placeholder="Dirección" class="form-control form-control-solid h-auto py-7 px-6 border-0 rounded-lg font-size-h6" required></textarea>
+                                    <span class="form-text text-muted">Por favor ingrese la dirección.</span>
+                                </div>
+                                <!--end::Input-->
+                            </div>
+                        </div>
+                        <!--end::Row-->
+                        <div class="row">
+                            <div class="col-xl-4">
+                                <label class="font-size-h6 font-weight-bolder text-dark">Departamento</label>
+                                <select asp-for="CoDepartamento" class="form-control form-control-solid h-auto py-7 px-5 border-0 rounded-lg font-size-h6" asp-items="ViewBag.DepartamentoCol" data-url="@Url2.Get("GetsProvincia","UbigeoApi","Maestro")" required>
+                                    <option value=""></option>
+                                </select>
+                                <span class="form-text text-muted">Seleccione el departamento.</span>
+                            </div>
+                            <div class="col-xl-4">
+                                <label class="font-size-h6 font-weight-bolder text-dark">Provincia</label>
+                                <select asp-for="CoProvincia" class="form-control form-control-solid h-auto py-7 px-5 border-0 rounded-lg font-size-h6" asp-items="ViewBag.ProvinciaCol" data-url="@Url2.Get("GetsDistrito","UbigeoApi","Maestro")" required>
+                                    <option value=""></option>
+                                </select>
+                                <span class="form-text text-muted">Seleccione el provincia.</span>
+                            </div>
+                            <div class="col-xl-4">
+                                <label class="font-size-h6 font-weight-bolder text-dark">Distrito</label>
+                                <select asp-for="CoDistrito" class="form-control form-control-solid h-auto py-7 px-5 border-0 rounded-lg font-size-h6" asp-items="ViewBag.DistritoCol" required>
+                                    <option value=""></option>
+                                </select>
+                                <span class="form-text text-muted">Seleccione el distrito.</span>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <!--end: Wizard Step 3-->
+                    <!--begin: Wizard Step 4-->
+                    <div class="pb-5" data-wizard-type="step-content">
+                        <!--begin::Title-->
+                        <div class="pt-lg-0 pt-5 pb-15">
+                            <h3 class="font-weight-bolder text-dark font-size-h2 font-size-h1-lg">Casi Completado</h3>
+                            <div class="text-muted font-weight-bold font-size-h4">¡Complete su registro y hágase miembro, presione el boton ENVIAR!</div>
+                        </div>
+                        <!--end::Title-->
+                        <!--begin::Section-->
+                        <h4 class="font-weight-bolder mb-3">Configuración de la cuenta:</h4>
+                        <div class="text-dark-50 font-weight-bold line-height-lg mb-8" id="DivResultStep1">
+                            <div>Nick Stone</div>
+                            <div>+12233434-34</div>
+                            <div>nick.stone@gmail.com</div>
+                        </div>
+                        <!--end::Section-->
+                        <!--begin::Section-->
+                        <h4 class="font-weight-bolder mb-3">Documento y Nombres completos:</h4>
+                        <div class="text-dark-50 font-weight-bold line-height-lg mb-8" id="DivResultStep2">
+                            <div>Nick Stone</div>
+                            <div>+12233434-34</div>
+                            <div>nick.stone@gmail.com</div>
+                        </div>
+                        <!--end::Section-->
+                        <!--begin::Section-->
+                        <h4 class="font-weight-bolder mb-3">Detalle de la dirección:</h4>
+                        <div class="text-dark-50 font-weight-bold line-height-lg mb-8" id="DivResultStep3">
+                            <div>Address Line 1</div>
+                            <div>Address Line 2</div>
+                            <div>Melbourne 3000, VIC, Australia</div>
+                        </div>
+                        <!--end::Section-->
+                        <!--begin::Section-->
+                        <h4 class="font-weight-bolder mb-3">Canales de soporte:</h4>
+                        <div class="text-dark-50 font-weight-bold line-height-lg mb-8">
+
+                            @if (TelefonoCol.Count > 0)
+                            {
+
+                                <i class="icon-2x text-dark-50 flaticon-support" style="margin-right:3px;"> Teléfono</i>
+                                <ul>
+                                    @foreach (string Tel in TelefonoCol)
+                                    {
+                                        <li>@Tel</li>
+                                    }
+                                </ul>
+
+                            }
+
+                            @if (CelularCol.Count > 0)
+                            {
+
+                                <i class="icon-2x text-dark-50 flaticon-support"></i>
+                                <ul>
+                                    @foreach (string Tel in CelularCol)
+                                    {
+                                        <li>@Tel</li>
+                                    }
+                                </ul>
+                            }
+                            @if (NoCelularW.NoNulo())
+                            {
+
+                                <h6><a target="_blank" href="https://wa.me/@NoCelularW/"><i style="font-size: 40px; padding-right:5px;" class="icon-2x la socicon-whatsapp text-success"></i>@NoCelularW</a></h6>
+
+                            }
+                            <div><i class="icon-2x text-dark-50 flaticon-email"></i> @ViewBag.NoCorreo</div>
+                            <div>
+                                Lunes a Viernes: de 08:00 am a 8:00 pm<br />
+                                Sábados: Previa Cita
+                            </div>
+                        </div>
+                        <!--end::Section-->
+                    </div>
+                    <!--end: Wizard Step 4-->
+                    <!--begin: Wizard Actions-->
+                    <div class="d-flex justify-content-between pt-7">
+                        <div class="mr-2">
+                            <button type="button" class="btn btn-light-primary font-weight-bolder font-size-h6 pr-8 pl-6 py-4 my-3 mr-3" data-wizard-type="action-prev">
+                                <span class="svg-icon svg-icon-md mr-2">
+                                    <!--begin::Svg Icon | path:assets/media/svg/icons/Navigation/Left-2.svg-->
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                        <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                            <polygon points="0 0 24 0 24 24 0 24" />
+                                            <rect fill="#000000" opacity="0.3" transform="translate(15.000000, 12.000000) scale(-1, 1) rotate(-90.000000) translate(-15.000000, -12.000000)" x="14" y="7" width="2" height="10" rx="1" />
+                                            <path d="M3.7071045,15.7071045 C3.3165802,16.0976288 2.68341522,16.0976288 2.29289093,15.7071045 C1.90236664,15.3165802 1.90236664,14.6834152 2.29289093,14.2928909 L8.29289093,8.29289093 C8.67146987,7.914312 9.28105631,7.90106637 9.67572234,8.26284357 L15.6757223,13.7628436 C16.0828413,14.136036 16.1103443,14.7686034 15.7371519,15.1757223 C15.3639594,15.5828413 14.7313921,15.6103443 14.3242731,15.2371519 L9.03007346,10.3841355 L3.7071045,15.7071045 Z" fill="#000000" fill-rule="nonzero" transform="translate(9.000001, 11.999997) scale(-1, -1) rotate(90.000000) translate(-9.000001, -11.999997)" />
+                                        </g>
+                                    </svg>
+                                    <!--end::Svg Icon-->
+                                </span>Anterior
+                            </button>
+                        </div>
+
+                        <div>
+                            <button class="btn btn-primary font-weight-bolder font-size-h6 pl-8 pr-4 py-4 my-3" data-wizard-type="action-submit" type="button" id="BtnRegistrar">
+                                Enviar
+                                <span class="svg-icon svg-icon-md ml-2">
+                                    <!--begin::Svg Icon | path:assets/media/svg/icons/Navigation/Right-2.svg-->
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                        <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                            <polygon points="0 0 24 0 24 24 0 24" />
+                                            <rect fill="#000000" opacity="0.3" transform="translate(8.500000, 12.000000) rotate(-90.000000) translate(-8.500000, -12.000000)" x="7.5" y="7.5" width="2" height="9" rx="1" />
+                                            <path d="M9.70710318,15.7071045 C9.31657888,16.0976288 8.68341391,16.0976288 8.29288961,15.7071045 C7.90236532,15.3165802 7.90236532,14.6834152 8.29288961,14.2928909 L14.2928896,8.29289093 C14.6714686,7.914312 15.281055,7.90106637 15.675721,8.26284357 L21.675721,13.7628436 C22.08284,14.136036 22.1103429,14.7686034 21.7371505,15.1757223 C21.3639581,15.5828413 20.7313908,15.6103443 20.3242718,15.2371519 L15.0300721,10.3841355 L9.70710318,15.7071045 Z" fill="#000000" fill-rule="nonzero" transform="translate(14.999999, 11.999997) scale(1, -1) rotate(90.000000) translate(-14.999999, -11.999997)" />
+                                        </g>
+                                    </svg>
+                                    <!--end::Svg Icon-->
+                                </span>
+                            </button>
+                            <button type="button" class="btn btn-primary font-weight-bolder font-size-h6 pl-8 pr-4 py-4 my-3" data-wizard-type="action-next">
+                                Siguiente
+                                <span class="svg-icon svg-icon-md ml-2">
+                                    <!--begin::Svg Icon | path:assets/media/svg/icons/Navigation/Right-2.svg-->
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                        <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                            <polygon points="0 0 24 0 24 24 0 24" />
+                                            <rect fill="#000000" opacity="0.3" transform="translate(8.500000, 12.000000) rotate(-90.000000) translate(-8.500000, -12.000000)" x="7.5" y="7.5" width="2" height="9" rx="1" />
+                                            <path d="M9.70710318,15.7071045 C9.31657888,16.0976288 8.68341391,16.0976288 8.29288961,15.7071045 C7.90236532,15.3165802 7.90236532,14.6834152 8.29288961,14.2928909 L14.2928896,8.29289093 C14.6714686,7.914312 15.281055,7.90106637 15.675721,8.26284357 L21.675721,13.7628436 C22.08284,14.136036 22.1103429,14.7686034 21.7371505,15.1757223 C21.3639581,15.5828413 20.7313908,15.6103443 20.3242718,15.2371519 L15.0300721,10.3841355 L9.70710318,15.7071045 Z" fill="#000000" fill-rule="nonzero" transform="translate(14.999999, 11.999997) scale(1, -1) rotate(90.000000) translate(-14.999999, -11.999997)" />
+                                        </g>
+                                    </svg>
+                                    <!--end::Svg Icon-->
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    <!--end: Wizard Actions-->
+                </form>
+                <!--end::Form-->
+            </div>
+            <!--end::Signin-->
+        </div>
+        <!--end::Container-->
+    </div>
+    <!--begin::Content-->
+    <!--begin::Aside-->
+    <div class="login-aside order-1 order-lg-2 bgi-no-repeat bgi-position-x-right">
+        <div class="login-conteiner bgi-no-repeat bgi-position-x-right bgi-position-y-bottom" style="background-image: url(@Url.Content("~/assets/media/svg/illustrations/login-visual-4.svg"));">
+            <!--begin::Aside title-->
+            <h3 class="pt-lg-40 pl-lg-20 pb-lg-0 pl-10 py-20 m-0 d-flex justify-content-lg-start font-weight-boldest display5 display1-lg text-white">
+                Bienvenido
+                <br />a nuestra
+                <br />página
+            </h3>
+            <!--end::Aside title-->
+        </div>
+    </div>
+    <!--end::Aside-->
+</div>
+<!--end::Login-->

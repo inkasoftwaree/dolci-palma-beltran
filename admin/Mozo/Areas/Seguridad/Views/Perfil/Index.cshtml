@@ -1,0 +1,126 @@
+﻿@model PerfilModel
+@{
+    ViewBag.Title = "Perfiles";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
+    <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+        <div class="d-flex align-items-center flex-wrap mr-2">
+            <h3 class="text-dark font-weight-bold mt-2 mb-2 mr-5">
+                Perfiles
+            </h3>
+            <span class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-5 bg-gray-200"></span>
+            <!--begin::Search Form-->
+            <div class="d-flex align-items-center" id="kt_subheader_search">
+                <form class="ml-5" id="FrmPerfilIndex">
+                    <div class="card-body">
+                        <select asp-for="CoModulo" data-type="int" class="form-control" required="required" asp-items="@ViewBag.ModuloCol">
+                            <option selected="selected" value="">Módulo</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="d-flex- align-items-center flex-wrap mr-2 d-noner" id="kt_subheader_group_actions">
+            @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.NuevoCabecera, TxValue = "Nuevo", HtmlAttributes = new { id = "btnNuevoPerfil" }, CustomAtributes = new { CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } })
+        </div>
+    </div>
+</div>
+<div class="d-flex flex-column-fluid">
+    <div id="DivPerfil" class="container">
+    </div>
+</div>
+
+
+
+@section scripts {
+    <script type="text/javascript">
+
+
+        (function (perfil, $, undefined) {
+            perfil.nameSpace = 'perfil.';
+
+
+            perfil.init = function () {
+                $('#btnNuevoPerfil').unbind('click').on('click', perfil.getById);
+                $('#FrmPerfilIndex select[id=CoModulo]').unbind('change').on('change', perfil.getAll);
+            };
+
+            perfil.getAll = function () {
+                let filter = $("#FrmPerfilIndex").ToJson($(this).ToJson());
+                $(filter).getX({
+                    url: 'Seguridad/Perfil/GetAll', flLocal: true
+                }).done(function (d) {
+                    $('#DivPerfil').html(d);
+                }).always(function () {
+                    $('#DivPerfil > #TblPerfil').tablaFuncional({ funcion: perfil.nameSpace + 'getAll' });
+                    $({
+                        idContainer: 'DivPerfil', nameSpace: 'perfil',
+                        list:
+                            [
+                                { command: 'state', function: 'updateState' },
+                                { command: 'delete', function: 'delete' }
+                            ]
+                    }).confirm();
+                    $('#DivPerfil a[data-toggle="edit-perfil"]').unbind("click").on('click', perfil.getById);
+                });
+            };
+
+            perfil.getById = function () {
+                if ($('#FrmPerfilIndex select[id=CoModulo]').val() == '') {
+                    msgAdvertencia('Seleccione un modulo'); return false;
+                } else if ($('#FrmPerfilIndex select[id=CoModulo]').val() == -1 || $('#FrmPerfilIndex select[id=CoModulo]').val() == -2) {
+                    msgAdvertencia('El módulo de Seguridad y Maestro, no se puede añadir Perfiles'); return false;
+                }
+                let filter = $(this).ToJson();
+                filter.CoModulo = $('#FrmPerfilIndex select[id=CoModulo]').val();
+                $(filter).getX({
+                    url: 'Seguridad/Perfil/GetById', flLocal: true
+                }).done(function (d) {
+                    let WinPerfil = new WinX({
+                        Id: 'Perfil',
+                        Titulo: 'Perfil',
+                        BotonGraba: {
+                            Funcion: perfil.nameSpace + 'insertAndUpdate'
+                        }
+                    }).Muestra(d);
+                }).always(function () {
+                    $('#FrmPerfilGetById').validate(DefaultOptionValidate);
+                });
+            };              
+
+            perfil.insertAndUpdate = function () {
+                if ($("#FrmPerfilGetById").valid()) {
+                    let data = $("#FrmPerfilGetById").ToJson();
+                    $(data).postX({
+                        url: 'Seguridad/PerfilApi/' + MZUtil.accion(data)
+                    }).done(function (item) {
+                        perfil.getById.call({ 'codigo': item });
+                        perfil.getAll();
+                    });
+                }
+            };
+
+            perfil.delete = function () {
+                $($(this).get(0)).postX({
+                    url: 'Seguridad/PerfilApi/Delete'
+                }).always(perfil.getAll);
+            };
+
+            perfil.updateState = function () {
+                $($(this).get(0)).postX({
+                    url: 'Seguridad/PerfilApi/UpdateState'
+                }).always(perfil.getAll);
+            };
+
+
+
+        }(window.perfil = window.perfil || {}, jQuery));
+
+
+        perfil.init();
+
+    </script>
+
+}

@@ -1,0 +1,16 @@
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.DaBoga.Interface\bin\Debug\netcoreapp3.1\Mozo.DaBoga.Interface.deps.json
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.DaBoga.Interface\bin\Debug\netcoreapp3.1\Mozo.DaBoga.Interface.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.DaBoga.Interface\bin\Debug\netcoreapp3.1\Mozo.DaBoga.Interface.pdb
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.DaBoga.Interface\bin\Debug\netcoreapp3.1\Mozo.Comun.Helper.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.DaBoga.Interface\bin\Debug\netcoreapp3.1\Mozo.Comun.IData.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.DaBoga.Interface\bin\Debug\netcoreapp3.1\Mozo.Entity.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.DaBoga.Interface\bin\Debug\netcoreapp3.1\Mozo.Comun.Helper.pdb
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.DaBoga.Interface\bin\Debug\netcoreapp3.1\Mozo.Comun.IData.pdb
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.DaBoga.Interface\bin\Debug\netcoreapp3.1\Mozo.Entity.pdb
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.DaBoga.Interface\obj\Debug\netcoreapp3.1\Mozo.DaBoga.Interface.AssemblyInfoInputs.cache
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.DaBoga.Interface\obj\Debug\netcoreapp3.1\Mozo.DaBoga.Interface.AssemblyInfo.cs
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.DaBoga.Interface\obj\Debug\netcoreapp3.1\Mozo.DaBoga.Interface.csproj.CoreCompileInputs.cache
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.DaBoga.Interface\obj\Debug\netcoreapp3.1\Mozo.DaBoga.Interface.csproj.CopyComplete
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.DaBoga.Interface\obj\Debug\netcoreapp3.1\Mozo.DaBoga.Interface.dll
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.DaBoga.Interface\obj\Debug\netcoreapp3.1\Mozo.DaBoga.Interface.pdb
+D:\Desarrollo\dolcipalmabeltran\admin\Mozo.DaBoga.Interface\obj\Debug\netcoreapp3.1\Mozo.DaBoga.Interface.csprojAssemblyReference.cache

@@ -1,0 +1,48 @@
+﻿@model IEnumerable<ClienteModel>
+@{Layout = null;}
+@if (Model.Count() > 0)
+{
+    
+        <div @Glo.PagerId("TblCliente")  class="row d-none d-md-flex d-lg-flex d-xl-flex div-table-cell-head">
+            <div class="col-md-2">Fecha</div>
+            <div class="col-md-3">Cliente</div>
+            <div class="col-md-5">Detalle</div>
+            <div class="col-md-1" title="Es Opinion?" ></div>
+            <div class="col-md-1"></div>
+        </div>
+        @foreach (ClienteModel Item in Model)
+        {
+    <div class="row div-table-cell-body" scope="row">
+        <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Fecha</div>
+        <div class="col-9 col-sm-9 col-md-2">@Html2.StateRow(Item.CoEstReg) @Item.FeCre.FechaHora()</div>
+        <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left text-bold-700">Cliente</div>
+        <div class="col-9 col-sm-9 col-md-3">@Item.NoCliente - @Item.NoCargo</div>
+
+        <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left">Detalle</div>
+        <div class="col-9 col-sm-9 col-md-5 text-left"> @Item.TxOpinion.Text(100)</div>
+
+        <div class="d-md-none d-lg-none d-xl-none d-sm-block col-3 col-sm-3 div-table-cell-head-left" title="Es opinión?">Opi?</div>
+        <div class="col-9 col-sm-9 col-md-1 text-left">@(Item.FlOpinion == 1 ? "Si":"No")</div>
+
+        <div class="d-md-none d-lg-none d-xl-none d-sm-block col-sm-3 col-3 div-table-cell-head-left"></div>
+        <div class="col-sm-9 col-9 col-md-1 text-center">
+
+            @(new List<Button>() {
+                                           new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, CoSize=EnuCommon.Size.Icon, TxCommand="edit", CustomAtributes=new { CoEmpresa = Item.CoEmpresa, CoCliente = Item.CoCliente,  CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion} },
+                                           new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Check, CoSize=EnuCommon.Size.Icon,TxCommand="state", CustomAtributes=new {CoEmpresa = Item.CoEmpresa, CoCliente = Item.CoCliente,   CoEstReg = Item.CoEstReg } },
+                                           new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, CoSize=EnuCommon.Size.Icon, TxCommand="delete", CustomAtributes=new { CoEmpresa = Item.CoEmpresa, CoCliente = Item.CoCliente } }
+             }.MenuRow("cliente"))
+
+        </div>
+    </div>
+        }
+
+
+
+}
+@Glo.Pager()
+
+
+
+
+

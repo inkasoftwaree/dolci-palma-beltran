@@ -1,0 +1,130 @@
+﻿@model BlogModel
+@{
+    ViewBag.Title = "Blog";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
+    <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+        <div class="d-flex align-items-center flex-wrap mr-2">
+            <h3 class="text-dark font-weight-bold mt-2 mb-2 mr-5">
+                Blog
+            </h3>
+            <span class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-5 bg-gray-200"></span>
+            <div class="d-flex align-items-center" id="kt_subheader_search">
+                <form class='ml-5' id='FrmBlogIndex' data-codigo='@Html2.Codigo(new {CoEmpresa = Yo.CoEmpresa})'>
+                </form>
+            </div>
+        </div>
+        <div class="d-flex- align-items-center flex-wrap mr-2 d-noner" id="kt_subheader_group_actions">
+            @Html2.button(new Button() { CoTipoBoton = EnuCommon.CoTipoBoton.NuevoCabecera, TxValue = "Nuevo", HtmlAttributes = new { id = "BtnNuevoBlog" }, CustomAtributes = new { CoEstadoPagina = EnuCommon.CoEstadoPagina.Nuevo } })
+        </div>
+    </div>
+</div>
+
+    <div class="d-flex flex-column-fluid">
+        <div id="DivBlog" class="container">
+        </div>
+    </div>
+
+
+
+@section scripts {
+    <script type="text/javascript">
+
+
+
+    (function (blog, $, undefined) {
+        blog.nameSpace = 'blog.';
+        //Private Property
+        let FilterForm = $('#FrmBlogIndex').ToJson();
+
+        //Public Method
+        blog.init = function () {
+            $('#BtnNuevoBlog').unbind('click').on('click', blog.getById);
+            blog.getAll();
+        };
+
+        blog.getAll = function () {
+            let filter = $("#FrmBlogIndex").ToJson($(this).ToJson());
+            $(filter).getX({
+                url:  'Empresa/Blog/GetAll', flLocal: true
+            }).done(function (d) {
+                $('#DivBlog').html(d);
+            }).always(function () {
+                $('#DivBlog > #TblBlog').tablaFuncional({ funcion: blog.nameSpace + 'getAll' });
+                $({
+                    idContainer: 'DivBlog', nameSpace: 'blog',
+                    list:
+                        [
+                            { command: 'state', function: 'updateState' },
+                            { command: 'delete', function: 'delete' }
+                        ]
+                }).confirm();
+                $('#DivBlog a[data-toggle="edit-blog"]').unbind("click").on('click', blog.getById);
+            });
+        }
+
+        blog.getById = function () {
+            let filter = $("#FrmBlogIndex").ToJson($(this).ToJson());
+            $(filter).getX({
+                url: 'Empresa/Blog/GetById', flLocal: true
+            }).done(function (d) {
+                let WinBlog = new WinX({
+                    Id: 'Blog',
+                    Titulo: 'Blog',
+                    Tamano: Mozo.LargoModal.Grande,
+                    BotonGraba: {
+                        Funcion: blog.nameSpace + 'insertAndUpdate'
+                    }
+                }).Muestra(d);
+            }).always(function () {
+                $('#FrmBlogGet').validate(DefaultOptionValidate);
+                $('button[data-toggle="index-form"]').index();
+            });
+        };
+
+        blog.insertAndUpdate = function () {
+            if ($("#FrmBlogGet").valid()) {
+                let data = $("#FrmBlogGet").ToJson();
+                let NoArchivo = $("#FrmBlogGet input[id=NoArchivo]");
+                data.Archivo = $(NoArchivo).data('archivo');
+                $(data).postX({
+                    url: 'Empresa/BlogApi/' + MZUtil.accion(data)
+                }).done(function (item) {
+                        blog.getById.call({ 'codigo': item });
+                        blog.getAll();                    
+                });
+            }
+        };
+
+        blog.delete = function () {
+            $($(this).get(0)).postX({
+                url: 'Empresa/BlogApi/Delete'
+            }).always(blog.getAll());
+        };
+
+
+        blog.updateState = function () {
+            $($(this).get(0)).postX({
+                url: 'Empresa/BlogApi/UpdateState'
+            }).always(blog.getAll);
+        };
+
+
+
+
+        blog.loadImage = function (response) {
+            let NoArchivo = $("#FrmBlogGet input[id=NoArchivo]");
+            $(NoArchivo).val(response.Archivo.NoArchivoConExtension());
+            $(NoArchivo).data('archivo', response.Archivo);
+        };
+
+
+
+    }(window.blog = window.blog || {}, jQuery));
+
+   blog.init();
+
+    </script>
+}

@@ -1,0 +1,222 @@
+﻿@{
+    string NoCelularW = null;
+
+
+    List<string> TelefonoCol = new List<string>();
+    List<string> CelularCol = new List<string>();
+
+    if (Yoo.NoTelefono.NoNulo())
+    {
+        foreach (string Tel in Yoo.NoCelular.StringToParagraph(" "))
+        {
+            if (Tel.NoNulo())
+            {
+                TelefonoCol.Add(Tel);
+            }
+        }
+    }
+
+
+    if (Yoo.NoCelular.NoNulo())
+    {
+        foreach (string Tel in Yoo.NoCelular.StringToParagraph(" "))
+        {
+            if (Tel.NoNulo())
+            {
+                if (Tel.Contains("W"))
+                {
+                    NoCelularW = Tel.Replace("W", "");
+                }
+                else
+                {
+                    CelularCol.Add(Tel);
+                }
+            }
+        }
+    }
+
+}
+
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>@Yoo.NoEmpresa | Conciliador</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="~/favicon.ico" />
+    <link rel="stylesheet" href="~/css/animate.css">
+    <link rel="stylesheet" href="~/css/flaticon.css">
+    <link rel="stylesheet" href="~/css/font-awesome.min.css">
+    <link rel="stylesheet" href="~/css/bootstrap.css">
+    <link rel="stylesheet" href="~/css/magnific-popup.css">
+    <link rel="stylesheet" href="~/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="~/css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="~/css/flexslider.css">
+    <link rel="stylesheet" href="~/css/style.css">
+    <link href="~/css/sweetalert2.css" rel="stylesheet" type="text/css" />
+
+
+
+    @RenderSection("Styles", required: false)
+</head>
+
+<body>
+    <div id="boga-page">
+        <a href="#" class="js-boga-nav-toggle boga-nav-toggle"><i></i></a>
+        <!-- Sidebar Section -->
+        <aside id="boga-aside">
+            <!-- Logo -->
+            <div class="boga-logo">
+                @*<a href="@Url.Action("Index", "Home", new {area= System.DBNull.Value })"><img src="~/images/logo.png" alt="@Yoo.NoEmpresa"></a>*@
+                <a href="@Url.Action("Index", "Home", new {area= System.DBNull.Value })"><img src="@Url2.Get("GetByIdArchivo","HomeApi",new  EmpresaModel { CoEmpresa = Yoo.CoEmpresa })" alt="@Yoo.NoEmpresa"></a>
+                <h1><a href="index.html">@Yoo.NoEmpresa</a> <span>Conciliadores</span></h1>
+            </div>
+            <!-- Menu -->
+            <nav id="boga-main-menu">
+                <ul>
+                    <li @(ViewBag.ActivePage == EnuBogaExt.ActivePage.Home.Index ? "class=active" : "")><a href='@Url.Action("Index", "Home", new {area= System.DBNull.Value })'><i class="fa fa-star"></i> Inicio</a></li>
+                    <li @(ViewBag.ActivePage == EnuBogaExt.ActivePage.Home.About ? "class=active" : "")><a href='@Url.Action("About", "Home", new {area= System.DBNull.Value })'><i class="fa fa-star"></i> Acerca de</a></li>
+                    <li @(ViewBag.ActivePage == EnuBogaExt.ActivePage.Rubro.Index ? "class=active" : "")><a href='@Url.Action("Index", "Rubro", new {area= System.DBNull.Value })'><i class="fa fa-star"></i> Servicios</a></li>
+                    <li @(ViewBag.ActivePage == EnuBogaExt.ActivePage.Service.Index ? "class=active" : "")><a href='@Url.Action("Index", "ServicioEmpresa", new {area= System.DBNull.Value })'><i class="fa fa-star"></i> Materias Conciliables</a></li>
+                    <li @(ViewBag.ActivePage == EnuBogaExt.ActivePage.Home.Faq ? "class=active" : "")><a href='@Url.Action("Faq", "Home", new {area= System.DBNull.Value })'><i class="fa fa-star"></i> Preguntas frecuentes</a></li>
+                    <li @(ViewBag.ActivePage == EnuBogaExt.ActivePage.Also.Index ? "class=active" : "")><a href='@Url.Action("Index", "Also", new {area= System.DBNull.Value })'><i class="fa fa-star"></i> Tener en cuenta</a></li>
+                    <li @(ViewBag.ActivePage == EnuBogaExt.ActivePage.Blog.Index ? "class=active" : "")><a href='@Url.Action("Index", "Blog", new {area= System.DBNull.Value })'><i class="fa fa-star"></i> Blog</a></li>
+                    <li style="padding-bottom: 15px;" @(ViewBag.ActivePage == EnuBogaExt.ActivePage.Home.Contact ? "class=active" : "")><a href='@Url.Action("Contact", "Home", new {area= System.DBNull.Value })'><i class="fa fa-star"></i> Contacto</a></li>
+
+                    <li><a href='#'><i class="fa fa-star-and-crescent"></i> Mesa de partes virtuales</a></li>
+                    <li style="padding-bottom: 20px;"><a href='#'><i class="fa fa-star-and-crescent"></i> Audiencia virtual</a></li>
+
+                    @if (TelefonoCol.Count > 0)
+                    {
+                        <li>
+                            <i class="fa fa-phone-square-alt" style="margin-right:3px;"></i> Teléfono
+                            <ul style="display:list-item!important">
+                                @foreach (string Tel in TelefonoCol)
+                                {
+                                    if (Tel.NoNulo())
+                                    {
+                                        <li style="padding-left:20px;">@Tel</li>
+                                    }
+                                }
+                            </ul>
+                        </li>
+                    }
+
+                    @if (CelularCol.Count > 0)
+                    {
+                        <li>
+                            <i class="fa fa-phone-alt" style="margin-right:3px;"></i> Celular
+                            <ul style="display:list-item!important">
+                                @foreach (string Tel in CelularCol)
+                                {
+                                    <li style="padding-left:20px;">@Tel</li>
+                                }
+                            </ul>
+                        </li>
+                    }
+                </ul>
+
+                @if (NoCelularW.NoNulo())
+                {
+
+                    <h6><a target="_blank" href="https://wa.me/@NoCelularW/"><i style="font-size: 40px; padding-right:5px;" class="icon fab fa-whatsapp text-success"></i>@NoCelularW</a></h6>
+
+                }
+            </nav>
+            <!-- Info -->
+            <!-- Sidebar Footer -->
+            <div class="boga-footer">
+                <ul>
+                    <li><a title="Facebook" href="@Yoo.NoUrlFacebook" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+                    <li><a title="Twitter" href="@Yoo.NoUrlTwitter" target="_blank"><i class="fab fa-twitter"></i></a></li>
+                    @* <li><a title="instagram" href="#"><i class="fab fa-instagram"  target="_blank"></i></a></li>*@
+                    <li><a title="Linkedin" href="@Yoo.NoUrlLinkedLn" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
+                </ul>
+            </div>
+            <div class="copyright text-center">
+                <p>&copy; 2020</p>
+            </div>
+        </aside>
+        <!-- Main Section -->
+        <div id="boga-main">
+            @RenderBody()
+            <!-- Slider -->
+            <!-- Footer -->
+            <div id="boga-footer2">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-12 text-center">
+                            <div class="boga-logo">
+                                <a href="@Url.Action("Index", "Home", new {area= System.DBNull.Value })"><img src="@Url2.Get("GetByIdArchivo","HomeApi",new  EmpresaModel { CoEmpresa = Yoo.CoEmpresa })" alt="Logo"></a>
+                                <h2 class="text-center">@Yoo.NoEmpresa<span>Conciliadores</span></h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 text-left">
+                            <div class="boga-footer">
+                                <p>&copy; 2020 @Yoo.NoEmpresa.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 text-center">
+                            @if (TelefonoCol.Count > 0)
+                            {
+
+
+                                <ul>
+                                    @foreach (string Tel in TelefonoCol)
+                                    {
+
+                                        <li><i class="fa fa-phone-square-alt"></i> @Tel</li>
+
+                                    }
+                                </ul>
+
+                            }
+
+                            @if (CelularCol.Count > 0)
+                            {
+                                <ul>
+                                    @foreach (string Tel in CelularCol)
+                                    {
+                                        <li><i class="fa fa-phone-alt"></i> @Tel</li>
+                                    }
+
+                                    @if (NoCelularW.NoNulo())
+                                    {
+
+                                        <li>
+                                            <h6><a target="_blank" href="https://wa.me/@NoCelularW/"><i style="font-size: 40px; padding-right:5px;" class="icon fab fa-whatsapp text-success"></i>@NoCelularW</a></h6>
+                                        </li>
+                                    }
+
+                                </ul>
+
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Js -->
+            <script src="~/js/jquery.min.js"></script>
+            <script src="~/js/modernizr-2.6.2.min.js"></script>
+            <script src="~/js/jquery.easing.1.3.js"></script>
+            <script src="~/js/bootstrap.min.js"></script>
+            <script src="~/js/jquery.waypoints.min.js"></script>
+            <script src="~/js/jquery.flexslider-min.js"></script>
+            <script src="~/js/sticky-kit.min.js"></script>
+            <script src="~/js/jquery.magnific-popup.min.js"></script>
+            <script src="~/js/owl.carousel.min.js"></script>
+            <script src="~/js/jquery-validation/jquery.validate.min.js"></script>
+            <script src="~/js/main.js"></script>
+            <script src="~/js/sweetalert2.js"></script>
+            @RenderSection("scripts", required: false)
+        </div>
+
+
+    </div>
+</body>
+</html>

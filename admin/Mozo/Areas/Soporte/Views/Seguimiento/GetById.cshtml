@@ -1,0 +1,122 @@
+﻿@model Tuple<SeguimientoModel, CtlUpload>
+@{
+    Layout = null;
+    SeguimientoModel Seguimiento = Model.Item1;
+    CtlUpload File = Model.Item2;
+    //SelectList TipoDocumentoCol = ViewBag.TipoDocumentoCol;
+
+    SelectList TipoTiempoList = new SelectList(new List<TipoModel>()
+        {
+            new TipoModel(){NoTipo ="Minuto", CoTipo=1},
+            new TipoModel(){NoTipo ="Hora", CoTipo=2},
+            new TipoModel(){NoTipo ="Dia", CoTipo=3},
+        }, "CoTipo", "NoTipo", Seguimiento.CoTipoTiempo);
+}
+
+<form class="form" data-codigo='@Html2.Codigo(new { CoEmpresa = Seguimiento.CoEmpresa, CoSoporte = Seguimiento.CoSoporte, CoSeguimiento = Seguimiento.CoSeguimiento, CoEstadoPagina = Seguimiento.CoEstadoPagina })' id="FrmSeguimientoGet">
+    <div class="card-body">
+        <h3 class="font-size-lg text-dark font-weight-bold mb-6">Fecha y hora:</h3>
+        <div class='mb-7'>
+            <div class="row">
+                <div class="col-md-5 col-6 col-sm-6">
+                    <div class="form-group">
+                        <input id="FeIngreso" name="FeIngreso" value="@Seguimiento.FeIngreso" type="date" required class="form-control form-control-solid" />
+                        <span class="form-text text-dark-75">Ingreso</span>
+                       
+                    </div>
+                </div>
+                <div class="col-md-4 col-6 col-sm-6">
+                    <div class="form-group">
+                        <input type="time" id="HoIngreso" name="HoIngreso" value="@Seguimiento.HoIngreso" required class="form-control form-control-solid" />
+                        <span class="form-text text-dark-75">Hora</span>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 col-sm-6">
+                    <div class="form-group" title="Duración">
+                        <input type="number" id="NuDuracion" name="NuDuracion" value="@Seguimiento.NuDuracion" class="form-control form-control-solid" />
+                        <span class="form-text text-dark-75">
+                            <select id="CoTipoTiempo" name="CoTipoTiempo" data-type="int" asp-items="@TipoTiempoList" class="input-xs bg-transparent border-0">
+                            </select>
+
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="font-size-lg text-dark font-weight-bold mb-6">Seguimiento:</h3>
+        <div class='mb-7'>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <textarea id="TxSeguimiento" name="TxSeguimiento" maxlength="700" placeholder="Seguimiento" class="form-control form-control-solid">@Seguimiento.TxSeguimiento</textarea>
+                        <span class="form-text text-dark-75">Seguimiento</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <textarea id="TxSoporte" name="TxSoporte" maxlength="700" placeholder="Solución" class="form-control form-control-solid">@Seguimiento.TxSoporte</textarea>
+                        <span class="form-text text-dark-75">Solución</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group row last">
+
+                <div class="col-md-1 col-3 col-sm-3">
+                    @await Html.PartialAsync("~/Views/CtlUpload/Index.cshtml", File)
+                    <input type="hidden" id="NoArchivo" name="NoArchivo" />
+                </div>
+                <div class="col-md-2 col-4 col-sm-4">
+                    @*<button type="button" class="btn btn-success btn-icon"><i class="la la-paperclip"></i></button>*@
+
+                    <button type="button" data-codigo='@Html2.Codigo(new {CoEmpresa = Seguimiento.CoEmpresa, CoSoporte =  Seguimiento.CoSoporte, CoSeguimiento =  Seguimiento.CoSeguimiento})' id="BtnSeguimientoArchivo" title="Adjunto" class="btn btn-outline-secondary btn-icon">
+                        <i class="@Seguimiento.NoExtension.Minuscula()"></i>
+                    </button>
+                </div>
+
+              
+
+
+                @*<div class="col-md-2 col-4 col-sm-4">
+
+            @await Html.PartialAsync("~/Views/CtlUpload/Index.cshtml", File)
+
+            @if (Seguimiento.Archivo != null)
+            {
+
+                <input type="hidden" id="NoArchivo" name="NoArchivo" value="@Seguimiento.Archivo.NoArchivoConExtension" />
+            }
+            else
+            {
+                <input type="hidden" id="NoArchivo" name="NoArchivo" />
+            }
+
+        </div>
+        <div class="col-md-4 col-8 col-sm-8">
+            @if (Seguimiento.Archivo != null)
+            {
+                <a href="#" target="_blank" class="btn btn-text-dark-50 btn-icon-primary font-weight-bold btn-hover-bg-light mr-3">
+                    <i class="@Seguimiento.Archivo.NoExtension.Minuscula()"></i> Archivo
+                </a>
+
+                <a target="_blank" href="@Url2.Get("GetArchivo","Seguimiento","Soporte", new {CoSeguimiento = Seguimiento.CoSeguimiento } )" id="LnkArchivo" class="@Seguimiento.Archivo.NoExtension.Minuscula()" title="@Seguimiento.Archivo.NoArchivoConExtension">»</a>
+            }
+            else
+            {
+                <a href="#" id="LnkArchivo" class="" title=""></a>
+            }
+        </div>*@
+            </div>
+
+
+        </div>
+        </div>
+</form>
+<script type="text/javascript">
+
+    $("#FrmSeguimientoGet #BtnSeguimientoArchivo").unbind("click").on('click', { url: 'Soporte/SeguimientoApi/GetByIdArchivo' }, MZUtil.downloadFile);
+    //$('#FrmSoporteGet #LnkArchivo').downloadFile({ url: 'Soporte/SoporteApi/GetByIdArchivo' });
+</script>

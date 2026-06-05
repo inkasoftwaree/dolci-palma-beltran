@@ -1,0 +1,49 @@
+﻿@model ModuloModel
+@{ Layout = null; }
+<form class="form" data-codigo='@Html2.Codigo(new { CoModulo = Model.CoModulo, CoEstadoPagina = Model.CoEstadoPagina})' id="FrmModuloGetById">
+    <div class="card-body">
+        <div class='form-group row'>
+            <label class="col-md-3 col-form-label" for="NuOrden">Orden</label>
+            <div class="col-md-9">
+                <input type="number" class="form-control form-control-solid" asp-for="NuOrden" required="required" />
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-md-3 col-form-label" for="NoModulo">Nombre</label>
+            <div class="col-md-9">
+                <input type="text" class="form-control form-control-solid" asp-for="NoModulo" required="required" />
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-md-3 col-form-label" for="NoArea">Area</label>
+            <div class="col-md-9">
+                <input type="text" class="form-control form-control-solid" asp-for="NoArea" required="required" />
+            </div>
+
+        </div>
+        <div class="form-group row ">
+            <label class="col-md-3 col-form-label" for="NoModuloDescripcion">Descripción</label>
+            <div class="col-md-9">
+                <textarea asp-for="NoModuloDescripcion" class="form-control form-control-solid" required="required"></textarea>
+            </div>
+        </div>
+        <div class="form-group row ">
+            <label class="col-md-3 col-form-label" for="NoIcono">Icono</label>
+            <div class="col-md-9">
+                <input type="text" class="form-control form-control-solid" maxlength="100" asp-for="NoIcono" />
+            </div>
+        </div>
+        <div class="form-group row last">
+            <label class="col-md-3 col-form-label" for="FlArea">Utilizar como</label>
+            <div class="col-md-9">
+
+                <label class="checkbox">
+                    <input type="checkbox" name="FlArea" id="FlArea" @(Model.FlArea == 1 ? "checked=checked" : "") /> Área
+                    <span></span>
+                </label>
+
+
+            </div>
+        </div>
+    </div>
+</form>

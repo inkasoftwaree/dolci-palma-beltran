@@ -1,0 +1,9 @@
+D:\Desarrollo\Mozo\Mozo.BlMaestro\bin\Release\netcoreapp3.1\Mozo.BlMaestro.deps.json
+D:\Desarrollo\Mozo\Mozo.BlMaestro\bin\Release\netcoreapp3.1\Mozo.BlMaestro.dll
+D:\Desarrollo\Mozo\Mozo.BlMaestro\bin\Release\netcoreapp3.1\Mozo.BlMaestro.pdb
+D:\Desarrollo\Mozo\Mozo.BlMaestro\obj\Release\netcoreapp3.1\Mozo.BlMaestro.csprojAssemblyReference.cache
+D:\Desarrollo\Mozo\Mozo.BlMaestro\obj\Release\netcoreapp3.1\Mozo.BlMaestro.AssemblyInfoInputs.cache
+D:\Desarrollo\Mozo\Mozo.BlMaestro\obj\Release\netcoreapp3.1\Mozo.BlMaestro.AssemblyInfo.cs
+D:\Desarrollo\Mozo\Mozo.BlMaestro\obj\Release\netcoreapp3.1\Mozo.BlMaestro.csproj.CoreCompileInputs.cache
+D:\Desarrollo\Mozo\Mozo.BlMaestro\obj\Release\netcoreapp3.1\Mozo.BlMaestro.dll
+D:\Desarrollo\Mozo\Mozo.BlMaestro\obj\Release\netcoreapp3.1\Mozo.BlMaestro.pdb

@@ -1,0 +1,23 @@
+﻿@model HorarioModel
+@{ Layout = null; }
+
+<div class="timeline-item">
+    <div class="timeline-badge">
+        <div class="bg-dark"></div>
+    </div>
+
+    <div class="timeline-label">
+        <span class="text-primary font-weight-bold">
+            @Model.NoDia
+                @(new List<Button>() {
+                   new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Edita, TxCommand="edit", CustomAtributes=new { CoEmpresa = Model.CoEmpresa, CoHorario = Model.CoHorario, CoEstadoPagina = EnuCommon.CoEstadoPagina.Edicion  } },
+                   new Button( ) {CoTipoBoton = EnuCommon.CoTipoBoton.Elimina, TxCommand="delete", CustomAtributes=new { CoEmpresa = Model.CoEmpresa, CoHorario = Model.CoHorario  } }
+                }.MenuRow("horario"))
+            </span>
+    </div>
+
+    <div class="timeline-content">
+        Desde las @Model.HoInicio hasta las @Model.HoFinal horas 
+    </div>
+</div>
+

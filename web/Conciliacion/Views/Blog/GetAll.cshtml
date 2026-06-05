@@ -1,0 +1,21 @@
+﻿@model IEnumerable<BlogModel>
+@{
+    Layout = null;
+}
+
+@foreach (BlogModel Item in Model)
+{
+    <div class="blog-entry @BogaPagin.TableId("TblBlog")">
+        <a href="@Url2.Get("GetById","Blog", new BlogModel() { CoEmpresa = Yoo.CoEmpresa, CoBlog = Item.CoBlog })" class="blog-img">
+            <img src="@Url2.Get("GetByIdArchivo", "BlogApi", new BlogModel() { CoEmpresa = Yoo.CoEmpresa, CoBlog = Item.CoBlog, NoTitulo = Item.NoTitulo })" class="img-fluid" alt="">
+        </a>
+        <div class="desc">
+            <span><a href="#">@string.Concat(Item.NoServicio, " - ", Item.NoSubServicio)</a> — @Item.FeBlog.FechaHora()</span>
+            <h3><a href="@Url2.Get("GetById","Blog", new BlogModel() { CoEmpresa = Yoo.CoEmpresa, CoBlog = Item.CoBlog })">@Item.NoTitulo</a></h3>
+            <p>@Item.TxBlog.Text(250)</p>
+        </div>
+    </div>
+
+}
+
+@BogaPagin.Paginador()

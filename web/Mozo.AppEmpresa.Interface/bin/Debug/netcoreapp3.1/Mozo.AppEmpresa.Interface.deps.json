@@ -1,0 +1,36 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v3.1",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v3.1": {
+      "Mozo.AppEmpresa.Interface/1.0.0": {
+        "dependencies": {
+          "Mozo.BlEmpresa": "1.0.0"
+        },
+        "runtime": {
+          "Mozo.AppEmpresa.Interface.dll": {}
+        }
+      },
+      "Mozo.BlEmpresa/1.0.0": {
+        "runtime": {
+          "Mozo.BlEmpresa.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Mozo.AppEmpresa.Interface/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Mozo.BlEmpresa/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

@@ -1,0 +1,12 @@
+D:\Desarrollo\Mozo\Mozo.AppEmpresa.Interface\bin\Release\netcoreapp3.1\Mozo.AppEmpresa.Interface.deps.json
+D:\Desarrollo\Mozo\Mozo.AppEmpresa.Interface\bin\Release\netcoreapp3.1\Mozo.AppEmpresa.Interface.dll
+D:\Desarrollo\Mozo\Mozo.AppEmpresa.Interface\bin\Release\netcoreapp3.1\Mozo.AppEmpresa.Interface.pdb
+D:\Desarrollo\Mozo\Mozo.AppEmpresa.Interface\bin\Release\netcoreapp3.1\Mozo.BlEmpresa.dll
+D:\Desarrollo\Mozo\Mozo.AppEmpresa.Interface\bin\Release\netcoreapp3.1\Mozo.BlEmpresa.pdb
+D:\Desarrollo\Mozo\Mozo.AppEmpresa.Interface\obj\Release\netcoreapp3.1\Mozo.AppEmpresa.Interface.csprojAssemblyReference.cache
+D:\Desarrollo\Mozo\Mozo.AppEmpresa.Interface\obj\Release\netcoreapp3.1\Mozo.AppEmpresa.Interface.AssemblyInfoInputs.cache
+D:\Desarrollo\Mozo\Mozo.AppEmpresa.Interface\obj\Release\netcoreapp3.1\Mozo.AppEmpresa.Interface.AssemblyInfo.cs
+D:\Desarrollo\Mozo\Mozo.AppEmpresa.Interface\obj\Release\netcoreapp3.1\Mozo.AppEmpresa.Interface.csproj.CoreCompileInputs.cache
+D:\Desarrollo\Mozo\Mozo.AppEmpresa.Interface\obj\Release\netcoreapp3.1\Mozo.AppEmpresa.Interface.csproj.CopyComplete
+D:\Desarrollo\Mozo\Mozo.AppEmpresa.Interface\obj\Release\netcoreapp3.1\Mozo.AppEmpresa.Interface.dll
+D:\Desarrollo\Mozo\Mozo.AppEmpresa.Interface\obj\Release\netcoreapp3.1\Mozo.AppEmpresa.Interface.pdb
